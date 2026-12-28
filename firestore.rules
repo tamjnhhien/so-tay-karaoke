@@ -8,7 +8,7 @@ service cloud.firestore {
     function isOwner(uid) {
       return request.auth != null
         && request.auth.uid == uid
-        && uid == "DIEN_UID_CUA_BAN_VAO_DAY";
+        && uid == "874253365192";
     }
 
     // Chỉ cho phép chủ sở hữu đọc và ghi các collection cá nhân dưới users/{uid}/
