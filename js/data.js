@@ -26,20 +26,39 @@ export async function loadBuiltInCatalog() {
     isCustom: false,
   }));
 
-  let trends = null;
-  try {
-    const tRes = await fetch('./data/trends.json');
-    if (tRes.ok) trends = await tRes.json();
-  } catch {
-    trends = null;
-  }
-
   return {
     categories,
     occasions: catJson.occasions || OCCASIONS,
     builtInSongs,
-    trends,
   };
+}
+
+/**
+ * Bảng thịnh hành tải riêng, để mạng yếu không làm chậm việc mở danh sách bài.
+ */
+export async function loadTrends() {
+  try {
+    const res = await fetch('./data/trends.json');
+    return res.ok ? await res.json() : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Tìm bài trong sổ trùng với bài thịnh hành: cùng tên và có chung ít nhất một ca sĩ hoặc tác giả
+ * (nhiều bài khác nhau có tên giống nhau).
+ */
+export function findTrendInBook(songs, item) {
+  const title = normalizeVietnamese(item.ten);
+  const artists = new Set((item.caSi || []).map(normalizeVietnamese));
+  return (
+    songs.find(
+      (s) =>
+        normalizeVietnamese(s.ten) === title &&
+        [...(s.caSi || []), ...(s.tacGia || [])].some((n) => artists.has(normalizeVietnamese(n)))
+    ) || null
+  );
 }
 
 /**

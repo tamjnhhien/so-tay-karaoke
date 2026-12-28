@@ -39,11 +39,10 @@
 
       <nav class="desktop-nav" aria-label="Điều hướng chính">
         <a href="#/" class="nav-link" data-tab="songs">Bài hát</a>
-        <a href="#/danh-sach" class="nav-link" data-tab="setlists">Buổi hát</a>
+        <a href="#/thinh-hanh" class="nav-link" data-tab="trends">Thịnh hành</a>
         <a href="#/goi-y" class="nav-link" data-tab="suggest">Hát gì?</a>
         <a href="#/bai-cua-toi" class="nav-link" data-tab="custom">Bài của tôi</a>
         <a href="#/thong-ke" class="nav-link" data-tab="stats">Thống kê</a>
-        <a href="#/cai-dat" class="nav-link" data-tab="settings">Cài đặt</a>
       </nav>
 
       <div class="header-actions">
@@ -66,6 +65,12 @@
             </svg>
           </span>
         </button>
+        <a href="#/cai-dat" class="icon-btn" data-tab="settings" aria-label="Cài đặt" title="Cài đặt">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+          </svg>
+        </a>
       </div>
     </div>
   </header>
@@ -84,7 +89,7 @@
     </div>
   </main>
 
-  <!-- Thanh điều hướng đáy 5 mục chuẩn iOS (rộng rãi, dễ bấm 1 tay) -->
+  <!-- Thanh điều hướng đáy 4 mục (rộng rãi, dễ bấm 1 tay) -->
   <nav class="bottom-nav" aria-label="Điều hướng nhanh">
     <a href="#/" class="bottom-nav-item" data-tab="songs">
       <svg class="bottom-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -93,12 +98,11 @@
       </svg>
       <span class="bottom-nav-label">Bài hát</span>
     </a>
-    <a href="#/danh-sach" class="bottom-nav-item" data-tab="setlists">
+    <a href="#/thinh-hanh" class="bottom-nav-item" data-tab="trends">
       <svg class="bottom-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 15V6"/><path d="M18.5 18a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/>
-        <path d="M12 12H3"/><path d="M16 6H3"/><path d="M12 18H3"/>
+        <path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>
       </svg>
-      <span class="bottom-nav-label">Buổi hát</span>
+      <span class="bottom-nav-label">Thịnh hành</span>
     </a>
     <a href="#/goi-y" class="bottom-nav-item" data-tab="suggest">
       <svg class="bottom-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -112,13 +116,6 @@
         <path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>
       </svg>
       <span class="bottom-nav-label">Thống kê</span>
-    </a>
-    <a href="#/cai-dat" class="bottom-nav-item" data-tab="settings">
-      <svg class="bottom-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="3"/>
-        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
-      </svg>
-      <span class="bottom-nav-label">Cài đặt</span>
     </a>
   </nav>
 

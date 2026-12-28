@@ -1,62 +1,399 @@
 {
-  "updatedAt": null,
-  "sources": [],
+  "updatedAt": "2026-12-28T10:22:50.000Z",
+  "source": "Apple Music Việt Nam, bài hát nghe nhiều nhất",
   "items": [
     {
-      "ten": "Hẹn Lần Sau",
-      "caSi": "MAYDAYs",
-      "nam": 2025,
-      "khuVuc": "VN",
-      "nguon": "Chọn sẵn"
+      "ten": "Tìm Em",
+      "caSi": [
+        "Hngle",
+        "Bảo Anh"
+      ],
+      "nam": 2026
     },
     {
-      "ten": "Không Thời Gian",
-      "caSi": "Dương Domic",
-      "nam": 2024,
-      "khuVuc": "VN",
-      "nguon": "Chọn sẵn"
+      "ten": "Như Một Người Rưng",
+      "caSi": [
+        "OSAD",
+        "Hà An Huy"
+      ],
+      "nam": 2026
     },
     {
-      "ten": "Pin Dự Phòng",
-      "caSi": "Dương Domic, Lou Hoàng",
-      "nam": 2024,
-      "khuVuc": "VN",
-      "nguon": "Chọn sẵn"
+      "ten": "hoá ra…",
+      "caSi": [
+        "GREY D"
+      ],
+      "nam": 2026
     },
     {
-      "ten": "Kén Cá Chọn Canh",
-      "caSi": "Hòa Minzy, Tuấn Cry",
-      "nam": 2024,
-      "khuVuc": "VN",
-      "nguon": "Chọn sẵn"
+      "ten": "Em",
+      "caSi": [
+        "Binz",
+        "SOOBIN"
+      ],
+      "nam": 2026
     },
     {
-      "ten": "Đánh Đổi",
-      "caSi": "Obito",
-      "nam": 2023,
-      "khuVuc": "VN",
-      "nguon": "Chọn sẵn"
+      "ten": "để dành cho em",
+      "caSi": [
+        "Dangrangto",
+        "DONAL"
+      ],
+      "nam": 2026
     },
     {
-      "ten": "Good Luck, Babe!",
-      "caSi": "Chappell Roan",
-      "nam": 2024,
-      "khuVuc": "US",
-      "nguon": "Chọn sẵn"
+      "ten": "TRÁI TIM NÀY CŨNG ĐÃ LÀNH VẾT THƯƠNG",
+      "caSi": [
+        "The Masked Singer",
+        "MAD LONG"
+      ],
+      "nam": 2026
     },
     {
-      "ten": "Beautiful Things",
-      "caSi": "Benson Boone",
-      "nam": 2024,
-      "khuVuc": "US",
-      "nguon": "Chọn sẵn"
+      "ten": "PHẢI LỚN RỒI",
+      "caSi": [
+        "Orange"
+      ],
+      "nam": 2026
     },
     {
-      "ten": "Lose Control",
-      "caSi": "Teddy Swims",
-      "nam": 2023,
-      "khuVuc": "US",
-      "nguon": "Chọn sẵn"
+      "ten": "LAVIEM",
+      "caSi": [
+        "TINH HÀ \"SAY HI\"",
+        "Quang Hùng MasterD",
+        "CAPTAIN BOY",
+        "Pháp Kiều",
+        "COOLKID",
+        "Danny Chung"
+      ],
+      "nam": 2026
+    },
+    {
+      "ten": "xương rồng (intro)",
+      "caSi": [
+        "Dangrangto",
+        "DONAL"
+      ],
+      "nam": 2026
+    },
+    {
+      "ten": "Người Im Lặng Gặp Người Hay Nói",
+      "caSi": [
+        "HIEUTHUHAI"
+      ],
+      "nam": 2026
+    },
+    {
+      "ten": "Nếu Như Ta Chẳng Còn",
+      "caSi": [
+        "RPT MCK",
+        "A$AP Ướt Mi"
+      ],
+      "nam": 2026
+    },
+    {
+      "ten": "DANCING IN THE DARK",
+      "caSi": [
+        "SOOBIN"
+      ],
+      "nam": 2024
+    },
+    {
+      "ten": "chờ chút...",
+      "caSi": [
+        "TINH HÀ \"SAY HI\"",
+        "CONGB"
+      ],
+      "nam": 2026
+    },
+    {
+      "ten": "Không Thể Say",
+      "caSi": [
+        "HIEUTHUHAI"
+      ],
+      "nam": 2023
+    },
+    {
+      "ten": "Không Buông",
+      "caSi": [
+        "Hngle",
+        "Ari"
+      ],
+      "nam": 2025
+    },
+    {
+      "ten": "SECRET",
+      "caSi": [
+        "TINH HÀ \"SAY HI\"",
+        "Quang Hùng MasterD",
+        "CODYNAMVO",
+        "CONGB",
+        "Wren Evans"
+      ],
+      "nam": 2026
+    },
+    {
+      "ten": "Tháng Năm",
+      "caSi": [
+        "SOOBIN"
+      ],
+      "nam": 2020
+    },
+    {
+      "ten": "Ai Ngoài Anh",
+      "caSi": [
+        "VSTRA",
+        "Tyronee"
+      ],
+      "nam": 2025
+    },
+    {
+      "ten": "Anh Đã Quen Với Cô Đơn",
+      "caSi": [
+        "SOOBIN"
+      ],
+      "nam": 2017
+    },
+    {
+      "ten": "THẾ GIỚI CỦA ANH",
+      "caSi": [
+        "TINH HÀ \"SAY HI\"",
+        "Dương Domic",
+        "WEAN",
+        "CONGB",
+        "buitruonglinh",
+        "Van Toan"
+      ],
+      "nam": 2026
+    },
+    {
+      "ten": "giá như",
+      "caSi": [
+        "SOOBIN"
+      ],
+      "nam": 2024
+    },
+    {
+      "ten": "vaicaunoicokhiennguoithaydoi",
+      "caSi": [
+        "GREY D",
+        "tlinh"
+      ],
+      "nam": 2022
+    },
+    {
+      "ten": "đưa em về nhàa",
+      "caSi": [
+        "GREY D",
+        "Chillies"
+      ],
+      "nam": 2023
+    },
+    {
+      "ten": "đôi mắt kẻ tình si",
+      "caSi": [
+        "GREY D",
+        "MIN"
+      ],
+      "nam": 2026
+    },
+    {
+      "ten": "Chuyện Tình Tứ Cứ Từ Từ Tính",
+      "caSi": [
+        "Trúc Nhân",
+        "MIN"
+      ],
+      "nam": 2026
+    },
+    {
+      "ten": "yêu em như…",
+      "caSi": [
+        "GREY D"
+      ],
+      "nam": 2026
+    },
+    {
+      "ten": "MRT",
+      "caSi": [
+        "TINH HÀ \"SAY HI\"",
+        "Xuân Định K.Y",
+        "buitruonglinh",
+        "CAPTAIN BOY",
+        "HYO"
+      ],
+      "nam": 2026
+    },
+    {
+      "ten": "NOLOVENOLIFE",
+      "caSi": [
+        "HIEUTHUHAI"
+      ],
+      "nam": 2023
+    },
+    {
+      "ten": "Love is",
+      "caSi": [
+        "Dangrangto"
+      ],
+      "nam": 2023
+    },
+    {
+      "ten": "dự báo thời tiết hôm nay mưa",
+      "caSi": [
+        "GREY D"
+      ],
+      "nam": 2022
+    },
+    {
+      "ten": "chẳng phải tình đầu sao đau đến thế",
+      "caSi": [
+        "MIN",
+        "Dangrangto",
+        "antransax"
+      ],
+      "nam": 2025
+    },
+    {
+      "ten": "Tìm Em (SKYNOTE)",
+      "caSi": [
+        "Quốc Thiên",
+        "Hngle"
+      ],
+      "nam": 2026
+    },
+    {
+      "ten": "CỨ THẾ",
+      "caSi": [
+        "Orange",
+        "Hoàng Dũng"
+      ],
+      "nam": 2026
+    },
+    {
+      "ten": "thế giới của anh",
+      "caSi": [
+        "Dangrangto"
+      ],
+      "nam": 2026
+    },
+    {
+      "ten": "Anh Đã Xứng Đáng Với Em Chưa?",
+      "caSi": [
+        "Negav"
+      ],
+      "nam": 2026
+    },
+    {
+      "ten": "Anh Nhớ Ra",
+      "caSi": [
+        "Vũ.",
+        "TRANG"
+      ],
+      "nam": 2022
+    },
+    {
+      "ten": "In Love",
+      "caSi": [
+        "Low G",
+        "JustaTee"
+      ],
+      "nam": 2025
+    },
+    {
+      "ten": "Exit Sign",
+      "caSi": [
+        "HIEUTHUHAI",
+        "marzuz"
+      ],
+      "nam": 2023
+    },
+    {
+      "ten": "Nếu Ngày Ấy",
+      "caSi": [
+        "SOOBIN"
+      ],
+      "nam": 2019
+    },
+    {
+      "ten": "Thanh Xuân",
+      "caSi": [
+        "Da LAB"
+      ],
+      "nam": 2018
+    },
+    {
+      "ten": "nếu lúc đó",
+      "caSi": [
+        "tlinh",
+        "2pillz"
+      ],
+      "nam": 2023
+    },
+    {
+      "ten": "Hà Nội",
+      "caSi": [
+        "Obito",
+        "Shiki",
+        "VSTRA"
+      ],
+      "nam": 2023
+    },
+    {
+      "ten": "Dạo Gần Đây Anh Thấy Anh Không Bằng Ai Hết",
+      "caSi": [
+        "HIEUTHUHAI"
+      ],
+      "nam": 2026
+    },
+    {
+      "ten": "Tại Vì Sao",
+      "caSi": [
+        "RPT MCK"
+      ],
+      "nam": 2022
+    },
+    {
+      "ten": "She Neva Knows",
+      "caSi": [
+        "JustaTee"
+      ],
+      "nam": 2012
+    },
+    {
+      "ten": "MOIEM",
+      "caSi": [
+        "Dangrangto",
+        "DONAL"
+      ],
+      "nam": 2024
+    },
+    {
+      "ten": "SUPERCAR",
+      "caSi": [
+        "Sơn Tùng M-TP"
+      ],
+      "nam": 2026
+    },
+    {
+      "ten": "Đừng Làm Trái Tim Anh Đau",
+      "caSi": [
+        "Sơn Tùng M-TP"
+      ],
+      "nam": 2024
+    },
+    {
+      "ten": "Nàng Thơ",
+      "caSi": [
+        "Hoàng Dũng"
+      ],
+      "nam": 2020
+    },
+    {
+      "ten": "vết thương",
+      "caSi": [
+        "Fishy"
+      ],
+      "nam": 2023
     }
   ]
 }

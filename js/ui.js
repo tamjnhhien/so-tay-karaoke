@@ -845,36 +845,23 @@ export function renderSongsView({
     listNode,
   ]);
 
-  if (isDesktop) {
-    const detailPane = selectedSong
-      ? el('div', { className: 'detail-pane' }, [
-          renderSongDetailCard({
-            song: selectedSong,
-            categoriesMap,
-            scoreInfo: selectedScoreInfo,
-            note: selectedNote,
-            noteDraft,
-            setlists,
-            showBackButton: false,
-            handlers,
-          }),
-        ])
-      : el('div', { className: 'detail-pane detail-pane--empty' }, [
-          el('img', {
-            src: './images/hero-lounge.jpg',
-            alt: '',
-            style: { width: '240px', height: '135px', objectFit: 'cover', borderRadius: '14px' },
-          }),
-          el('h2', { style: { margin: 0, fontSize: '18px' }, text: 'Chọn một bài hát bên trái' }),
-          el('p', {
-            className: 'muted',
-            style: { margin: 0, maxWidth: '340px' },
-            text: 'Xem nhanh tone hợp giọng, capo, mã số karaoke, link YouTube và lịch sử các lần hát.',
-          }),
-        ]);
-
+  if (isDesktop && selectedSong) {
+    const detailPane = el('div', { className: 'detail-pane' }, [
+      renderSongDetailCard({
+        song: selectedSong,
+        categoriesMap,
+        scoreInfo: selectedScoreInfo,
+        note: selectedNote,
+        noteDraft,
+        setlists,
+        showBackButton: true,
+        handlers,
+      }),
+    ]);
     container.appendChild(el('div', { className: 'split-layout' }, [listPane, detailPane]));
   } else {
+    // Chưa chọn bài: danh sách dùng hết chiều ngang, không chừa cột trống
+    listPane.classList.add('list-pane--full');
     container.appendChild(listPane);
   }
 }
@@ -1026,10 +1013,10 @@ export function renderSongDetailCard({
                 'button',
                 {
                   type: 'button',
-                  className: 'btn btn--sm btn--subtle mobile-only-back',
+                  className: 'btn btn--sm btn--subtle detail-back',
                   onClick: () => handlers.onBackToList(),
                 },
-                [svgIcon('arrow-left', 16), 'Danh sách']
+                [svgIcon('arrow-left', 16), 'Toàn bộ danh sách']
               ),
             ])
           : null,
@@ -1457,7 +1444,7 @@ export function renderStageMode({ setlist, index, songsMap, notesMap, wakeLockAc
 /**
  * Render màn hình "Hát gì bây giờ?" (Mục 4E).
  */
-export function renderSuggestView({ container, criteria, suggestions, trends, categoriesMap, handlers }) {
+export function renderSuggestView({ container, criteria, suggestions, categoriesMap, handlers }) {
   clearNode(container);
 
   const formCard = el('section', { className: 'card' }, [
@@ -1533,64 +1520,86 @@ export function renderSuggestView({ container, criteria, suggestions, trends, ca
 
   container.appendChild(formCard);
   container.appendChild(resultsCard);
+}
 
-  // Mục Đang thịnh hành tuần này (RSS tự động cập nhật bởi GitHub Actions)
-  if (trends && Array.isArray(trends.items) && trends.items.length > 0) {
-    const trendsCard = el('section', { className: 'card' }, [
-      el('div', { className: 'row-wrap', style: { justifyContent: 'space-between', marginBottom: '8px' } }, [
-        el('h2', { className: 'section-title', style: { margin: 0 } }, [
-          el('span', { className: 'row-wrap', style: { gap: '7px' } }, [
-            svgIcon('trending', 18),
-            trends.updatedAt ? 'Đang thịnh hành (RSS)' : 'Bài mới để thử',
+/**
+ * Render tab Thịnh hành: bảng nghe nhiều nhất tại Việt Nam, chỉ giữ nhạc Việt.
+ */
+export function renderTrendsView({ container, trends, loading, findInBook, handlers }) {
+  clearNode(container);
+  const items = trends?.items || [];
+
+  const intro = el('header', { className: 'trend-head' }, [
+    el('h1', { className: 'section-title', style: { margin: 0 }, text: 'Thịnh hành tại Việt Nam' }),
+    items.length > 0
+      ? el('p', {
+          className: 'muted',
+          style: { margin: '4px 0 0' },
+          text: `Nhạc Việt được nghe nhiều trên Apple Music Việt Nam • Cập nhật ${formatDateShortVN(trends.updatedAt)}`,
+        })
+      : null,
+  ]);
+  container.appendChild(intro);
+
+  if (items.length === 0) {
+    container.appendChild(
+      el('div', { className: 'empty-state' }, [
+        el('p', { text: loading ? 'Đang tải bảng thịnh hành…' : 'Chưa tải được bảng thịnh hành. Kiểm tra mạng rồi thử lại.' }),
+        loading
+          ? null
+          : el('button', { type: 'button', className: 'btn btn--primary', text: 'Thử lại', onClick: () => handlers.onRetry() }),
+      ])
+    );
+    return;
+  }
+
+  container.appendChild(
+    el(
+      'ol',
+      { className: 'trend-list' },
+      items.map((item, idx) => {
+        const inBook = findInBook(item);
+        const artists = (item.caSi || []).join(', ');
+        return el('li', { className: 'trend-row' }, [
+          el('span', { className: `trend-rank${idx < 3 ? ' is-top' : ''}`, text: String(idx + 1) }),
+          el('div', { className: 'setlist-item-main' }, [
+            inBook
+              ? el('a', {
+                  href: `#/bai/${encodeURIComponent(inBook.id)}`,
+                  className: 'song-title trend-title',
+                  text: item.ten,
+                })
+              : el('div', { className: 'song-title trend-title', text: item.ten }),
+            el('div', { className: 'muted', text: [artists, item.nam].filter(Boolean).join(' • ') }),
           ]),
-        ]),
-        trends.updatedAt
-          ? el('span', { className: 'muted', text: `Cập nhật ${formatDateShortVN(trends.updatedAt)}` })
-          : null,
-      ]),
-      el('p', {
-        className: 'muted',
-        style: { marginTop: 0 },
-        text: trends.updatedAt
-          ? 'Tự động tổng hợp hàng tuần từ iTunes RSS (Việt Nam & Quốc tế). Bấm "Thêm" để lưu vào sổ tay.'
-          : 'Danh sách chọn sẵn, sẽ được thay bằng bảng xếp hạng iTunes sau lần cập nhật tự động đầu tiên.',
-      }),
-      el(
-        'div',
-        { className: 'stack-sm' },
-        trends.items.slice(0, 12).map((item) =>
-          el('div', { className: 'setlist-item' }, [
-            el('div', { className: 'setlist-item-main' }, [
-              el('div', { className: 'song-title', text: item.ten }),
-              el('div', {
-                className: 'muted',
-                text: `${item.caSi || 'Chưa rõ ca sĩ'} • ${item.khuVuc === 'VN' ? 'Việt Nam' : 'Quốc tế'}`,
-              }),
-            ]),
-            el('div', { className: 'row-wrap', style: { gap: '6px' } }, [
-              el('a', {
-                href: `https://www.youtube.com/results?search_query=${encodeURIComponent(`${item.ten} karaoke ${item.caSi || ''}`.trim())}`,
-                target: '_blank',
-                rel: 'noopener noreferrer',
-                className: 'btn btn--sm btn--subtle',
-                text: 'Karaoke',
-              }),
-              el(
+          el(
+            'a',
+            {
+              href: buildExternalSearchLinks(item).youtubeKaraoke,
+              target: '_blank',
+              rel: 'noopener noreferrer',
+              className: 'icon-btn',
+              'aria-label': `Tìm karaoke bài ${item.ten}`,
+              title: 'Tìm karaoke trên YouTube',
+            },
+            [svgIcon('play', 16)]
+          ),
+          inBook
+            ? el('span', { className: 'trend-owned', text: 'Đã có' })
+            : el(
                 'button',
                 {
                   type: 'button',
                   className: 'btn btn--sm btn--primary',
+                  'aria-label': `Thêm ${item.ten} vào sổ`,
                   onClick: () => handlers.onAddTrendSong(item),
                 },
                 [svgIcon('plus', 14), 'Thêm']
               ),
-            ]),
-          ])
-        )
-      ),
-    ]);
-    container.appendChild(trendsCard);
-  }
+        ]);
+      })
+    )
+  );
 }
 
 /**
@@ -2096,6 +2105,11 @@ export function renderSettingsView({
           href: '#/bai-cua-toi',
           className: 'btn btn--subtle',
           text: 'Quản lý bài tự thêm',
+        }),
+        el('a', {
+          href: '#/danh-sach',
+          className: 'btn btn--subtle',
+          text: 'Danh sách buổi hát',
         }),
       ]),
     ])
