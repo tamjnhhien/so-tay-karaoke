@@ -30,6 +30,7 @@ export class KaraokeController {
     this.categories = catalog.categories;
     this.occasions = catalog.occasions;
     this.builtInSongs = catalog.builtInSongs;
+    this.trends = catalog.trends || null;
     this.categoriesMap = new Map(this.categories.map((c) => [c.id, c]));
 
     this.personal = {
@@ -47,6 +48,7 @@ export class KaraokeController {
       query: '',
       theLoai: '',
       dip: '',
+      nam: '',
       thapNien: '',
       doTuoi: '',
       tamTrang: '',
@@ -161,6 +163,9 @@ export class KaraokeController {
         (acc, s) => acc + (s.sungCount || 0),
         0
       );
+      const availableYears = Array.from(
+        new Set(this.allSongs.map((s) => s.nam).filter((y) => Number.isInteger(y)))
+      ).sort((a, b) => b - a);
 
       renderSongsView({
         container: main,
@@ -169,6 +174,7 @@ export class KaraokeController {
         items,
         totalCount: this.allSongs.length,
         totalSungEvents,
+        availableYears,
         filters: this.filters,
         selectedSong,
         selectedScoreInfo,
@@ -186,6 +192,7 @@ export class KaraokeController {
               query: '',
               theLoai: '',
               dip: '',
+              nam: '',
               thapNien: '',
               doTuoi: '',
               tamTrang: '',
@@ -206,6 +213,7 @@ export class KaraokeController {
           onMarkNotForMe: (song) => this.promptNotForMe(song),
           onSaveSongNote: (songId, values) => this.saveSongNote(songId, values),
           onAddToSetlistPrompt: (song, lists) => this.promptAddToSetlist(song, lists),
+          onQuickAddFromSearch: (title) => this.promptQuickAddSong(title),
         },
       });
 
@@ -252,6 +260,7 @@ export class KaraokeController {
         container: main,
         criteria: this.suggestCriteria,
         suggestions: this.currentSuggestions,
+        trends: this.trends,
         categoriesMap: this.categoriesMap,
         handlers: {
           onCriteriaChange: (patch) => {
@@ -265,6 +274,7 @@ export class KaraokeController {
             this.render();
           },
           onIncrement: (song) => this.recordScoreEvent(song, 'cong'),
+          onAddTrendSong: (item) => this.addTrendSong(item),
         },
       });
       return;
@@ -298,6 +308,7 @@ export class KaraokeController {
             }
           },
           onSaveCustomSong: (payload) => this.saveCustomSong(payload),
+          onBulkAddCustomSongs: (raw, catId) => this.bulkAddCustomSongs(raw, catId),
           onEditCustomSong: (song) => {
             this.editingCustomSong = song;
             this.duplicateWarning = '';
@@ -786,6 +797,158 @@ export class KaraokeController {
     this.render();
     this.syncManager.schedulePush();
     showToast(payload.id ? `Đã cập nhật "${record.ten}".` : `Đã thêm bài riêng "${record.ten}".`);
+  }
+
+  promptQuickAddSong(initialTitle) {
+    const titleInput = el('input', {
+      type: 'text',
+      className: 'input',
+      value: initialTitle || '',
+      placeholder: 'Tên bài hát',
+    });
+    const singerInput = el('input', {
+      type: 'text',
+      className: 'input',
+      placeholder: 'Ca sĩ (tùy chọn)',
+    });
+    const catSelect = el(
+      'select',
+      { className: 'select' },
+      this.categories.map((c) => el('option', { value: c.id, text: c.ten }))
+    );
+
+    openModal({
+      title: 'Thêm nhanh bài vào sổ',
+      bodyNodes: [
+        el('label', { className: 'form-field' }, [
+          el('span', { className: 'form-label', text: 'Tên bài hát *' }),
+          titleInput,
+        ]),
+        el('label', { className: 'form-field' }, [
+          el('span', { className: 'form-label', text: 'Ca sĩ' }),
+          singerInput,
+        ]),
+        el('label', { className: 'form-field' }, [
+          el('span', { className: 'form-label', text: 'Thể loại' }),
+          catSelect,
+        ]),
+      ],
+      actions: [
+        { label: 'Hủy', variant: 'subtle' },
+        {
+          label: 'Lưu vào sổ',
+          variant: 'primary',
+          onClick: async () => {
+            const ten = titleInput.value.trim();
+            if (!ten) return true;
+            await this.saveCustomSong({
+              id: null,
+              ten,
+              theLoai: catSelect.value,
+              caSi: singerInput.value
+                .split(',')
+                .map((x) => x.trim())
+                .filter(Boolean),
+              tacGia: [],
+              nam: new Date().getFullYear(),
+              diepKhuc: '',
+              doKho: 2,
+              dip: ['karaoke'],
+              goiY: '',
+            });
+          },
+        },
+      ],
+    });
+  }
+
+  async addTrendSong(item) {
+    const norm = normalizeVietnamese(item.ten);
+    const exists = this.allSongs.find((s) => normalizeVietnamese(s.ten) === norm);
+    if (exists) {
+      showToast(`Bài "${exists.ten}" đã có sẵn trong sổ tay.`);
+      return;
+    }
+    await this.saveCustomSong({
+      id: null,
+      ten: item.ten,
+      theLoai: item.khuVuc === 'VN' ? 'top-hit' : 'quoc-te',
+      caSi: item.caSi ? [item.caSi] : [],
+      tacGia: [],
+      nam: item.nam || new Date().getFullYear(),
+      diepKhuc: '',
+      doKho: 2,
+      dip: ['karaoke', 'ban-be'],
+      goiY: 'Thêm từ danh sách thịnh hành hàng tuần (RSS).',
+    });
+  }
+
+  async bulkAddCustomSongs(rawText, categoryId) {
+    const lines = String(rawText || '')
+      .split(/\r?\n/)
+      .map((l) => l.trim())
+      .filter(Boolean);
+
+    if (lines.length === 0) return;
+
+    const existingTitles = new Set(this.allSongs.map((s) => normalizeVietnamese(s.ten)));
+    let added = 0;
+    let skipped = 0;
+    const now = nowIso();
+
+    for (const line of lines) {
+      const parts = line.split(/\s+-\s+|\s+–\s+/);
+      const ten = (parts[0] || '').trim();
+      const caSi = parts[1]
+        ? parts
+            .slice(1)
+            .join(' - ')
+            .split(',')
+            .map((x) => x.trim())
+            .filter(Boolean)
+        : [];
+      if (!ten) continue;
+      const norm = normalizeVietnamese(ten);
+      if (existingTitles.has(norm)) {
+        skipped += 1;
+        continue;
+      }
+      existingTitles.add(norm);
+      const record = {
+        id: `custom-${generateUUID()}`,
+        ten,
+        tacGia: [],
+        tacGiaLoiViet: null,
+        caSi,
+        nam: null,
+        loaiNam: 'uoc-chung',
+        theLoai: categoryId || 'top-hit',
+        dip: ['karaoke'],
+        tamTrang: [],
+        doTuoi: [],
+        kieuHat: 'ai-cung-hat-duoc',
+        doKho: 2,
+        lyDoDoKho: '',
+        nhip: 'vua',
+        diepKhuc: '',
+        goiY: '',
+        doTinCay: 'cao',
+        daXoa: false,
+        taoLuc: now,
+        suaLuc: now,
+      };
+      await this.store.putRecord('customSongs', record, { enqueue: true });
+      added += 1;
+    }
+
+    await this.reloadFromStore();
+    this.render();
+    this.syncManager.schedulePush();
+    showToast(
+      skipped > 0
+        ? `Đã thêm ${added} bài mới (bỏ qua ${skipped} bài đã có).`
+        : `Đã thêm ${added} bài mới vào sổ tay.`
+    );
   }
 
   async deleteCustomSong(song) {

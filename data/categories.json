@@ -2,6 +2,14 @@
   "schemaVersion": 1,
   "categories": [
     {
+      "id": "top-hit",
+      "ten": "Top Hit 2021–2026",
+      "tenNgan": "Top Hit mới",
+      "moTa": "Những bản hit thịnh hành nhất V-Pop và quốc tế giai đoạn 2021–2026",
+      "mau": "#d97706",
+      "mauNen": "#fef3c7"
+    },
+    {
       "id": "bolero",
       "ten": "Bolero, trữ tình",
       "tenNgan": "Bolero",

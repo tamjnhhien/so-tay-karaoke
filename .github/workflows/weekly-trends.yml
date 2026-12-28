@@ -1,0 +1,41 @@
+name: Cập nhật bài hát thịnh hành hàng tuần (RSS)
+
+on:
+  schedule:
+    # 02:00 UTC thứ Hai hàng tuần (= 09:00 sáng giờ Việt Nam)
+    - cron: "0 2 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-trends:
+    name: Lấy danh sách bài hát thịnh hành từ RSS
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lấy mã nguồn
+        uses: actions/checkout@v4
+
+      - name: Cài đặt Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Tải danh sách bài thịnh hành từ RSS
+        run: node scripts/fetch-trends.mjs
+
+      - name: Kiểm tra dữ liệu hợp lệ
+        run: node scripts/validate.mjs
+
+      - name: Commit và đẩy cập nhật nếu có thay đổi
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet data/trends.json; then
+            git add data/trends.json
+            git commit -m "chore: cập nhật danh sách bài hát thịnh hành hàng tuần (RSS)"
+            git push
+          else
+            echo "Không có thay đổi mới trong data/trends.json."
+          fi

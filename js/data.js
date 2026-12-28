@@ -26,10 +26,19 @@ export async function loadBuiltInCatalog() {
     isCustom: false,
   }));
 
+  let trends = null;
+  try {
+    const tRes = await fetch('./data/trends.json');
+    if (tRes.ok) trends = await tRes.json();
+  } catch {
+    trends = null;
+  }
+
   return {
     categories,
     occasions: catJson.occasions || OCCASIONS,
     builtInSongs,
+    trends,
   };
 }
 
@@ -94,6 +103,7 @@ export function filterAndSortSongs(songs, { filters, scoresMap, notesMap }) {
 
     if (filters.theLoai && song.theLoai !== filters.theLoai) continue;
     if (filters.dip && !(song.dip || []).includes(filters.dip)) continue;
+    if (filters.nam && Number(song.nam) !== Number(filters.nam)) continue;
     if (filters.thapNien && !matchesDecade(song.nam, filters.thapNien)) continue;
     if (filters.doTuoi && !(song.doTuoi || []).includes(filters.doTuoi)) continue;
     if (filters.tamTrang && !(song.tamTrang || []).includes(filters.tamTrang)) continue;
@@ -251,7 +261,7 @@ export function suggestSongs(
 }
 
 /**
- * Tạo liên kết tìm kiếm (YouTube karaoke, YouTube bản gốc, hợp âm, lời bài hát).
+ * Tạo liên kết tìm kiếm (YouTube karaoke, YouTube bản gốc, HopAmChuan, Google lời bài hát).
  */
 export function buildExternalSearchLinks(song) {
   const singer = (song.caSi && song.caSi[0]) || '';
@@ -259,7 +269,7 @@ export function buildExternalSearchLinks(song) {
   return {
     youtubeKaraoke: `https://www.youtube.com/results?search_query=${encodeURIComponent(`${song.ten} karaoke ${singer}`.trim())}`,
     youtubeOriginal: `https://www.youtube.com/results?search_query=${encodeURIComponent(baseQuery)}`,
-    chords: `https://www.google.com/search?q=${encodeURIComponent(`hợp âm ${baseQuery}`)}`,
+    chords: `https://hopamchuan.com/search?q=${encodeURIComponent(song.ten)}`,
     lyrics: `https://www.google.com/search?q=${encodeURIComponent(`lời bài hát ${baseQuery}`)}`,
   };
 }

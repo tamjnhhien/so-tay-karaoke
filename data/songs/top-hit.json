@@ -1,0 +1,1091 @@
+[
+  {
+    "id": "bac-bling",
+    "ten": "Bắc Bling",
+    "tacGia": [
+      "Tuấn Cry"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Hòa Minzy",
+      "Xuân Hinh",
+      "Tuấn Cry"
+    ],
+    "nam": 2025,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "tiec-tung",
+      "karaoke",
+      "ban-be",
+      "dam-cuoi"
+    ],
+    "tamTrang": [
+      "vui",
+      "soi-dong"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp bắt tai pha chất quan họ hiện đại, dễ khuấy động cả phòng",
+    "nhip": "nhanh",
+    "diepKhuc": "Mời bà con về Bắc Ninh em chơi nhé",
+    "goiY": "Siêu hit 2025 cực cháy để khuấy động tiệc vui, đám cưới và karaoke.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "phep-mau-maydays",
+    "ten": "Phép Màu",
+    "tacGia": [
+      "Nguyễn Hùng"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "MAYDAYs",
+      "Nguyễn Hùng"
+    ],
+    "nam": 2025,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "dam-cuoi",
+      "karaoke",
+      "guitar",
+      "piano",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "vui"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu pop-rock nhẹ nhàng, hợp âm guitar cực dễ đệm",
+    "nhip": "vua",
+    "diepKhuc": "Chẳng phải phép màu vậy sao chúng ta gặp nhau",
+    "goiY": "Bản hit indie 2025 cực hợp hát acoustic guitar và tiệc cưới bạn trẻ.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "con-gi-dep-hon",
+    "ten": "Còn Gì Đẹp Hơn",
+    "tacGia": [
+      "Nguyễn Hùng"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Nguyễn Hùng"
+    ],
+    "nam": 2025,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "karaoke",
+      "guitar",
+      "piano",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "hoai-niem",
+      "lang-man"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Ballad nhẹ nhàng sâu lắng, ca từ giàu hình ảnh dễ chạm cảm xúc",
+    "nhip": "cham",
+    "diepKhuc": "",
+    "goiY": "Ca khúc hiện tượng 2025 rất hợp hát acoustic hoặc giao lưu nhiều thế hệ.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "tai-sinh-tung-duong",
+    "ten": "Tái Sinh",
+    "tacGia": [
+      "Tăng Duy Tân"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Tùng Dương",
+      "Tăng Duy Tân"
+    ],
+    "nam": 2024,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "dam-cuoi",
+      "karaoke",
+      "piano",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "vui"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 3,
+    "lyDoDoKho": "Điệp khúc dâng trào cảm xúc, cần lực hơi tốt ở câu cao",
+    "nhip": "vua",
+    "diepKhuc": "Cơn mưa ngang qua mang em đến bên đời anh như tái sinh",
+    "goiY": "Bản hit cuối 2024–2025 cực được yêu thích ở phòng karaoke và đám cưới.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "mat-ket-noi",
+    "ten": "Mất Kết Nối",
+    "tacGia": [
+      "Dương Domic"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Dương Domic"
+    ],
+    "nam": 2024,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "karaoke",
+      "guitar",
+      "piano",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Ballad hiện đại bắt tai, tông trung dễ hát theo",
+    "nhip": "cham",
+    "diepKhuc": "Nỗi nhớ em trong đêm thật dài thêm lý trí anh như đang dừng lại",
+    "goiY": "Top hit karaoke 2024–2025 của giới trẻ và hội bạn 9x, Gen Z.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "tran-bo-nho",
+    "ten": "Tràn Bộ Nhớ",
+    "tacGia": [
+      "Dương Domic"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Dương Domic"
+    ],
+    "nam": 2024,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "dam-cuoi",
+      "tiec-tung",
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "vui",
+      "lang-man"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp pop tươi vui dễ thương, điệp khúc rất dễ thuộc",
+    "nhip": "vua",
+    "diepKhuc": "Có phải em là lý do khiến anh nhớ thương đến tràn bộ nhớ",
+    "goiY": "Rất hợp tiệc vui, đám cưới trẻ trung và phòng karaoke.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "dung-lam-trai-tim-anh-dau",
+    "ten": "Đừng Làm Trái Tim Anh Đau",
+    "tacGia": [
+      "Sơn Tùng M-TP"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Sơn Tùng M-TP"
+    ],
+    "nam": 2024,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "dam-cuoi",
+      "tiec-tung",
+      "karaoke",
+      "ban-be",
+      "guitar"
+    ],
+    "tamTrang": [
+      "vui",
+      "lang-man"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu pop tươi sáng, điệp khúc ai cũng hát theo được",
+    "nhip": "vua",
+    "diepKhuc": "Vậy thì anh xin chết vì người anh thương",
+    "goiY": "Ca khúc của năm 2024, cực hợp tiệc vui, đám cưới và karaoke.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "chung-ta-cua-tuong-lai",
+    "ten": "Chúng Ta Của Tương Lai",
+    "tacGia": [
+      "Sơn Tùng M-TP"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Sơn Tùng M-TP"
+    ],
+    "nam": 2024,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "karaoke",
+      "guitar",
+      "piano",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp R&B pop mượt mà, dễ hát ở phòng karaoke",
+    "nhip": "vua",
+    "diepKhuc": "Liệu mai sau phai phôi pha không bước bên cạnh nhau",
+    "goiY": "Hợp hát karaoke cùng nhóm bạn trẻ yêu nhạc Sơn Tùng.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "ngay-mai-nguoi-ta-lay-chong",
+    "ten": "Ngày Mai Người Ta Lấy Chồng",
+    "tacGia": [
+      "Đông Thiên Đức"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Thành Đạt",
+      "Anh Tú"
+    ],
+    "nam": 2023,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 3,
+    "lyDoDoKho": "Điệp khúc lên cao và ngân dài giàu cảm xúc",
+    "nhip": "cham",
+    "diepKhuc": "Ngày hôm ấy em đi trong mưa thế nhưng lại quên tim không khóa cửa",
+    "goiY": "Bản hit karaoke cực phổ biến (nhớ tránh hát trong đám cưới thật!).",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "mot-vong-viet-nam",
+    "ten": "Một Vòng Việt Nam",
+    "tacGia": [
+      "Đông Thiên Đức"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Tùng Dương"
+    ],
+    "nam": 2023,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "tiec-tung",
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "vui",
+      "soi-dong"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 3,
+    "lyDoDoKho": "Giai điệu hào sảng giàu tự hào, cần cột hơi chắc",
+    "nhip": "vua",
+    "diepKhuc": "Dạo một vòng quanh Việt Nam nhìn non sông gấm hoa",
+    "goiY": "Cực kỳ hợp tiệc cơ quan, sự kiện gia đình và hát tập thể.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "bat-tinh-yeu-len",
+    "ten": "Bật Tình Yêu Lên",
+    "tacGia": [
+      "Tăng Duy Tân"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Tăng Duy Tân",
+      "Hòa Minzy"
+    ],
+    "nam": 2023,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "dam-cuoi",
+      "tiec-tung",
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "vui",
+      "lang-man",
+      "soi-dong"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "song-ca",
+    "doKho": 2,
+    "lyDoDoKho": "Song ca nam nữ nhịp vui tươi, điệp khúc cực bắt tai",
+    "nhip": "nhanh",
+    "diepKhuc": "Rót mật ngọt vào tai em tối nay",
+    "goiY": "Bài song ca đám cưới và tiệc vui được chọn nhiều nhất 2023–2025.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "thi-mau",
+    "ten": "Thị Mầu",
+    "tacGia": [
+      "Nguyễn Hoàng Phong"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Hòa Minzy"
+    ],
+    "nam": 2023,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "tiec-tung",
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "vui",
+      "soi-dong"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "nu",
+    "doKho": 3,
+    "lyDoDoKho": "Nhịp vui tươi có luyến láy chèo duyên dáng",
+    "nhip": "nhanh",
+    "diepKhuc": "",
+    "goiY": "Hợp khuấy động tiệc vui và phòng karaoke cho giọng nữ.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "nau-an-cho-em",
+    "ten": "Nấu Ăn Cho Em",
+    "tacGia": [
+      "Đen Vâu"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Đen Vâu",
+      "PiaLinh"
+    ],
+    "nam": 2023,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "ban-be",
+      "guitar",
+      "karaoke",
+      "tiec-tung"
+    ],
+    "tamTrang": [
+      "vui",
+      "lang-man"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "song-ca",
+    "doKho": 2,
+    "lyDoDoKho": "Điệp khúc nữ trong trẻo dễ hát, đoạn rap ấm áp gần gũi",
+    "nhip": "vua",
+    "diepKhuc": "Kìa mây mây ngang đầu kìa nắng nắng trên vai",
+    "goiY": "Rất hợp hát cùng bạn bè, chuyến đi thiện nguyện hoặc đàn guitar.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "a-loi",
+    "ten": "À Lôi",
+    "tacGia": [
+      "Double2T",
+      "Masew"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Double2T",
+      "Masew"
+    ],
+    "nam": 2023,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "tiec-tung",
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "vui",
+      "soi-dong"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp vui nhộn bắt tai, điệp khúc dễ hô theo cùng cả nhóm",
+    "nhip": "nhanh",
+    "diepKhuc": "Tại vì thích em nhiều quá nhưng em lại nói là à lôi",
+    "goiY": "Bài khuấy động phòng karaoke và tiệc liên hoan cực vui.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "waiting-for-you-mono",
+    "ten": "Waiting For You",
+    "tacGia": [
+      "MONO",
+      "Onionn"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "MONO"
+    ],
+    "nam": 2022,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "tiec-tung",
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "soi-dong",
+      "lang-man"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp synth-pop cuốn hút, điệp khúc lặp dễ hát",
+    "nhip": "nhanh",
+    "diepKhuc": "Lời nói gió bay ngàn lời hứa cũng chỉ là mây",
+    "goiY": "Rất hợp không khí tiệc trẻ trung và phòng karaoke.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "see-tinh",
+    "ten": "See Tình",
+    "tacGia": [
+      "DTAP"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Hoàng Thùy Linh"
+    ],
+    "nam": 2022,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "dam-cuoi",
+      "tiec-tung",
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "vui",
+      "soi-dong"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "nu",
+    "doKho": 1,
+    "lyDoDoKho": "Giai điệu viral toàn cầu, nhịp vui cực dễ hát và nhảy theo",
+    "nhip": "nhanh",
+    "diepKhuc": "Tình tình tình tang tang tính tang",
+    "goiY": "Bài khuấy động số một cho tiệc cưới, tiệc công ty và karaoke.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "de-vuong",
+    "ten": "Đế Vương",
+    "tacGia": [
+      "Đình Dũng"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Đình Dũng"
+    ],
+    "nam": 2021,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 3,
+    "lyDoDoKho": "Điệp khúc lên cao và có sắc thái cổ phong",
+    "nhip": "vua",
+    "diepKhuc": "Một bậc quân vương mang trong tim hình hài đất nước",
+    "goiY": "Bài tủ của nhiều anh em ở phòng karaoke từ 2021 đến nay.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "ai-chung-tinh-duoc-mai",
+    "ten": "Ai Chung Tình Được Mãi",
+    "tacGia": [
+      "Đông Thiên Đức"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Đinh Tùng Huy",
+      "Lệ Quyên"
+    ],
+    "nam": 2021,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu ballad dễ thuộc, rất dễ hát ở phòng karaoke",
+    "nhip": "cham",
+    "diepKhuc": "Nhiều khi muốn một mình nhưng sợ cô đơn",
+    "goiY": "Một trong những bài karaoke quốc dân của những năm gần đây.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "em-dong-y-i-do",
+    "ten": "Em Đồng Ý (I Do)",
+    "tacGia": [
+      "Đức Phúc",
+      "911",
+      "Khắc Hưng"
+    ],
+    "tacGiaLoiViet": "Khắc Hưng",
+    "caSi": [
+      "Đức Phúc",
+      "911"
+    ],
+    "nam": 2023,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "dam-cuoi",
+      "tiec-tung",
+      "karaoke",
+      "piano"
+    ],
+    "tamTrang": [
+      "vui",
+      "lang-man"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Song ngữ Việt – Anh ngọt ngào, nhịp vừa rất dễ hát",
+    "nhip": "vua",
+    "diepKhuc": "Em đồng ý sẽ cùng anh đi đến hết cuộc đời",
+    "goiY": "Bài hát đám cưới đình đám 2023–2025, dễ hát và cực ý nghĩa.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "le-luu-ly",
+    "ten": "Lệ Lưu Ly",
+    "tacGia": [
+      "DT Tập Rap",
+      "Drum7"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Vũ Phụng Tiên",
+      "DT Tập Rap"
+    ],
+    "nam": 2023,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nu",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu nhẹ nhàng bắt tai, điệp khúc dễ vào",
+    "nhip": "vua",
+    "diepKhuc": "",
+    "goiY": "Hợp hát karaoke cùng bạn bè thế hệ Gen Z và 9x.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "sau-loi-tu-khuoc",
+    "ten": "Sau Lời Từ Khước",
+    "tacGia": [
+      "Phan Mạnh Quỳnh"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Phan Mạnh Quỳnh"
+    ],
+    "nam": 2024,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "karaoke",
+      "piano",
+      "guitar"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 3,
+    "lyDoDoKho": "Nhạc phim Mai, giai điệu tự sự giàu cảm xúc và cần ngân mượt",
+    "nhip": "cham",
+    "diepKhuc": "Từ chối hiểu lòng nhau sau lời từ khước",
+    "goiY": "Rất hợp đệm piano, guitar hoặc hát karaoke sâu lắng.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "neu-luc-do",
+    "ten": "Nếu Lúc Đó",
+    "tacGia": [
+      "tlinh",
+      "2pillz"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "tlinh"
+    ],
+    "nam": 2023,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "piano"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nu",
+    "doKho": 2,
+    "lyDoDoKho": "R&B ballad mềm mại, nhiều câu tâm sự gần gũi",
+    "nhip": "cham",
+    "diepKhuc": "Nếu lúc đó em không buông tay nếu lúc đó anh không lung lay",
+    "goiY": "Hit lớn của tlinh rất được giới trẻ ưa chuộng khi đi karaoke.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "id-072019",
+    "ten": "id 072019",
+    "tacGia": [
+      "W/n"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "W/n",
+      "3107"
+    ],
+    "nam": 2023,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "karaoke",
+      "guitar",
+      "piano",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu nhẹ nhàng quen thuộc, dễ đệm guitar acoustic",
+    "nhip": "cham",
+    "diepKhuc": "Anh sẽ giữ mãi những ký ức của đôi ta",
+    "goiY": "Hợp hát acoustic guitar cùng nhóm bạn trẻ.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "die-with-a-smile",
+    "ten": "Die With A Smile",
+    "tacGia": [
+      "Lady Gaga",
+      "Bruno Mars",
+      "Dernst Emile II"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Lady Gaga",
+      "Bruno Mars"
+    ],
+    "nam": 2024,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "dam-cuoi",
+      "karaoke",
+      "piano",
+      "guitar"
+    ],
+    "tamTrang": [
+      "lang-man"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "song-ca",
+    "doKho": 4,
+    "lyDoDoKho": "Điệp khúc song ca lên cao nội lực, cực kỳ ấn tượng",
+    "nhip": "cham",
+    "diepKhuc": "If the world was ending I'd wanna be next to you",
+    "goiY": "Siêu phẩm song ca quốc tế 2024–2025, tuyệt đẹp cho đám cưới và piano.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "apt-rose-bruno-mars",
+    "ten": "APT.",
+    "tacGia": [
+      "Rosé",
+      "Bruno Mars",
+      "Amy Allen"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "ROSÉ",
+      "Bruno Mars"
+    ],
+    "nam": 2024,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "tiec-tung",
+      "karaoke",
+      "ban-be",
+      "dam-cuoi"
+    ],
+    "tamTrang": [
+      "vui",
+      "soi-dong"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "song-ca",
+    "doKho": 1,
+    "lyDoDoKho": "Điệp khúc ngắn vui nhộn, cả phòng nhảy và hát theo ngay lập tức",
+    "nhip": "nhanh",
+    "diepKhuc": "Apateu apateu apateu apateu uh huh uh huh",
+    "goiY": "Bài khuấy động tiệc tùng và karaoke hot nhất cuối 2024–2025.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "birds-of-a-feather",
+    "ten": "Birds of a Feather",
+    "tacGia": [
+      "Billie Eilish",
+      "Finneas O'Connell"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Billie Eilish"
+    ],
+    "nam": 2024,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "dam-cuoi",
+      "karaoke",
+      "guitar",
+      "piano",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "vui"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nu",
+    "doKho": 3,
+    "lyDoDoKho": "Nhịp pop tươi sáng, đoạn điệp khúc cuối lên cao ngọt ngào",
+    "nhip": "vua",
+    "diepKhuc": "Birds of a feather we should stick together I know",
+    "goiY": "Top hit toàn cầu 2024 rất hợp tiệc cưới trẻ và acoustic.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "espresso-sabrina-carpenter",
+    "ten": "Espresso",
+    "tacGia": [
+      "Sabrina Carpenter",
+      "Amy Allen",
+      "Julian Bunetta"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Sabrina Carpenter"
+    ],
+    "nam": 2024,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "tiec-tung",
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "vui",
+      "soi-dong"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nu",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp disco-pop vui tươi, dễ thương và bắt tai",
+    "nhip": "nhanh",
+    "diepKhuc": "Now he's thinkin' 'bout me every night oh is it that sweet",
+    "goiY": "Hợp khuấy động tiệc bạn bè trẻ trung và phòng karaoke.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "flowers-miley-cyrus",
+    "ten": "Flowers",
+    "tacGia": [
+      "Miley Cyrus",
+      "Gregory Aldae Hein",
+      "Michael Pollack"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Miley Cyrus"
+    ],
+    "nam": 2023,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "tiec-tung",
+      "karaoke",
+      "ban-be",
+      "guitar"
+    ],
+    "tamTrang": [
+      "vui",
+      "soi-dong"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "nu",
+    "doKho": 2,
+    "lyDoDoKho": "Vòng hợp âm cơ bản, tông trầm dễ hát cho cả nam và nữ",
+    "nhip": "vua",
+    "diepKhuc": "I can buy myself flowers write my name in the sand",
+    "goiY": "Bài hát tự tin vui tươi cực hợp phòng karaoke và tiệc bạn bè.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "until-i-found-you",
+    "ten": "Until I Found You",
+    "tacGia": [
+      "Stephen Sanchez"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Stephen Sanchez",
+      "Em Beihold"
+    ],
+    "nam": 2021,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "dam-cuoi",
+      "guitar",
+      "piano",
+      "karaoke"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "song-ca",
+    "doKho": 2,
+    "lyDoDoKho": "Chất retro 50s lãng mạn, nhịp 6/8 rất dễ đệm guitar và piano",
+    "nhip": "cham",
+    "diepKhuc": "I would never fall in love again until I found her",
+    "goiY": "Cực kỳ hợp tiệc cưới lãng mạn hoặc song ca acoustic.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "as-it-was",
+    "ten": "As It Was",
+    "tacGia": [
+      "Harry Styles",
+      "Thomas Hull",
+      "Tyler Johnson"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Harry Styles"
+    ],
+    "nam": 2022,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "tiec-tung",
+      "karaoke",
+      "ban-be",
+      "guitar"
+    ],
+    "tamTrang": [
+      "vui",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 1,
+    "lyDoDoKho": "Nhịp synth-pop vui tươi, quãng giọng vừa phải rất dễ hát",
+    "nhip": "nhanh",
+    "diepKhuc": "In this world it's just us you know it's not the same as it was",
+    "goiY": "Hợp hát karaoke cùng bạn bè hoặc buổi tụ họp trẻ trung.",
+    "doTinCay": "cao"
+  }
+]

@@ -1,0 +1,65 @@
+{
+  "updatedAt": "2026-12-28T06:00:00.000Z",
+  "sources": [
+    "Apple iTunes RSS Top Songs VN",
+    "Apple iTunes RSS Top Songs US"
+  ],
+  "items": [
+    {
+      "ten": "Hẹn Lần Sau",
+      "caSi": "MAYDAYs",
+      "nam": 2025,
+      "khuVuc": "VN",
+      "nguon": "Gợi ý khởi tạo (sẽ tự cập nhật từ RSS hàng tuần)"
+    },
+    {
+      "ten": "Không Thời Gian",
+      "caSi": "Dương Domic",
+      "nam": 2024,
+      "khuVuc": "VN",
+      "nguon": "Gợi ý khởi tạo (sẽ tự cập nhật từ RSS hàng tuần)"
+    },
+    {
+      "ten": "Pin Dự Phòng",
+      "caSi": "Dương Domic, Lou Hoàng",
+      "nam": 2024,
+      "khuVuc": "VN",
+      "nguon": "Gợi ý khởi tạo (sẽ tự cập nhật từ RSS hàng tuần)"
+    },
+    {
+      "ten": "Kén Cá Chọn Canh",
+      "caSi": "Hòa Minzy, Tuấn Cry",
+      "nam": 2024,
+      "khuVuc": "VN",
+      "nguon": "Gợi ý khởi tạo (sẽ tự cập nhật từ RSS hàng tuần)"
+    },
+    {
+      "ten": "Đánh Đổi",
+      "caSi": "Obito",
+      "nam": 2023,
+      "khuVuc": "VN",
+      "nguon": "Gợi ý khởi tạo (sẽ tự cập nhật từ RSS hàng tuần)"
+    },
+    {
+      "ten": "Good Luck, Babe!",
+      "caSi": "Chappell Roan",
+      "nam": 2024,
+      "khuVuc": "US",
+      "nguon": "Gợi ý khởi tạo (sẽ tự cập nhật từ RSS hàng tuần)"
+    },
+    {
+      "ten": "Beautiful Things",
+      "caSi": "Benson Boone",
+      "nam": 2024,
+      "khuVuc": "US",
+      "nguon": "Gợi ý khởi tạo (sẽ tự cập nhật từ RSS hàng tuần)"
+    },
+    {
+      "ten": "Lose Control",
+      "caSi": "Teddy Swims",
+      "nam": 2023,
+      "khuVuc": "US",
+      "nguon": "Gợi ý khởi tạo (sẽ tự cập nhật từ RSS hàng tuần)"
+    }
+  ]
+}
