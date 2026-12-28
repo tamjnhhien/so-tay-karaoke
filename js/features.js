@@ -3,6 +3,7 @@ import {
   SONG_NOTE_FIELDS,
   generateUUID,
   nowIso,
+  stampAfter,
   normalizeVietnamese,
 } from './constants.js';
 import { computeAllScores, validateImportPayload } from './merge.js';
@@ -70,6 +71,9 @@ export class KaraokeController {
     this.wakeLock = null;
     this.theme = 'dark';
     this.route = { tab: 'songs', param: null };
+    this.viewKey = null;
+    this.scrollByView = new Map();
+    this.noteDrafts = new Map(); // songId -> các ô ghi chú đang gõ, chưa bấm Lưu
   }
 
   async init() {
@@ -128,17 +132,38 @@ export class KaraokeController {
     return { tab: 'songs', param: null };
   }
 
-  async render({ preserveFocus = false } = {}) {
+  /**
+   * Vẽ lại sau khi đồng bộ; nếu đang gõ thì đợi gõ xong để không làm rơi chữ hay đóng bàn phím.
+   */
+  renderWhenIdle() {
+    const active = document.activeElement;
+    const main = document.getElementById('main-content');
+    if (main?.contains(active) && active.matches('input, textarea, select')) {
+      active.addEventListener('blur', () => setTimeout(() => this.renderWhenIdle(), 600), { once: true });
+      return;
+    }
+    this.render();
+  }
+
+  async render(options = {}) {
     this.route = this.parseRoute();
+    const { tab, param } = this.route;
+    // Trên điện thoại, danh sách và chi tiết bài là hai màn hình có vị trí cuộn riêng
+    const nextKey = tab === 'songs' && param && !this.isDesktop() ? `bai:${param}` : tab;
+    const changedView = nextKey !== this.viewKey;
+    if (changedView && this.viewKey) this.scrollByView.set(this.viewKey, window.scrollY);
+    await this.renderView(options);
+    if (changedView) {
+      this.viewKey = nextKey;
+      window.scrollTo(0, nextKey === 'songs' ? this.scrollByView.get('songs') || 0 : 0);
+    }
+  }
+
+  async renderView({ preserveFocus = false } = {}) {
     updateActiveNav(this.route.tab);
 
     const main = document.getElementById('main-content');
     if (!main) return;
-
-    const activeEl = preserveFocus ? document.activeElement : null;
-    const wasSearchFocused =
-      activeEl && activeEl.tagName === 'INPUT' && activeEl.type === 'search';
-    const selStart = wasSearchFocused ? activeEl.selectionStart : null;
 
     if (this.route.tab === 'songs') {
       const items = filterAndSortSongs(this.allSongs, {
@@ -167,8 +192,12 @@ export class KaraokeController {
         new Set(this.allSongs.map((s) => s.nam).filter((y) => Number.isInteger(y)))
       ).sort((a, b) => b - a);
 
+      // Khi đang gõ tìm kiếm phải giữ nguyên ô nhập, nếu không bộ gõ tiếng Việt sẽ bị ngắt giữa chừng
+      const liveSearch = preserveFocus ? main.querySelector('.search-bar-wrap') : null;
+      const container = liveSearch ? el('div') : main;
+
       renderSongsView({
-        container: main,
+        container,
         categories: this.categories,
         categoriesMap: this.categoriesMap,
         items,
@@ -179,6 +208,7 @@ export class KaraokeController {
         selectedSong,
         selectedScoreInfo,
         selectedNote,
+        noteDraft: selectedSong ? this.noteDrafts.get(selectedSong.id) || {} : {},
         setlists: this.personal.setlists,
         isDesktop: this.isDesktop(),
         handlers: {
@@ -211,20 +241,32 @@ export class KaraokeController {
           onIncrement: (song) => this.recordScoreEvent(song, 'cong'),
           onDecrement: (song) => this.recordScoreEvent(song, 'tru'),
           onMarkNotForMe: (song) => this.promptNotForMe(song),
-          onSaveSongNote: (songId, values) => this.saveSongNote(songId, values),
+          onNoteDraft: (songId, field, value) => {
+            this.noteDrafts.set(songId, { ...this.noteDrafts.get(songId), [field]: value });
+          },
+          onSaveSongNote: (songId) => this.saveSongNote(songId),
           onAddToSetlistPrompt: (song, lists) => this.promptAddToSetlist(song, lists),
           onQuickAddFromSearch: (title) => this.promptQuickAddSong(title),
         },
       });
 
-      if (wasSearchFocused) {
-        const nextSearch = main.querySelector('input[type="search"]');
-        if (nextSearch) {
-          nextSearch.focus();
-          if (typeof selStart === 'number') {
-            nextSearch.setSelectionRange(selStart, selStart);
-          }
+      if (liveSearch) {
+        const pane = liveSearch.parentNode;
+        const nextPane = container.querySelector('.list-pane');
+        const nextSearch = nextPane.querySelector('.search-bar-wrap');
+        for (const node of [...pane.children]) if (node !== liveSearch) node.remove();
+        let passed = false;
+        for (const node of [...nextPane.children]) {
+          if (node === nextSearch) passed = true;
+          else if (passed) pane.appendChild(node);
+          else pane.insertBefore(node, liveSearch);
         }
+        liveSearch.querySelector('.search-clear-btn')?.remove();
+        const clearBtn = nextSearch.querySelector('.search-clear-btn');
+        if (clearBtn) liveSearch.querySelector('.search-input-wrap').appendChild(clearBtn);
+        liveSearch
+          .querySelector('.filter-trigger-btn')
+          .replaceWith(nextSearch.querySelector('.filter-trigger-btn'));
       }
       return;
     }
@@ -292,20 +334,16 @@ export class KaraokeController {
             const norm = normalizeVietnamese(title);
             if (!norm) {
               this.duplicateWarning = '';
+              this.showDuplicateWarning(main);
               return;
             }
             const dup = this.allSongs.find(
               (s) => s.id !== editingId && normalizeVietnamese(s.ten) === norm
             );
-            const nextWarning = dup
+            this.duplicateWarning = dup
               ? `Cảnh báo: Bài "${dup.ten}" đã có sẵn trong sổ tay.`
               : '';
-            if (nextWarning !== this.duplicateWarning) {
-              this.duplicateWarning = nextWarning;
-              const existingBanner = main.querySelector('.banner');
-              if (existingBanner) existingBanner.textContent = nextWarning;
-              else if (nextWarning) this.render();
-            }
+            this.showDuplicateWarning(main);
           },
           onSaveCustomSong: (payload) => this.saveCustomSong(payload),
           onBulkAddCustomSongs: (raw, catId) => this.bulkAddCustomSongs(raw, catId),
@@ -355,6 +393,7 @@ export class KaraokeController {
               showToast('Không tự sao chép được, bạn hãy bôi đen UID để sao chép.');
             }
           },
+          onRestoreBackup: (backup) => this.restoreBackup(backup),
           onExportJson: () => this.exportJsonFile(),
           onImportFileSelected: (file) => this.handleImportFile(file),
           onSetTheme: (mode) => {
@@ -364,6 +403,13 @@ export class KaraokeController {
         },
       });
     }
+  }
+
+  showDuplicateWarning(main) {
+    const box = main.querySelector('.dup-warning');
+    if (!box) return;
+    box.textContent = this.duplicateWarning;
+    box.hidden = !this.duplicateWarning;
   }
 
   // ---------- Tính năng C: Đếm lượt & Không hợp với tôi ----------
@@ -406,7 +452,7 @@ export class KaraokeController {
     const updated = {
       ...existing,
       daXoa: true,
-      suaLuc: nowIso(),
+      suaLuc: stampAfter(existing.suaLuc),
     };
     await this.store.putRecord('events', updated, { enqueue: true });
     await this.reloadFromStore();
@@ -463,36 +509,28 @@ export class KaraokeController {
 
   // ---------- Tính năng B: Ghi chú riêng theo từng trường ----------
 
-  async saveSongNote(songId, values) {
-    const existing = (await this.store.getRecord('songNotes', songId)) || {
+  /**
+   * Chỉ ghi những ô người dùng thực sự sửa, để không đè ô vừa được máy khác cập nhật.
+   */
+  async saveSongNote(songId) {
+    const draft = this.noteDrafts.get(songId) || {};
+    const stored = await this.store.getRecord('songNotes', songId);
+    const existing = stored && stored.daXoa !== true ? stored : {};
+    const now = stampAfter(stored?.suaLuc);
+    const next = {
       songId,
-      diepKhuc: '',
-      tone: '',
-      capo: '',
-      maSo: '',
-      ghiChu: '',
-      trangThai: '',
-      fieldUpdatedAt: {},
+      fieldUpdatedAt: { ...(stored?.fieldUpdatedAt || {}) },
       daXoa: false,
-      suaLuc: null,
+      suaLuc: now,
     };
-
-    const now = nowIso();
-    const nextFieldUpdatedAt = { ...(existing.fieldUpdatedAt || {}) };
-    const next = { ...existing, songId, daXoa: false, suaLuc: now };
-
     for (const field of SONG_NOTE_FIELDS) {
-      const newVal = values[field] ?? '';
-      if (newVal !== (existing[field] ?? '')) {
-        next[field] = newVal;
-        nextFieldUpdatedAt[field] = now;
-      } else {
-        next[field] = existing[field] ?? '';
-      }
+      const oldVal = existing[field] ?? '';
+      next[field] = field in draft ? String(draft[field]).trim() : oldVal;
+      if (next[field] !== oldVal) next.fieldUpdatedAt[field] = now;
     }
-    next.fieldUpdatedAt = nextFieldUpdatedAt;
 
     await this.store.putRecord('songNotes', next, { enqueue: true });
+    this.noteDrafts.delete(songId);
     await this.reloadFromStore();
     this.render();
     this.syncManager.schedulePush();
@@ -581,7 +619,7 @@ export class KaraokeController {
     const updated = {
       ...sl,
       items: [...(sl.items || []), { songId, daHat: false, eventId: null }],
-      suaLuc: nowIso(),
+      suaLuc: stampAfter(sl.suaLuc),
     };
     await this.store.putRecord('setlists', updated, { enqueue: true });
     await this.reloadFromStore();
@@ -599,7 +637,7 @@ export class KaraokeController {
     [items[index], items[target]] = [items[target], items[index]];
     await this.store.putRecord(
       'setlists',
-      { ...sl, items, suaLuc: nowIso() },
+      { ...sl, items, suaLuc: stampAfter(sl.suaLuc) },
       { enqueue: true }
     );
     await this.reloadFromStore();
@@ -614,7 +652,7 @@ export class KaraokeController {
     items.splice(index, 1);
     await this.store.putRecord(
       'setlists',
-      { ...sl, items, suaLuc: nowIso() },
+      { ...sl, items, suaLuc: stampAfter(sl.suaLuc) },
       { enqueue: true }
     );
     await this.reloadFromStore();
@@ -648,7 +686,7 @@ export class KaraokeController {
 
     await this.store.putRecord(
       'setlists',
-      { ...sl, items, suaLuc: nowIso() },
+      { ...sl, items, suaLuc: stampAfter(sl.suaLuc) },
       { enqueue: true }
     );
     await this.reloadFromStore();
@@ -673,7 +711,7 @@ export class KaraokeController {
           onClick: async () => {
             await this.store.putRecord(
               'setlists',
-              { ...sl, daXoa: true, suaLuc: nowIso() },
+              { ...sl, daXoa: true, suaLuc: stampAfter(sl.suaLuc) },
               { enqueue: true }
             );
             await this.reloadFromStore();
@@ -689,16 +727,26 @@ export class KaraokeController {
 
   async openStageMode(setlist) {
     this.stageState = { setlist, index: 0 };
-    let wakeLockActive = false;
+    // iOS tự nhả khóa sáng màn hình khi chuyển ứng dụng, nên phải xin lại lúc quay về
+    this.onStageVisible = async () => {
+      if (document.visibilityState !== 'visible' || !this.stageState) return;
+      await this.acquireWakeLock();
+      this.renderStage();
+    };
+    document.addEventListener('visibilitychange', this.onStageVisible);
+    await this.acquireWakeLock();
+    this.renderStage();
+  }
+
+  async acquireWakeLock() {
+    this.wakeLock = null;
     try {
-      if ('wakeLock' in navigator && navigator.wakeLock?.request) {
+      if (navigator.wakeLock?.request) {
         this.wakeLock = await navigator.wakeLock.request('screen');
-        wakeLockActive = true;
       }
     } catch {
-      wakeLockActive = false;
+      this.wakeLock = null;
     }
-    this.renderStage(wakeLockActive);
   }
 
   renderStage(wakeLockActive = Boolean(this.wakeLock)) {
@@ -718,6 +766,7 @@ export class KaraokeController {
   }
 
   async closeStageMode() {
+    document.removeEventListener('visibilitychange', this.onStageVisible);
     this.stageState = null;
     const root = document.getElementById('stage-root');
     if (root) root.hidden = true;
@@ -787,7 +836,7 @@ export class KaraokeController {
       doTinCay: 'cao',
       daXoa: false,
       taoLuc: existing?.taoLuc || now,
-      suaLuc: now,
+      suaLuc: stampAfter(existing?.suaLuc),
     };
 
     await this.store.putRecord('customSongs', record, { enqueue: true });
@@ -850,7 +899,7 @@ export class KaraokeController {
                 .map((x) => x.trim())
                 .filter(Boolean),
               tacGia: [],
-              nam: new Date().getFullYear(),
+              nam: null,
               diepKhuc: '',
               doKho: 2,
               dip: ['karaoke'],
@@ -968,7 +1017,7 @@ export class KaraokeController {
           onClick: async () => {
             await this.store.putRecord(
               'customSongs',
-              { ...song, daXoa: true, suaLuc: nowIso() },
+              { ...song, daXoa: true, suaLuc: stampAfter(song.suaLuc) },
               { enqueue: true }
             );
             await this.reloadFromStore();
@@ -1030,12 +1079,23 @@ export class KaraokeController {
       return;
     }
 
-    const syncActive = this.syncManager.isSignedIn();
+    this.promptImport(check.normalized, 'Tệp hợp lệ');
+  }
+
+  restoreBackup(backup) {
+    const check = validateImportPayload(backup.data);
+    if (check.ok) this.promptImport(check.normalized, 'Bản sao tự động');
+    else showToast('Bản sao này bị hỏng, không khôi phục được.');
+  }
+
+  promptImport(data, label) {
+    const syncActive = this.syncManager.sessionExpected;
+    const live = (list) => list.filter((r) => r.daXoa !== true).length;
     openModal({
       title: 'Chọn cách nhập dữ liệu',
       bodyNodes: [
         el('p', {
-          text: `Tệp hợp lệ: ${check.normalized.events.length} sự kiện lượt hát, ${check.normalized.songNotes.length} ghi chú, ${check.normalized.customSongs.length} bài riêng, ${check.normalized.setlists.length} buổi hát.`,
+          text: `${label}: ${live(data.events)} lượt bấm, ${live(data.songNotes)} ghi chú, ${live(data.customSongs)} bài riêng, ${live(data.setlists)} buổi hát.`,
         }),
         el('p', {
           className: 'muted',
@@ -1055,17 +1115,17 @@ export class KaraokeController {
           variant: 'danger',
           onClick: async () => {
             if (syncActive) {
-              this.confirmReplaceWhileSynced(check.normalized);
+              this.confirmReplaceWhileSynced(data);
               return;
             }
-            await this.executeImport(check.normalized, 'replace');
+            await this.executeImport(data, 'replace');
           },
         },
         {
           label: 'Gộp dữ liệu (Khuyên dùng)',
           variant: 'primary',
           onClick: async () => {
-            await this.executeImport(check.normalized, 'merge');
+            await this.executeImport(data, 'merge');
           },
         },
       ],

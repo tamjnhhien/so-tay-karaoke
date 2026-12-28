@@ -29,7 +29,7 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Kiểm tra dữ liệu 240 bài hát
+      - name: Kiểm tra dữ liệu bài hát
         run: node scripts/validate.mjs
 
       - name: Chạy kiểm thử đơn vị (node --test)
@@ -46,6 +46,11 @@ jobs:
     steps:
       - name: Lấy mã nguồn
         uses: actions/checkout@v4
+
+      - name: Gắn mã phiên bản cho bộ nhớ offline
+        run: |
+          sed -i "s/const CACHE_VERSION = 'dev'/const CACHE_VERSION = '${GITHUB_SHA::12}'/" sw.js
+          grep -q "${GITHUB_SHA::12}" sw.js
 
       - name: Cấu hình GitHub Pages
         uses: actions/configure-pages@v5

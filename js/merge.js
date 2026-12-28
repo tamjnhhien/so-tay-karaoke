@@ -294,6 +294,16 @@ export function mergeSetlist(a, b) {
 }
 
 /**
+ * Gộp hai phiên bản của một bản ghi theo đúng quy tắc của collection.
+ */
+export function mergeRecord(collection, a, b) {
+  if (collection === 'events') return mergeEvent(a, b);
+  if (collection === 'songNotes') return mergeSongNote(a, b);
+  if (collection === 'customSongs') return mergeCustomSong(a, b);
+  return mergeSetlist(a, b);
+}
+
+/**
  * Gộp toàn bộ dữ liệu cá nhân (dùng cho Nhập JSON "Gộp" và đăng nhập đồng bộ lần đầu).
  */
 export function mergeAllData(local, incoming) {

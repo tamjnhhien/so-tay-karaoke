@@ -6,6 +6,7 @@ import { setBanner, updateSyncPill, showToast } from './ui.js';
 
 async function registerServiceWorker() {
   if (!('serviceWorker' in navigator)) return;
+  const hadController = Boolean(navigator.serviceWorker.controller);
   try {
     const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
 
@@ -35,9 +36,14 @@ async function registerServiceWorker() {
       });
     });
 
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') reg.update().catch(() => {});
+    });
+
     let refreshing = false;
     navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (refreshing) return;
+      // Lần đầu vào trang chưa có bản cũ nên không cần tải lại
+      if (refreshing || !hadController) return;
       refreshing = true;
       window.location.reload();
     });
@@ -82,7 +88,7 @@ async function bootstrap() {
     onDataChanged: async () => {
       if (controller) {
         await controller.reloadFromStore();
-        controller.render();
+        controller.renderWhenIdle();
       }
     },
     onNotify: (msg) => showToast(msg),
@@ -90,9 +96,6 @@ async function bootstrap() {
 
   controller = new KaraokeController({ store, syncManager, catalog });
   await controller.init();
-
-  // Khởi tạo đồng bộ (chỉ tải Firebase SDK nếu đã cấu hình và từng đăng nhập)
-  await syncManager.init();
 
   // Gắn sự kiện header
   document.getElementById('btn-theme-toggle')?.addEventListener('click', () => {
@@ -105,11 +108,19 @@ async function bootstrap() {
   });
 
   // Điều hướng hash & responsive layout
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   window.addEventListener('hashchange', () => controller.render());
+  document.querySelector('.skip-link')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    document.getElementById('main-content')?.focus();
+  });
   const mq = window.matchMedia('(min-width: 900px)');
   mq.addEventListener('change', () => controller.render());
 
   await controller.render();
+
+  // Mở danh sách trước rồi mới nối đồng bộ, để mạng yếu không làm trang đứng chờ
+  await syncManager.init();
 }
 
 bootstrap();

@@ -1,5 +1,5 @@
-import { SCHEMA_VERSION, nowIso, generateUUID } from './constants.js';
-import { mergeAllData, normalizeSongNote } from './merge.js';
+import { SCHEMA_VERSION, SONG_NOTE_FIELDS, nowIso, generateUUID, stampAfter } from './constants.js';
+import { mergeRecord, normalizeSongNote, stableSerialize } from './merge.js';
 
 const DB_NAME = 'so-tay-karaoke-db';
 const DB_VERSION = 1;
@@ -13,6 +13,31 @@ const STORES = [
   'syncQueue',
   'backups',
 ];
+
+const PERSONAL_STORES = ['events', 'songNotes', 'customSongs', 'setlists'];
+const MAX_AUTO_BACKUPS = 10;
+
+function docIdOf(storeName, record) {
+  if (storeName === 'events') return record.eventId;
+  if (storeName === 'songNotes') return record.songId;
+  return record.id;
+}
+
+/**
+ * token đổi sau mỗi lần sửa: nhờ đó việc "đã gửi xong" của bản cũ không xóa nhầm lượt chờ gửi của bản mới.
+ */
+function makeQueueItem(collection, record) {
+  const docId = docIdOf(collection, record);
+  return {
+    queueKey: `${collection}:${docId}`,
+    collection,
+    docId,
+    token: generateUUID(),
+    updatedAt: record.suaLuc || nowIso(),
+    attempts: 0,
+    nextRetryAt: 0,
+  };
+}
 
 function openIndexedDB() {
   return new Promise((resolve, reject) => {
@@ -150,23 +175,8 @@ export class LocalStore {
    * Ghi bản ghi và đưa vào syncQueue trong cùng một IndexedDB transaction (atomic).
    */
   async putRecord(storeName, record, { enqueue = true } = {}) {
-    const docId =
-      storeName === 'events'
-        ? record.eventId
-        : storeName === 'songNotes'
-        ? record.songId
-        : record.id;
-
-    const queueItem = enqueue
-      ? {
-          queueKey: `${storeName}:${docId}`,
-          collection: storeName,
-          docId,
-          updatedAt: record.suaLuc || nowIso(),
-          attempts: 0,
-          nextRetryAt: 0,
-        }
-      : null;
+    const docId = docIdOf(storeName, record);
+    const queueItem = enqueue ? makeQueueItem(storeName, record) : null;
 
     if (!this.db) {
       this.memory[storeName].set(docId, structuredClone(record));
@@ -198,70 +208,94 @@ export class LocalStore {
     return this.getAll('syncQueue');
   }
 
-  async removeFromSyncQueue(queueKey) {
+  /**
+   * Xóa khỏi hàng đợi, trừ khi bản ghi đã được sửa thêm trong lúc đang gửi (token khác).
+   */
+  async removeFromSyncQueue(item) {
     if (!this.db) {
-      this.memory.syncQueue.delete(queueKey);
+      if (this.memory.syncQueue.get(item.queueKey)?.token === item.token) {
+        this.memory.syncQueue.delete(item.queueKey);
+      }
       return;
     }
     const tx = this.db.transaction('syncQueue', 'readwrite');
-    tx.objectStore('syncQueue').delete(queueKey);
+    const store = tx.objectStore('syncQueue');
+    const req = store.get(item.queueKey);
+    req.onsuccess = () => {
+      if (req.result && req.result.token === item.token) store.delete(item.queueKey);
+    };
     await txDone(tx);
   }
 
   async updateSyncQueueItem(item) {
     if (!this.db) {
-      this.memory.syncQueue.set(item.queueKey, structuredClone(item));
+      if (this.memory.syncQueue.get(item.queueKey)?.token === item.token) {
+        this.memory.syncQueue.set(item.queueKey, structuredClone(item));
+      }
       return;
     }
     const tx = this.db.transaction('syncQueue', 'readwrite');
-    tx.objectStore('syncQueue').put(item);
+    const store = tx.objectStore('syncQueue');
+    const req = store.get(item.queueKey);
+    req.onsuccess = () => {
+      if (req.result && req.result.token === item.token) store.put(item);
+    };
     await txDone(tx);
+  }
+
+  /**
+   * Gộp các bản ghi nhận được vào dữ liệu trên máy. Đọc và ghi nằm trong cùng một transaction
+   * nên thao tác bấm đúng lúc đang đồng bộ không bị ghi đè. Trả về true nếu có gì thay đổi.
+   */
+  async mergeIncoming(data, { enqueue = false } = {}) {
+    let changed = false;
+    const apply = (name, current, incoming, put, putQueue) => {
+      const next = current
+        ? mergeRecord(name, current, incoming)
+        : name === 'songNotes'
+        ? normalizeSongNote(incoming)
+        : { ...incoming };
+      const base = name === 'songNotes' && current ? normalizeSongNote(current) : current;
+      if (!base || stableSerialize(base) !== stableSerialize(next)) {
+        changed = true;
+        put(next);
+      }
+      if (enqueue) putQueue(makeQueueItem(name, next));
+    };
+
+    if (!this.db) {
+      for (const name of PERSONAL_STORES) {
+        for (const rec of data[name] || []) {
+          const id = docIdOf(name, rec);
+          apply(
+            name,
+            this.memory[name].get(id),
+            rec,
+            (next) => this.memory[name].set(id, structuredClone(next)),
+            (q) => this.memory.syncQueue.set(q.queueKey, q)
+          );
+        }
+      }
+      return changed;
+    }
+
+    const tx = this.db.transaction([...PERSONAL_STORES, 'syncQueue'], 'readwrite');
+    const queueStore = tx.objectStore('syncQueue');
+    for (const name of PERSONAL_STORES) {
+      const store = tx.objectStore(name);
+      for (const rec of data[name] || []) {
+        const req = store.get(docIdOf(name, rec));
+        req.onsuccess = () =>
+          apply(name, req.result, rec, (next) => store.put(next), (q) => queueStore.put(q));
+      }
+    }
+    await txDone(tx);
+    return changed;
   }
 
   async enqueueAllForSync() {
     const all = await this.loadAllPersonalData();
-    const items = [];
-    for (const ev of all.events) {
-      items.push({
-        queueKey: `events:${ev.eventId}`,
-        collection: 'events',
-        docId: ev.eventId,
-        updatedAt: ev.suaLuc || nowIso(),
-        attempts: 0,
-        nextRetryAt: 0,
-      });
-    }
-    for (const n of all.songNotes) {
-      items.push({
-        queueKey: `songNotes:${n.songId}`,
-        collection: 'songNotes',
-        docId: n.songId,
-        updatedAt: n.suaLuc || nowIso(),
-        attempts: 0,
-        nextRetryAt: 0,
-      });
-    }
-    for (const s of all.customSongs) {
-      items.push({
-        queueKey: `customSongs:${s.id}`,
-        collection: 'customSongs',
-        docId: s.id,
-        updatedAt: s.suaLuc || nowIso(),
-        attempts: 0,
-        nextRetryAt: 0,
-      });
-    }
-    for (const sl of all.setlists) {
-      items.push({
-        queueKey: `setlists:${sl.id}`,
-        collection: 'setlists',
-        docId: sl.id,
-        updatedAt: sl.suaLuc || nowIso(),
-        attempts: 0,
-        nextRetryAt: 0,
-      });
-    }
-
+    const items = PERSONAL_STORES.flatMap((name) => all[name].map((rec) => makeQueueItem(name, rec)));
     if (!this.db) {
       for (const item of items) this.memory.syncQueue.set(item.queueKey, item);
       return;
@@ -287,6 +321,12 @@ export class LocalStore {
     const tx = this.db.transaction('backups', 'readwrite');
     tx.objectStore('backups').put(backup);
     await txDone(tx);
+    const old = (await this.listBackups()).slice(MAX_AUTO_BACKUPS);
+    if (old.length > 0) {
+      const cleanup = this.db.transaction('backups', 'readwrite');
+      for (const b of old) cleanup.objectStore('backups').delete(b.id);
+      await txDone(cleanup);
+    }
     return backup;
   }
 
@@ -317,39 +357,51 @@ export class LocalStore {
     if (mode === 'replace') {
       await this.saveAutoBackup('Trước khi thay thế dữ liệu từ tệp sao lưu');
       const existing = await this.loadAllPersonalData();
-      const now = nowIso();
+      const all = [
+        ...PERSONAL_STORES.flatMap((name) => existing[name]),
+        ...PERSONAL_STORES.flatMap((name) => normalizedData[name]),
+      ];
+      // Mọi bản ghi mang mốc mới nhất để thắng bản cũ trên đám mây và trên máy khác
+      const now = stampAfter(...all.map((r) => r.suaLuc));
+      const allFieldsNow = Object.fromEntries(SONG_NOTE_FIELDS.map((f) => [f, now]));
 
-      // Khi thay thế và có đồng bộ: đánh dấu daXoa các bản ghi cũ không có trong bản mới
-      // để không bị dữ liệu cũ trên cloud làm sống lại.
-      const incomingEventIds = new Set(normalizedData.events.map((e) => e.eventId));
-      const incomingNoteIds = new Set(normalizedData.songNotes.map((n) => n.songId));
-      const incomingCustomIds = new Set(normalizedData.customSongs.map((s) => s.id));
-      const incomingSetlistIds = new Set(normalizedData.setlists.map((sl) => sl.id));
+      // Sự kiện đã xóa thì không sống lại được, nên lượt hát cần khôi phục phải mang eventId mới
+      const deletedIds = new Set(existing.events.filter((e) => e.daXoa).map((e) => e.eventId));
+      const newEventIds = new Map();
+      const finalEvents = normalizedData.events.map((e) => {
+        if (e.daXoa || !deletedIds.has(e.eventId)) return { ...e, suaLuc: now };
+        const eventId = generateUUID();
+        newEventIds.set(e.eventId, eventId);
+        return { ...e, eventId, suaLuc: now };
+      });
+      const finalNotes = normalizedData.songNotes.map((n) => ({
+        ...n,
+        fieldUpdatedAt: allFieldsNow,
+        suaLuc: now,
+      }));
+      const finalCustom = normalizedData.customSongs.map((s) => ({ ...s, suaLuc: now }));
+      const finalSetlists = normalizedData.setlists.map((sl) => ({
+        ...sl,
+        suaLuc: now,
+        items: (sl.items || []).map((it) =>
+          newEventIds.has(it.eventId) ? { ...it, eventId: newEventIds.get(it.eventId) } : it
+        ),
+      }));
 
-      const finalEvents = [
-        ...normalizedData.events,
-        ...existing.events
-          .filter((e) => !incomingEventIds.has(e.eventId))
-          .map((e) => ({ ...e, daXoa: true, suaLuc: now })),
-      ];
-      const finalNotes = [
-        ...normalizedData.songNotes,
-        ...existing.songNotes
-          .filter((n) => !incomingNoteIds.has(n.songId))
-          .map((n) => ({ ...n, daXoa: true, suaLuc: now })),
-      ];
-      const finalCustom = [
-        ...normalizedData.customSongs,
-        ...existing.customSongs
-          .filter((s) => !incomingCustomIds.has(s.id))
-          .map((s) => ({ ...s, daXoa: true, suaLuc: now })),
-      ];
-      const finalSetlists = [
-        ...normalizedData.setlists,
-        ...existing.setlists
-          .filter((sl) => !incomingSetlistIds.has(sl.id))
-          .map((sl) => ({ ...sl, daXoa: true, suaLuc: now })),
-      ];
+      // Bản ghi cũ không có trong tệp: đánh dấu xóa để không sống lại từ đám mây
+      const addTombstones = (name, target, blank = {}) => {
+        const kept = new Set(target.map((r) => docIdOf(name, r)));
+        for (const r of existing[name]) {
+          if (!kept.has(docIdOf(name, r))) target.push({ ...r, ...blank, daXoa: true, suaLuc: now });
+        }
+      };
+      addTombstones('events', finalEvents);
+      addTombstones('songNotes', finalNotes, {
+        ...Object.fromEntries(SONG_NOTE_FIELDS.map((f) => [f, ''])),
+        fieldUpdatedAt: allFieldsNow,
+      });
+      addTombstones('customSongs', finalCustom);
+      addTombstones('setlists', finalSetlists);
 
       await this.writeFullPersonalData(
         {
@@ -364,9 +416,7 @@ export class LocalStore {
     }
 
     // mode === 'merge'
-    const current = await this.loadAllPersonalData();
-    const merged = mergeAllData(current, normalizedData);
-    await this.writeFullPersonalData(merged, { clearFirst: false, enqueueSync });
+    await this.mergeIncoming(normalizedData, { enqueue: enqueueSync });
   }
 
   async writeFullPersonalData(data, { clearFirst = false, enqueueSync = false } = {}) {
@@ -383,14 +433,7 @@ export class LocalStore {
         for (const r of rows) {
           this.memory[name].set(r[keyField], structuredClone(r));
           if (enqueueSync) {
-            this.memory.syncQueue.set(`${name}:${r[keyField]}`, {
-              queueKey: `${name}:${r[keyField]}`,
-              collection: name,
-              docId: r[keyField],
-              updatedAt: r.suaLuc || nowIso(),
-              attempts: 0,
-              nextRetryAt: 0,
-            });
+            this.memory.syncQueue.set(`${name}:${r[keyField]}`, makeQueueItem(name, r));
           }
         }
       }
@@ -409,14 +452,7 @@ export class LocalStore {
       for (const r of rows) {
         store.put(r);
         if (queueStore) {
-          queueStore.put({
-            queueKey: `${name}:${r[keyField]}`,
-            collection: name,
-            docId: r[keyField],
-            updatedAt: r.suaLuc || nowIso(),
-            attempts: 0,
-            nextRetryAt: 0,
-          });
+          queueStore.put(makeQueueItem(name, r));
         }
       }
     }

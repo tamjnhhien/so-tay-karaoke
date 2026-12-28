@@ -1,12 +1,5 @@
 import { firebaseConfig } from './firebase-config.js';
-import {
-  mergeEvent,
-  mergeSongNote,
-  mergeCustomSong,
-  mergeSetlist,
-  mergeAllData,
-  normalizeSongNote,
-} from './merge.js';
+import { mergeRecord, normalizeSongNote } from './merge.js';
 import { formatTimeShortVN, nowIso } from './constants.js';
 
 // Ghim phiên bản cụ thể có thật của Firebase Modular SDK từ gstatic chính thức
@@ -27,13 +20,6 @@ function getDocKeyField(collection) {
   if (collection === 'events') return 'eventId';
   if (collection === 'songNotes') return 'songId';
   return 'id';
-}
-
-function mergeByCollection(collection, localDoc, remoteDoc) {
-  if (collection === 'events') return mergeEvent(localDoc, remoteDoc);
-  if (collection === 'songNotes') return mergeSongNote(localDoc, remoteDoc);
-  if (collection === 'customSongs') return mergeCustomSong(localDoc, remoteDoc);
-  return mergeSetlist(localDoc, remoteDoc);
 }
 
 function stripServerFields(docData) {
@@ -74,6 +60,10 @@ export class SyncManager {
     this.user = null;
 
     this.syncing = false;
+    this.rerunNeeded = false; // có thay đổi mới trong lúc đang đồng bộ
+    this.sdkPromise = null;
+    this.session = null; // { uid, promise }: mỗi lần đăng nhập chỉ xử lý một lần
+    this.sessionExpected = false; // máy này từng đăng nhập và chưa đăng xuất
     this.lastSyncedAt = null;
     this.lastError = null;
     this.popupBlockedHelp = null;
@@ -99,53 +89,63 @@ export class SyncManager {
   }
 
   async init() {
-    this.lastSyncedAt = await this.store.getMeta('lastSyncedAt');
-    await this.emitStatus();
+    window.addEventListener('online', () => this.resume());
+    window.addEventListener('offline', () => this.emitStatus());
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') this.resume();
+    });
 
+    this.lastSyncedAt = await this.store.getMeta('lastSyncedAt');
     // Chỉ tải Firebase SDK nếu đã cấu hình VÀ người dùng đã từng đăng nhập trước đó
-    const hadSession = await this.store.getMeta('syncEnabled');
-    if (this.configured && hadSession) {
+    this.sessionExpected = Boolean(this.configured && (await this.store.getMeta('syncEnabled')));
+    await this.resume();
+  }
+
+  /**
+   * Có mạng lại hoặc quay lại trang: đồng bộ, hoặc nối lại phiên nếu lần trước chưa tải được SDK.
+   */
+  async resume() {
+    await this.emitStatus();
+    if (this.user) {
+      await this.syncNow();
+    } else if (this.sessionExpected && navigator.onLine) {
       await this.ensureSdkLoaded();
     }
-
-    // Lắng nghe sự kiện có mạng lại và quay lại tab
-    window.addEventListener('online', () => {
-      this.emitStatus();
-      if (this.user) this.syncNow();
-    });
-    window.addEventListener('offline', () => {
-      this.emitStatus();
-    });
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible' && this.user) {
-        this.syncNow();
-      }
-    });
   }
 
   async ensureSdkLoaded() {
     if (!this.configured) return false;
     if (this.sdk) return true;
+    if (!this.sdkPromise) {
+      this.sdkPromise = this.loadSdk().finally(() => {
+        this.sdkPromise = null;
+      });
+    }
+    return this.sdkPromise;
+  }
 
+  async loadSdk() {
     try {
       const [appMod, authMod, fsMod] = await Promise.all([
         import(`${GSTATIC_BASE}/firebase-app.js`),
         import(`${GSTATIC_BASE}/firebase-auth.js`),
         import(`${GSTATIC_BASE}/firebase-firestore.js`),
       ]);
-      this.sdk = { appMod, authMod, fsMod };
       this.app = appMod.getApps().length
         ? appMod.getApps()[0]
         : appMod.initializeApp(firebaseConfig);
       this.auth = authMod.getAuth(this.app);
       this.db = fsMod.getFirestore(this.app);
+      this.sdk = { appMod, authMod, fsMod };
+      this.lastError = null;
 
       authMod.onAuthStateChanged(this.auth, async (user) => {
-        const prevUid = this.user?.uid || null;
         this.user = user || null;
         if (user) {
-          await this.store.setMeta('syncEnabled', true);
-          await this.handleAccountSession(user, prevUid);
+          await this.openSession(user);
+        } else {
+          this.session = null;
+          this.sessionExpected = false;
         }
         await this.emitStatus();
       });
@@ -181,8 +181,7 @@ export class SyncManager {
     try {
       const cred = await authMod.signInWithPopup(this.auth, provider);
       this.user = cred.user;
-      await this.store.setMeta('syncEnabled', true);
-      await this.handleAccountSession(cred.user, null);
+      await this.openSession(cred.user);
       await this.emitStatus();
     } catch (err) {
       const code = err?.code || '';
@@ -201,12 +200,26 @@ export class SyncManager {
   }
 
   /**
+   * Firebase báo đăng nhập ở hai nơi (kết quả popup và onAuthStateChanged); chỉ xử lý một lần.
+   */
+  openSession(user) {
+    if (this.session?.uid !== user.uid) {
+      this.sessionExpected = true;
+      this.slotInfo = null;
+      const promise = this.store
+        .setMeta('syncEnabled', true)
+        .then(() => this.handleAccountSession(user));
+      this.session = { uid: user.uid, promise };
+    }
+    return this.session.promise;
+  }
+
+  /**
    * Xử lý chuyển đổi tài khoản hoặc đăng nhập lần đầu:
    * - Không tự trộn dữ liệu hai tài khoản Google khác nhau.
    * - Lần đầu đăng nhập trên máy đã có dữ liệu: tự lưu bản sao dự phòng rồi gộp local + cloud.
    */
-  async handleAccountSession(user, prevUid) {
-    if (prevUid && prevUid === user.uid) return;
+  async handleAccountSession(user) {
     const lastUid = await this.store.getMeta('lastSyncedUid');
 
     if (lastUid && lastUid !== user.uid) {
@@ -215,7 +228,8 @@ export class SyncManager {
       await this.store.clearAllPersonalData();
       await this.store.setMeta('lastPullCursorMs', 0);
       await this.store.setMeta('lastSyncedUid', user.uid);
-      this.onNotify('Đã chuyển sang tài khoản Google khác. Dữ liệu cũ đã được sao lưu cục bộ và không bị trộn.');
+      await this.onDataChanged();
+      this.onNotify('Đã chuyển sang tài khoản Google khác. Dữ liệu cũ đã được sao lưu cục bộ và không bị trộn; có thể khôi phục trong Cài đặt.');
       await this.syncNow({ fullPull: true });
       return;
     }
@@ -253,6 +267,9 @@ export class SyncManager {
       }
     }
     this.user = null;
+    this.session = null;
+    this.sessionExpected = false;
+    this.slotInfo = null;
     this.lastError = null;
     await this.store.setMeta('syncEnabled', false);
 
@@ -288,7 +305,10 @@ export class SyncManager {
       if (manual) this.onNotify('Đang mất mạng. Các thay đổi đã lưu an toàn trên máy và sẽ tự gửi khi có mạng.');
       return;
     }
-    if (this.syncing) return;
+    if (this.syncing) {
+      this.rerunNeeded = true;
+      return;
+    }
 
     this.syncing = true;
     this.lastError = null;
@@ -298,6 +318,8 @@ export class SyncManager {
       await this.ensureAccessSlot();
       await this.pushQueue({ ignoreBackoff: manual });
       const changed = await this.pullDelta({ fullPull });
+      const waiting = await this.store.getSyncQueue();
+      if (waiting.some((q) => q.nextRetryAt > 0)) this.scheduleRetry();
       this.lastSyncedAt = nowIso();
       await this.store.setMeta('lastSyncedAt', this.lastSyncedAt);
       if (changed) {
@@ -305,6 +327,8 @@ export class SyncManager {
       }
     } catch (err) {
       const code = err?.code || '';
+      if (code === 'account-changed') return;
+      if (code === 'permission-denied') this.slotInfo = null;
       if (code === 'slots-full') {
         this.lastError =
           'Sổ tay đã đủ giới hạn 10/10 tài khoản đồng bộ. Bạn vẫn dùng được đầy đủ tính năng lưu trên máy này.';
@@ -322,7 +346,22 @@ export class SyncManager {
       }
     } finally {
       this.syncing = false;
+      if (this.rerunNeeded) {
+        this.rerunNeeded = false;
+        this.schedulePush();
+      }
       await this.emitStatus();
+    }
+  }
+
+  /**
+   * Dừng nếu người dùng đã đăng xuất hoặc đổi tài khoản giữa chừng, để không ghi nhầm dữ liệu.
+   */
+  assertAccount(uid) {
+    if (this.user?.uid !== uid) {
+      const err = new Error('Tài khoản đã thay đổi.');
+      err.code = 'account-changed';
+      throw err;
     }
   }
 
@@ -331,6 +370,7 @@ export class SyncManager {
    * Quy tắc giới hạn 10 suất được thực thi cứng ngay ở tầng server bằng firestore.rules.
    */
   async ensureAccessSlot() {
+    if (this.slotInfo) return; // đã xác nhận trong phiên này
     const { fsMod } = this.sdk;
     const uid = this.user.uid;
     const rosterRef = fsMod.doc(this.db, 'appMeta', 'allowedUsers');
@@ -368,6 +408,17 @@ export class SyncManager {
         updatedAt: fsMod.serverTimestamp(),
       });
       return { used: usedCount + 1, max: maxUsers };
+    }).catch(async (err) => {
+      if (err?.code !== 'slots-full') throw err;
+      // Chủ dự án luôn có quyền theo firestore.rules, kể cả khi người khác đã lấy hết 10 suất
+      try {
+        await fsMod.getDocs(
+          fsMod.query(fsMod.collection(this.db, 'users', uid, 'events'), fsMod.limit(1))
+        );
+        return { used: 10, max: 10 };
+      } catch {
+        throw err;
+      }
     });
 
     this.slotInfo = result;
@@ -388,7 +439,7 @@ export class SyncManager {
       }
       const localRecord = await this.store.getRecord(item.collection, item.docId);
       if (!localRecord) {
-        await this.store.removeFromSyncQueue(item.queueKey);
+        await this.store.removeFromSyncQueue(item);
         continue;
       }
 
@@ -399,7 +450,7 @@ export class SyncManager {
           const snap = await tx.get(ref);
           const remote = snap.exists() ? stripServerFields(snap.data()) : null;
           const next = remote
-            ? mergeByCollection(item.collection, localRecord, remote)
+            ? mergeRecord(item.collection, localRecord, remote)
             : item.collection === 'songNotes'
             ? normalizeSongNote(localRecord)
             : { ...localRecord };
@@ -410,10 +461,13 @@ export class SyncManager {
           return next;
         });
 
-        await this.store.putRecord(item.collection, merged, { enqueue: false });
+        this.assertAccount(uid);
+        // Gộp chứ không ghi đè: người dùng có thể vừa sửa tiếp trong lúc đang gửi
+        await this.store.mergeIncoming({ [item.collection]: [merged] });
         // Chỉ xóa khỏi hàng đợi sau khi Firestore xác nhận đã ghi thành công
-        await this.store.removeFromSyncQueue(item.queueKey);
+        await this.store.removeFromSyncQueue(item);
       } catch (err) {
+        if (err?.code === 'account-changed') throw err;
         if (!firstError) firstError = err;
         const attempts = (item.attempts || 0) + 1;
         const delay = Math.min(MAX_RETRY_MS, BASE_RETRY_MS * Math.pow(2, attempts - 1));
@@ -469,20 +523,10 @@ export class SyncManager {
       });
     }
 
-    const totalPulled =
-      incoming.events.length +
-      incoming.songNotes.length +
-      incoming.customSongs.length +
-      incoming.setlists.length;
-
-    if (totalPulled > 0) {
-      const current = await this.store.loadAllPersonalData();
-      const merged = mergeAllData(current, incoming);
-      await this.store.writeFullPersonalData(merged, { clearFirst: false, enqueueSync: false });
-    }
-
-    await this.store.setMeta('lastPullCursorMs', maxServerMs || Date.now());
-    return totalPulled > 0;
+    this.assertAccount(uid);
+    const changed = await this.store.mergeIncoming(incoming);
+    await this.store.setMeta('lastPullCursorMs', maxServerMs);
+    return changed;
   }
 
   scheduleRetry() {
@@ -500,6 +544,20 @@ export class SyncManager {
 
     if (!this.configured) {
       return { state: 'local', text: 'Lưu trên máy', showSyncBtn: false };
+    }
+    if (!this.user && this.sessionExpected) {
+      if (this.lastError && navigator.onLine) {
+        return { state: 'error', text: 'Chưa kết nối được đồng bộ, dữ liệu vẫn lưu trên máy', showSyncBtn: false };
+      }
+      return {
+        state: 'offline',
+        text: navigator.onLine
+          ? 'Đang kết nối đồng bộ…'
+          : pending > 0
+          ? `Mất mạng, còn ${pending} thay đổi chờ gửi`
+          : 'Đang mất mạng',
+        showSyncBtn: false,
+      };
     }
     if (!this.user) {
       return { state: 'local', text: 'Chưa đăng nhập đồng bộ', showSyncBtn: false };
