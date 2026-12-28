@@ -1,0 +1,1104 @@
+[
+  {
+    "id": "que-huong-ba-mien",
+    "ten": "Quê Hương Ba Miền",
+    "tacGia": [
+      "Thanh Sơn"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Cẩm Ly",
+      "Quang Linh",
+      "Dương Hồng Loan"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "que-huong",
+    "dip": [
+      "dam-cuoi",
+      "tiec-tung",
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "vui",
+      "soi-dong"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp vui rộn ràng, ca từ gần gũi dễ hát",
+    "nhip": "nhanh",
+    "diepKhuc": "Rủ nhau đi về thăm quê hương ba miền",
+    "goiY": "Rất hợp tiệc đông người, đám cưới và liên hoan công ty.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "ve-mien-tay",
+    "ten": "Về Miền Tây",
+    "tacGia": [
+      "Tô Thanh Tùng"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Cẩm Ly",
+      "Quang Linh",
+      "Phi Nhung"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "que-huong",
+    "dip": [
+      "dam-cuoi",
+      "tiec-tung",
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "vui",
+      "soi-dong"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 1,
+    "lyDoDoKho": "Nhịp vui tươi, điệp khúc ai cũng hát theo được",
+    "nhip": "nhanh",
+    "diepKhuc": "Miền Tây ơi miền Tây nghe tiếng hò",
+    "goiY": "Bài khuấy động không khí cực tốt cho đám cưới và tiệc vui.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "ao-moi-ca-mau",
+    "ten": "Áo Mới Cà Mau",
+    "tacGia": [
+      "Thanh Sơn"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Phi Nhung",
+      "Cẩm Ly",
+      "Dương Hồng Loan"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "que-huong",
+    "dip": [
+      "dam-cuoi",
+      "tiec-tung",
+      "karaoke"
+    ],
+    "tamTrang": [
+      "vui",
+      "lang-man"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "nu",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu ngọt ngào, dễ lấy hơi và ngân nhẹ",
+    "nhip": "vua",
+    "diepKhuc": "Nghe nói Cà Mau xa lắm",
+    "goiY": "Hợp hát trong tiệc gia đình, đám cưới và karaoke.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "chiec-ao-ba-ba",
+    "ten": "Chiếc Áo Bà Ba",
+    "tacGia": [
+      "Trần Thiện Thanh"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Cẩm Ly",
+      "Hương Lan",
+      "Phi Nhung"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "que-huong",
+    "dip": [
+      "karaoke",
+      "tiec-tung",
+      "guitar"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "nu",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp êm dịu, chất dân ca Nam Bộ ngọt ngào",
+    "nhip": "cham",
+    "diepKhuc": "Chiếc áo bà ba trên dòng sông thăm thẳm",
+    "goiY": "Hợp hát tiệc gia đình hoặc karaoke cùng người lớn tuổi.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "bong-dien-dien",
+    "ten": "Bông Điên Điển",
+    "tacGia": [
+      "Hà Phương"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Phi Nhung",
+      "Cẩm Ly",
+      "Dương Hồng Loan"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "que-huong",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "nu",
+    "doKho": 3,
+    "lyDoDoKho": "Cần luyến láy mềm mại kiểu dân ca miền Tây",
+    "nhip": "cham",
+    "diepKhuc": "Muốn ăn bông súng mắm kho",
+    "goiY": "Hợp hát karaoke cho giọng nữ ngọt ngào.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "thuong-ve-mien-trung",
+    "ten": "Thương Về Miền Trung",
+    "tacGia": [
+      "Minh Kỳ"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Quang Lê",
+      "Quang Linh",
+      "Cẩm Ly"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "que-huong",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar"
+    ],
+    "tamTrang": [
+      "hoai-niem",
+      "buon"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu chậm rãi, rất dễ vào nhịp",
+    "nhip": "cham",
+    "diepKhuc": "Đã bao lâu rồi không về miền Trung",
+    "goiY": "Rất hợp hát cùng đồng hương miền Trung hoặc karaoke gia đình.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "hue-thuong",
+    "ten": "Huế Thương",
+    "tacGia": [
+      "An Thuyên"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Quang Linh",
+      "Vân Khánh",
+      "Quang Lê"
+    ],
+    "nam": 1992,
+    "loaiNam": "uoc-chung",
+    "theLoai": "que-huong",
+    "dip": [
+      "karaoke",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "hoai-niem",
+      "lang-man"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 3,
+    "lyDoDoKho": "Đoạn cao trào lên khá cao, cần giữ giọng mượt",
+    "nhip": "cham",
+    "diepKhuc": "Trở lại Huế thương bài thơ khắc trong chiếc nón",
+    "goiY": "Hợp hát karaoke hoặc acoustic sâu lắng cho người yêu Huế.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "neo-dau-ben-que",
+    "ten": "Neo Đậu Bến Quê",
+    "tacGia": [
+      "An Thuyên"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Quang Linh",
+      "Anh Thơ",
+      "Tân Nhàn"
+    ],
+    "nam": 1996,
+    "loaiNam": "uoc-chung",
+    "theLoai": "que-huong",
+    "dip": [
+      "karaoke",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "hoai-niem",
+      "lang-man"
+    ],
+    "doTuoi": [
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 3,
+    "lyDoDoKho": "Có câu luyến dân ca Nghệ Tĩnh và quãng giọng rộng",
+    "nhip": "cham",
+    "diepKhuc": "Câu đò đưa gọi bóng người xưa",
+    "goiY": "Hợp hát trong buổi gặp mặt đồng hương hoặc gia đình.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "cau-ho-ben-bo-hien-luong",
+    "ten": "Câu Hò Bên Bờ Hiền Lương",
+    "tacGia": [
+      "Hoàng Hiệp",
+      "Đằng Giao"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Thu Hiền",
+      "Anh Thơ",
+      "Quang Linh"
+    ],
+    "nam": 1957,
+    "loaiNam": "sang-tac",
+    "theLoai": "que-huong",
+    "dip": [
+      "karaoke",
+      "piano"
+    ],
+    "tamTrang": [
+      "hoai-niem",
+      "buon"
+    ],
+    "doTuoi": [
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "nu",
+    "doKho": 4,
+    "lyDoDoKho": "Đòi hỏi làn hơi dài và luyến láy dân ca chắc chắn",
+    "nhip": "cham",
+    "diepKhuc": "Hò ơi thuyền ơi có nhớ bến chăng",
+    "goiY": "Hợp hát tặng ông bà, bố mẹ thích dòng nhạc cách mạng trữ tình.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "tau-anh-qua-nui",
+    "ten": "Tàu Anh Qua Núi",
+    "tacGia": [
+      "Phan Lạc Hoa"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Thanh Hoa",
+      "Anh Thơ",
+      "Trọng Tấn"
+    ],
+    "nam": 1977,
+    "loaiNam": "sang-tac",
+    "theLoai": "que-huong",
+    "dip": [
+      "tiec-tung",
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "vui",
+      "soi-dong"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "nu",
+    "doKho": 3,
+    "lyDoDoKho": "Nhịp vui tươi nhưng có vài nốt cao sáng",
+    "nhip": "nhanh",
+    "diepKhuc": "Đi dọc Việt Nam theo bánh con tàu quay",
+    "goiY": "Rất hợp liên hoan cơ quan, họp mặt gia đình.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "dat-nuoc-tron-niem-vui",
+    "ten": "Đất Nước Trọn Niềm Vui",
+    "tacGia": [
+      "Hoàng Hà"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Trọng Tấn",
+      "Tạ Minh Tâm"
+    ],
+    "nam": 1975,
+    "loaiNam": "sang-tac",
+    "theLoai": "que-huong",
+    "dip": [
+      "tiec-tung",
+      "karaoke"
+    ],
+    "tamTrang": [
+      "vui",
+      "soi-dong"
+    ],
+    "doTuoi": [
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 4,
+    "lyDoDoKho": "Quãng giọng rất cao và vang, cần nội lực tốt",
+    "nhip": "nhanh",
+    "diepKhuc": "Ta muốn bay lên say ngắm sông núi hiên ngang",
+    "goiY": "Hợp liên hoan lớn, lễ kỷ niệm cho giọng nam khỏe.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "giai-dieu-to-quoc",
+    "ten": "Giai Điệu Tổ Quốc",
+    "tacGia": [
+      "Trần Tiến"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Trọng Tấn",
+      "Quang Thọ"
+    ],
+    "nam": 1980,
+    "loaiNam": "sang-tac",
+    "theLoai": "que-huong",
+    "dip": [
+      "tiec-tung",
+      "karaoke",
+      "guitar"
+    ],
+    "tamTrang": [
+      "vui",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu hào sảng, dễ hát tập thể",
+    "nhip": "vua",
+    "diepKhuc": "Tôi nghe giai điệu Tổ quốc tôi",
+    "goiY": "Hợp hát giao lưu cơ quan, hội trại hoặc gia đình.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "chi-toi-tran-tien",
+    "ten": "Chị Tôi",
+    "tacGia": [
+      "Trần Tiến"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Bằng Kiều",
+      "Quang Linh",
+      "Tùng Dương"
+    ],
+    "nam": 1995,
+    "loaiNam": "uoc-chung",
+    "theLoai": "que-huong",
+    "dip": [
+      "karaoke",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 3,
+    "lyDoDoKho": "Đoạn cao trào cần truyền cảm và hơi khỏe",
+    "nhip": "cham",
+    "diepKhuc": "Nhà tôi trên bến sông có chiếc cầu nhỏ",
+    "goiY": "Rất hợp hát đệm guitar mộc cùng người thân và bạn bè.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "giac-mo-chapi",
+    "ten": "Giấc Mơ Chapi",
+    "tacGia": [
+      "Trần Tiến"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Y Moan",
+      "Trần Tiến",
+      "Bằng Kiều"
+    ],
+    "nam": 1993,
+    "loaiNam": "uoc-chung",
+    "theLoai": "que-huong",
+    "dip": [
+      "ban-be",
+      "guitar",
+      "karaoke",
+      "tiec-tung"
+    ],
+    "tamTrang": [
+      "vui",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp mộc mạc vui tươi, rất hợp đệm guitar thùng",
+    "nhip": "vua",
+    "diepKhuc": "Ở nơi ấy tôi đã thấy trên ngọn núi cao",
+    "goiY": "Bài tủ khi đi phượt, đốt lửa trại và đàn guitar cùng bạn bè.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "que-nha",
+    "ten": "Quê Nhà",
+    "tacGia": [
+      "Trần Tiến"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Tùng Dương",
+      "Trần Tiến",
+      "Trọng Tấn"
+    ],
+    "nam": 2002,
+    "loaiNam": "uoc-chung",
+    "theLoai": "que-huong",
+    "dip": [
+      "karaoke",
+      "guitar",
+      "piano",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "hoai-niem",
+      "buon"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu nhẹ nhàng, mộc mạc dễ hát theo guitar",
+    "nhip": "cham",
+    "diepKhuc": "Quê nhà tôi ơi xứ Đoài xa vắng",
+    "goiY": "Hợp hát trong buổi sum họp gia đình hoặc acoustic cuối tuần.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "tinh-ta-bien-bac-dong-xanh",
+    "ten": "Tình Ta Biển Bạc Đồng Xanh",
+    "tacGia": [
+      "Hoàng Sông Hương"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Trọng Tấn",
+      "Anh Thơ"
+    ],
+    "nam": 1978,
+    "loaiNam": "sang-tac",
+    "theLoai": "que-huong",
+    "dip": [
+      "dam-cuoi",
+      "tiec-tung",
+      "karaoke"
+    ],
+    "tamTrang": [
+      "vui",
+      "lang-man"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "song-ca",
+    "doKho": 3,
+    "lyDoDoKho": "Song ca nam nữ giàu năng lượng, có đoạn hòa giọng cao",
+    "nhip": "vua",
+    "diepKhuc": "Thuyền anh ra khơi khi chân mây ửng hồng",
+    "goiY": "Bài song ca tuyệt đẹp cho đám cưới và tiệc cơ quan.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "thuyen-va-bien",
+    "ten": "Thuyền Và Biển",
+    "tacGia": [
+      "Phan Huỳnh Điểu"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Quang Dũng",
+      "Mỹ Linh",
+      "Trọng Tấn"
+    ],
+    "nam": 1981,
+    "loaiNam": "sang-tac",
+    "theLoai": "que-huong",
+    "dip": [
+      "dam-cuoi",
+      "piano",
+      "guitar",
+      "karaoke"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 3,
+    "lyDoDoKho": "Nhịp 6/8 dập dìu, cần hát mềm mại tình cảm",
+    "nhip": "cham",
+    "diepKhuc": "Chỉ có thuyền mới hiểu biển mênh mông nhường nào",
+    "goiY": "Rất hợp hát tặng trong đám cưới hoặc đệm piano lãng mạn.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "hanh-khuc-ngay-va-dem",
+    "ten": "Hành Khúc Ngày Và Đêm",
+    "tacGia": [
+      "Phan Huỳnh Điểu"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Trọng Tấn",
+      "Anh Thơ"
+    ],
+    "nam": 1972,
+    "loaiNam": "sang-tac",
+    "theLoai": "que-huong",
+    "dip": [
+      "tiec-tung",
+      "karaoke"
+    ],
+    "tamTrang": [
+      "vui",
+      "soi-dong"
+    ],
+    "doTuoi": [
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "song-ca",
+    "doKho": 3,
+    "lyDoDoKho": "Nhịp hành khúc khỏe, có đoạn cao trào mạnh",
+    "nhip": "vua",
+    "diepKhuc": "Rất dài và rất xa là những ngày thương nhớ",
+    "goiY": "Hợp hát song ca cùng bố mẹ hoặc tiệc cơ quan.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "hat-mai-khuc-quan-hanh",
+    "ten": "Hát Mãi Khúc Quân Hành",
+    "tacGia": [
+      "Diệp Minh Tuyền"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Trọng Tấn",
+      "Đăng Dương"
+    ],
+    "nam": 1984,
+    "loaiNam": "sang-tac",
+    "theLoai": "que-huong",
+    "dip": [
+      "tiec-tung",
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "vui",
+      "soi-dong"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 1,
+    "lyDoDoKho": "Nhịp hành khúc đều, dễ hát đồng ca khí thế",
+    "nhip": "nhanh",
+    "diepKhuc": "Đời mình là một khúc quân hành",
+    "goiY": "Hợp hát tập thể trong buổi giao lưu, dã ngoại hoặc tiệc vui.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "que-huong-giap-van-thach",
+    "ten": "Quê Hương",
+    "tacGia": [
+      "Giáp Văn Thạch"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Quang Linh",
+      "Cẩm Ly",
+      "Anh Thơ"
+    ],
+    "nam": 1986,
+    "loaiNam": "uoc-chung",
+    "theLoai": "que-huong",
+    "dip": [
+      "karaoke",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "hoai-niem",
+      "lang-man"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Phổ thơ Đỗ Trung Quân, ai cũng thuộc lời và dễ hát",
+    "nhip": "cham",
+    "diepKhuc": "Quê hương là chùm khế ngọt",
+    "goiY": "Bài hát gắn kết nhiều thế hệ trong gia đình.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "em-di-chua-huong",
+    "ten": "Em Đi Chùa Hương",
+    "tacGia": [
+      "Trung Đức"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Anh Thơ",
+      "Thu Hiền",
+      "Ánh Tuyết"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "que-huong",
+    "dip": [
+      "tiec-tung",
+      "karaoke",
+      "piano"
+    ],
+    "tamTrang": [
+      "vui",
+      "lang-man"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "nu",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp nhẹ nhàng trong trẻo, dễ thương",
+    "nhip": "vua",
+    "diepKhuc": "Hôm qua em đi chùa Hương",
+    "goiY": "Rất hợp hát dịp đầu xuân hoặc tiệc gia đình.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "ly-cay-bong",
+    "ten": "Lý Cây Bông",
+    "tacGia": [],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Cẩm Ly",
+      "Phi Nhung",
+      "Phương Mỹ Chi"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "que-huong",
+    "dip": [
+      "dam-cuoi",
+      "tiec-tung",
+      "karaoke"
+    ],
+    "tamTrang": [
+      "vui",
+      "soi-dong"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 1,
+    "lyDoDoKho": "Dân ca Nam Bộ ngắn gọn, vui tai, rất dễ thuộc",
+    "nhip": "nhanh",
+    "diepKhuc": "Bông xanh bông trắng rồi lại vàng bông",
+    "goiY": "Hợp hát vui trong đám cưới miền Tây hoặc tiệc gia đình.",
+    "doTinCay": "thap"
+  },
+  {
+    "id": "beo-dat-may-troi",
+    "ten": "Bèo Dạt Mây Trôi",
+    "tacGia": [],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Anh Thơ",
+      "Thùy Chi",
+      "Quang Linh"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "que-huong",
+    "dip": [
+      "guitar",
+      "piano",
+      "karaoke"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Dân ca Quan họ nhẹ nhàng, dễ đệm guitar và piano",
+    "nhip": "cham",
+    "diepKhuc": "Bèo dạt mây trôi chốn xa xôi",
+    "goiY": "Hợp hát acoustic mộc mạc hoặc giao lưu cùng bạn bè nước ngoài.",
+    "doTinCay": "thap"
+  },
+  {
+    "id": "trong-com",
+    "ten": "Trống Cơm",
+    "tacGia": [],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Tùng Dương",
+      "Ngọc Khuê",
+      "Quang Linh"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "que-huong",
+    "dip": [
+      "dam-cuoi",
+      "tiec-tung",
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "vui",
+      "soi-dong"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 1,
+    "lyDoDoKho": "Dân ca Bắc Bộ rộn ràng, ai cũng có thể hát theo",
+    "nhip": "nhanh",
+    "diepKhuc": "Tình bằng có cái trống cơm",
+    "goiY": "Tuyệt vời để khuấy động tiệc vui, đám cưới hoặc liên hoan.",
+    "doTinCay": "thap"
+  },
+  {
+    "id": "ruoc-tinh-ve-voi-que-huong",
+    "ten": "Rước Tình Về Với Quê Hương",
+    "tacGia": [
+      "Hoàng Thi Thơ"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Quang Linh",
+      "Cẩm Ly",
+      "Như Quỳnh"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "que-huong",
+    "dip": [
+      "dam-cuoi",
+      "tiec-tung",
+      "karaoke"
+    ],
+    "tamTrang": [
+      "vui",
+      "soi-dong"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "song-ca",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp vui tươi rộn ràng, rất hợp song ca đám cưới",
+    "nhip": "nhanh",
+    "diepKhuc": "Anh đưa em về thăm quê hương anh",
+    "goiY": "Bài hát rước dâu kinh điển trong mọi đám cưới Việt.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "tinh-anh-ban-chieu",
+    "ten": "Tình Anh Bán Chiếu",
+    "tacGia": [
+      "Viễn Châu"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Út Trà Ôn",
+      "Trọng Hữu",
+      "Quang Linh"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "que-huong",
+    "dip": [
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 4,
+    "lyDoDoKho": "Có đoạn vọng cổ cần hơi dài và nhịp chắc",
+    "nhip": "cham",
+    "diepKhuc": "Chiếu Cà Mau nhuộm màu tươi thắm",
+    "goiY": "Hợp hát tặng người lớn tuổi mê cải lương miền Nam.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "mien-tay-que-toi",
+    "ten": "Miền Tây Quê Tôi",
+    "tacGia": [
+      "Cao Minh Thu"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Quang Lê",
+      "Dương Hồng Loan",
+      "Phi Nhung"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "que-huong",
+    "dip": [
+      "dam-cuoi",
+      "tiec-tung",
+      "karaoke"
+    ],
+    "tamTrang": [
+      "vui",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp điệu tươi vui, dễ hát ở phòng karaoke",
+    "nhip": "vua",
+    "diepKhuc": "",
+    "goiY": "Hợp hát tiệc gia đình, đám cưới và gặp gỡ đồng hương.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "dat-phuong-nam",
+    "ten": "Bài Ca Đất Phương Nam",
+    "tacGia": [
+      "Lư Nhất Vũ",
+      "Lê Giang"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Tô Thanh Phương",
+      "Hương Lan",
+      "Phi Nhung"
+    ],
+    "nam": 1997,
+    "loaiNam": "phat-hanh",
+    "theLoai": "que-huong",
+    "dip": [
+      "karaoke",
+      "guitar",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "hoai-niem",
+      "buon"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 3,
+    "lyDoDoKho": "Giai điệu mênh mang, cần độ ngân sâu",
+    "nhip": "cham",
+    "diepKhuc": "Nhắn ai đi về miền đất phương Nam",
+    "goiY": "Hợp hát cho người lớn tuổi và bạn bè yêu phim Đất Phương Nam.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "hanh-trinh-tren-dat-phu-sa",
+    "ten": "Hành Trình Trên Đất Phù Sa",
+    "tacGia": [
+      "Thanh Sơn"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Như Quỳnh",
+      "Tâm Đoan",
+      "Cẩm Ly"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "que-huong",
+    "dip": [
+      "dam-cuoi",
+      "tiec-tung",
+      "karaoke"
+    ],
+    "tamTrang": [
+      "vui",
+      "soi-dong"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "song-ca",
+    "doKho": 2,
+    "lyDoDoKho": "Tiết tấu vui tươi, hát song ca rất bắt tai",
+    "nhip": "nhanh",
+    "diepKhuc": "Chim tung bay hót vang trong bình minh",
+    "goiY": "Rất hợp tiệc cưới và văn nghệ cơ quan.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "duong-ve-hai-thon",
+    "ten": "Đường Về Hai Thôn",
+    "tacGia": [
+      "Phạm Thế Mỹ"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Quang Linh",
+      "Cẩm Ly",
+      "Quang Lê"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "que-huong",
+    "dip": [
+      "dam-cuoi",
+      "tiec-tung",
+      "karaoke"
+    ],
+    "tamTrang": [
+      "vui",
+      "lang-man"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "song-ca",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp vui tươi, lời tình tứ mộc mạc dễ hát",
+    "nhip": "vua",
+    "diepKhuc": "Đường về thôn em duyên dáng bên ven sông",
+    "goiY": "Hợp hát song ca đám cưới và tiệc họ hàng.",
+    "doTinCay": "trung-binh"
+  }
+]

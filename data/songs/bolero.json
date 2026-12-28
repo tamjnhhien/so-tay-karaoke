@@ -1,0 +1,1096 @@
+[
+  {
+    "id": "duyen-phan",
+    "ten": "Duyên Phận",
+    "tacGia": [
+      "Thái Thịnh"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Như Quỳnh",
+      "Dương Hồng Loan"
+    ],
+    "nam": 2007,
+    "loaiNam": "phat-hanh",
+    "theLoai": "bolero",
+    "dip": [
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "nu",
+    "doKho": 3,
+    "lyDoDoKho": "Nhiều đoạn luyến láy bolero mềm mại, giữ hơi đều",
+    "nhip": "cham",
+    "diepKhuc": "Phận là con gái chưa một lần yêu ai",
+    "goiY": "Rất hợp phòng karaoke đông chị em hoặc tiệc gia đình thân mật.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "vung-la-me-bay",
+    "ten": "Vùng Lá Me Bay",
+    "tacGia": [
+      "Anh Việt Thanh"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Như Quỳnh",
+      "Lệ Quyên"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "bolero",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "nu",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu tròn trịa, quãng giọng vừa phải dễ hát",
+    "nhip": "cham",
+    "diepKhuc": "Nhìn lá me bay nhớ kỷ niệm hai chúng mình",
+    "goiY": "Hát karaoke hoặc đệm guitar nhẹ nhàng cho người thích bolero.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "sau-tim-thiep-hong",
+    "ten": "Sầu Tím Thiệp Hồng",
+    "tacGia": [
+      "Minh Kỳ",
+      "Hoài Linh"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Quang Lê",
+      "Lệ Quyên"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "bolero",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "tiec-tung"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "song-ca",
+    "doKho": 2,
+    "lyDoDoKho": "Song ca nam nữ dễ chia câu, nhịp bolero rõ ràng",
+    "nhip": "cham",
+    "diepKhuc": "Từ lúc quen nhau chưa nói một lời gì",
+    "goiY": "Bài song ca quốc dân ở quán karaoke, tránh hát trong tiệc cưới.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "ve-dau-mai-toc-nguoi-thuong",
+    "ten": "Về Đâu Mái Tóc Người Thương",
+    "tacGia": [
+      "Hoài Linh"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Quang Lê",
+      "Hoàng Oanh",
+      "Lệ Quyên"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "bolero",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp chậm rãi, giai điệu quen thuộc dễ vào tông",
+    "nhip": "cham",
+    "diepKhuc": "Hồn lỡ sa vào đôi mắt em",
+    "goiY": "Hợp hát phòng trà, karaoke cùng gia đình và người lớn tuổi.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "dap-mo-cuoc-tinh",
+    "ten": "Đắp Mộ Cuộc Tình",
+    "tacGia": [
+      "Vũ Thanh"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Đan Nguyên",
+      "Quang Lê"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "bolero",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu dễ nhớ, ít nốt quá cao",
+    "nhip": "cham",
+    "diepKhuc": "Say giấc mộng ban đầu yêu người thuở mới",
+    "goiY": "Bài tủ của giọng nam khi đi nhậu nhẹt, karaoke cùng bạn bè.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "lau-dai-tinh-ai",
+    "ten": "Lâu Đài Tình Ái",
+    "tacGia": [
+      "Trần Thiện Thanh"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Đàm Vĩnh Hưng",
+      "Cẩm Ly",
+      "Quang Dũng"
+    ],
+    "nam": 1966,
+    "loaiNam": "uoc-chung",
+    "theLoai": "bolero",
+    "dip": [
+      "dam-cuoi",
+      "tiec-tung",
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "vui"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "song-ca",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp rõ, lời lãng mạn dễ hát đơn ca hoặc song ca",
+    "nhip": "vua",
+    "diepKhuc": "Anh sẽ vì em làm thơ tình ái",
+    "goiY": "Rất hợp hát tặng cô dâu chú rể ở đám cưới hoặc song ca tiệc vui.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "bien-tinh",
+    "ten": "Biển Tình",
+    "tacGia": [
+      "Lam Phương"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Quang Lê",
+      "Lệ Quyên",
+      "Đàm Vĩnh Hưng"
+    ],
+    "nam": 1965,
+    "loaiNam": "uoc-chung",
+    "theLoai": "bolero",
+    "dip": [
+      "dam-cuoi",
+      "tiec-tung",
+      "karaoke",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 3,
+    "lyDoDoKho": "Điệp khúc lên cao và cần ngân rung có lực",
+    "nhip": "cham",
+    "diepKhuc": "Nằm nghe sóng vỗ từng lớp xa",
+    "goiY": "Hợp không khí lãng mạn, đám cưới, phòng trà hoặc đệm piano.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "go-cua-trai-tim",
+    "ten": "Gõ Cửa Trái Tim",
+    "tacGia": [
+      "Vinh Sử"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Quang Lê",
+      "Mai Thiên Vân"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "bolero",
+    "dip": [
+      "dam-cuoi",
+      "tiec-tung",
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "vui",
+      "lang-man"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "song-ca",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp vừa vui tươi, dễ chia đoạn song ca",
+    "nhip": "vua",
+    "diepKhuc": "Gõ cửa trái tim van em được vào",
+    "goiY": "Hát song ca trong đám cưới, tiệc liên hoan rất vui và dễ thương.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "dem-buon-tinh-le",
+    "ten": "Đêm Buồn Tỉnh Lẻ",
+    "tacGia": [
+      "Tú Nhi",
+      "Bằng Giang"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Chế Linh",
+      "Đan Nguyên",
+      "Quang Lê"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "bolero",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu trầm ấm, hợp giọng nam trung",
+    "nhip": "cham",
+    "diepKhuc": "Đã lâu lắm rồi em về thăm lại chốn xưa",
+    "goiY": "Hợp hát karaoke đêm muộn hoặc đàn guitar cùng anh em.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "thanh-pho-buon",
+    "ten": "Thành Phố Buồn",
+    "tacGia": [
+      "Lam Phương"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Chế Linh",
+      "Đàm Vĩnh Hưng",
+      "Quang Lê"
+    ],
+    "nam": 1970,
+    "loaiNam": "sang-tac",
+    "theLoai": "bolero",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Bài quen thuộc, tiết tấu chậm dễ kiểm soát",
+    "nhip": "cham",
+    "diepKhuc": "Thành phố nào nhớ không em",
+    "goiY": "Rất hợp khi đi Đà Lạt, tụ tập bạn bè hoặc karaoke.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "xin-goi-nhau-la-co-nhan",
+    "ten": "Xin Gọi Nhau Là Cố Nhân",
+    "tacGia": [
+      "Song Ngọc"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Quang Lê",
+      "Đan Nguyên",
+      "Bằng Kiều"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "bolero",
+    "dip": [
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 3,
+    "lyDoDoKho": "Đoạn cao trào cần hơi khỏe và độ vang",
+    "nhip": "cham",
+    "diepKhuc": "Lỡ yêu nhau rồi xin giữ vẹn tình nhau",
+    "goiY": "Bài ruột ở phòng karaoke cho giọng nam thích chất tự sự.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "hoa-su-nha-nang",
+    "ten": "Hoa Sứ Nhà Nàng",
+    "tacGia": [
+      "Hoàng Phương"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Chế Linh",
+      "Quang Lê",
+      "Trường Vũ"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "bolero",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu mộc mạc, rất dễ đệm guitar bolero",
+    "nhip": "cham",
+    "diepKhuc": "Đêm đêm ngửi mùi hương mùi hoa sứ nhà nàng",
+    "goiY": "Rất hợp hát cùng bạn bè lớn tuổi hoặc ngồi đàn guitar.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "con-duong-xua-em-di",
+    "ten": "Con Đường Xưa Em Đi",
+    "tacGia": [
+      "Châu Kỳ",
+      "Hồ Đình Phương"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Lưu Ánh Loan",
+      "Lệ Quyên",
+      "Quang Lê"
+    ],
+    "nam": 1966,
+    "loaiNam": "uoc-chung",
+    "theLoai": "bolero",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar"
+    ],
+    "tamTrang": [
+      "hoai-niem",
+      "lang-man"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Tiết tấu êm dịu, quãng giọng dễ tiếp cận",
+    "nhip": "cham",
+    "diepKhuc": "Con đường xưa em đi vàng lên mái tóc thề",
+    "goiY": "Hát karaoke gia đình hoặc đệm guitar chậm đều rất êm tai.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "chuyen-hen-ho",
+    "ten": "Chuyện Hẹn Hò",
+    "tacGia": [
+      "Trần Thiện Thanh"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Quang Lê",
+      "Như Quỳnh"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "bolero",
+    "dip": [
+      "dam-cuoi",
+      "tiec-tung",
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "vui"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu nhẹ nhàng, dễ ngân nga theo nhịp",
+    "nhip": "vua",
+    "diepKhuc": "Hẹn chiều nay mà sao không thấy em",
+    "goiY": "Hợp hát trong tiệc vui, đám cưới hoặc phòng karaoke.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "doi-thong-hai-mo",
+    "ten": "Đồi Thông Hai Mộ",
+    "tacGia": [
+      "Hồng Vân"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Lệ Quyên",
+      "Hoàng Oanh",
+      "Như Quỳnh"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "bolero",
+    "dip": [
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "nu",
+    "doKho": 3,
+    "lyDoDoKho": "Nhiều câu ngân dài, cần cảm xúc sâu",
+    "nhip": "cham",
+    "diepKhuc": "",
+    "goiY": "Hợp hát karaoke cùng người mê bolero cổ điển.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "mua-nua-dem",
+    "ten": "Mưa Nửa Đêm",
+    "tacGia": [
+      "Trúc Phương"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Lệ Quyên",
+      "Phương Dung",
+      "Quang Lê"
+    ],
+    "nam": 1962,
+    "loaiNam": "uoc-chung",
+    "theLoai": "bolero",
+    "dip": [
+      "karaoke",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu chuẩn mực bolero, dễ vào nhịp",
+    "nhip": "cham",
+    "diepKhuc": "Đêm chưa ngủ nghe ngoài trời đổ mưa",
+    "goiY": "Hợp hát tối mưa cùng guitar hoặc phòng trà yên tĩnh.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "nua-dem-ngoai-pho",
+    "ten": "Nửa Đêm Ngoài Phố",
+    "tacGia": [
+      "Trúc Phương"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Thanh Thúy",
+      "Lệ Quyên",
+      "Quang Lê"
+    ],
+    "nam": 1960,
+    "loaiNam": "uoc-chung",
+    "theLoai": "bolero",
+    "dip": [
+      "karaoke",
+      "guitar"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Chậm rãi, quãng giọng không quá rộng",
+    "nhip": "cham",
+    "diepKhuc": "Buồn vào hồn không tên thức giấc nửa đêm",
+    "goiY": "Hợp hát cho người lớn tuổi và người yêu nhạc Trúc Phương.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "dem-tam-su",
+    "ten": "Đêm Tâm Sự",
+    "tacGia": [
+      "Trúc Phương"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Lệ Quyên",
+      "Thái Châu",
+      "Quang Lê"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "bolero",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "song-ca",
+    "doKho": 2,
+    "lyDoDoKho": "Dễ hát song ca nam nữ, tiết tấu êm",
+    "nhip": "cham",
+    "diepKhuc": "Mấy năm cách biệt chỉ vui đêm này",
+    "goiY": "Hợp hát trong buổi hội ngộ bạn cũ hoặc karaoke gia đình.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "phuong-buon",
+    "ten": "Phượng Buồn",
+    "tacGia": [
+      "Thanh Sơn",
+      "Thanh Vũ"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Cẩm Ly",
+      "Quang Lê",
+      "Như Quỳnh"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "bolero",
+    "dip": [
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Lời quen thuộc về tuổi học trò, dễ bắt nhịp",
+    "nhip": "cham",
+    "diepKhuc": "Anh đến với em vào một ngày trời đẹp nắng",
+    "goiY": "Rất hợp hát họp lớp hoặc karaoke cùng bạn cũ.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "noi-buon-hoa-phuong",
+    "ten": "Nỗi Buồn Hoa Phượng",
+    "tacGia": [
+      "Thanh Sơn"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Thanh Tuyền",
+      "Như Quỳnh",
+      "Phi Nhung"
+    ],
+    "nam": 1963,
+    "loaiNam": "uoc-chung",
+    "theLoai": "bolero",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "nu",
+    "doKho": 3,
+    "lyDoDoKho": "Cần giọng sáng và luyến láy mềm",
+    "nhip": "cham",
+    "diepKhuc": "Mỗi năm đến hè lòng man mác buồn",
+    "goiY": "Bài kinh điển cho các buổi họp lớp mùa hè và karaoke.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "chuyen-hoa-sim",
+    "ten": "Chuyện Hoa Sim",
+    "tacGia": [
+      "Anh Bằng"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Như Quỳnh",
+      "Phi Nhung"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "bolero",
+    "dip": [
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "nu",
+    "doKho": 3,
+    "lyDoDoKho": "Lời thơ dài, cần thuộc nhịp và luyến truyền cảm",
+    "nhip": "cham",
+    "diepKhuc": "Rừng hoang đẹp nhất hoa màu tím",
+    "goiY": "Hợp hát cho người lớn tuổi thích chất trữ tình sâu lắng.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "tra-lai-thoi-gian",
+    "ten": "Trả Lại Thời Gian",
+    "tacGia": [
+      "Thanh Sơn"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Lệ Quyên",
+      "Như Quỳnh"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "bolero",
+    "dip": [
+      "karaoke",
+      "piano"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "nu",
+    "doKho": 3,
+    "lyDoDoKho": "Điệp khúc lên cao và chuyển quãng mềm",
+    "nhip": "cham",
+    "diepKhuc": "",
+    "goiY": "Hợp phòng trà nhẹ nhàng hoặc karaoke tông nữ.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "thuyen-hoa",
+    "ten": "Thuyền Hoa",
+    "tacGia": [
+      "Phạm Thế Mỹ"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Quang Linh",
+      "Cẩm Ly",
+      "Đan Trường"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "bolero",
+    "dip": [
+      "dam-cuoi",
+      "tiec-tung",
+      "karaoke"
+    ],
+    "tamTrang": [
+      "vui",
+      "soi-dong"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "song-ca",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp rộn ràng vui tươi, dễ hát theo",
+    "nhip": "nhanh",
+    "diepKhuc": "Thuyền ai lướt đi trên sông dài",
+    "goiY": "Bài tủ không thể thiếu trong đám cưới miền quê và tiệc vui.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "dam-cuoi-tren-duong-que",
+    "ten": "Đám Cưới Trên Đường Quê",
+    "tacGia": [
+      "Hoàng Thi Thơ"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Quang Linh",
+      "Cẩm Ly"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "bolero",
+    "dip": [
+      "dam-cuoi",
+      "tiec-tung",
+      "karaoke"
+    ],
+    "tamTrang": [
+      "vui",
+      "soi-dong"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp vui tươi, lời mộc mạc dễ khuấy động",
+    "nhip": "nhanh",
+    "diepKhuc": "Ôi vui quá xá là vui nhà trai bên gái",
+    "goiY": "Rất hợp khuấy động không khí ngay đầu tiệc cưới.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "60-nam-cuoc-doi",
+    "ten": "60 Năm Cuộc Đời",
+    "tacGia": [
+      "Y Vân"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Đàm Vĩnh Hưng",
+      "Hùng Cường"
+    ],
+    "nam": 1965,
+    "loaiNam": "uoc-chung",
+    "theLoai": "bolero",
+    "dip": [
+      "dam-cuoi",
+      "tiec-tung",
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "vui",
+      "soi-dong"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 1,
+    "lyDoDoKho": "Giai điệu ai cũng thuộc, nhịp vui rất dễ hát",
+    "nhip": "nhanh",
+    "diepKhuc": "Em ơi có bao nhiêu sáu mươi năm cuộc đời",
+    "goiY": "Bài mở màn hoàn hảo cho đám cưới, sinh nhật và tiệc đông người.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "tinh-bo-vo",
+    "ten": "Tình Bơ Vơ",
+    "tacGia": [
+      "Lam Phương"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Đàm Vĩnh Hưng",
+      "Lệ Quyên",
+      "Quang Dũng"
+    ],
+    "nam": 1970,
+    "loaiNam": "uoc-chung",
+    "theLoai": "bolero",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu trầm lắng, dễ lấy hơi theo câu",
+    "nhip": "cham",
+    "diepKhuc": "Càng nhìn em yêu em hơn và yêu em mãi",
+    "goiY": "Hợp hát karaoke cùng người mê nhạc Lam Phương.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "cau-chuyen-dau-nam",
+    "ten": "Câu Chuyện Đầu Năm",
+    "tacGia": [
+      "Hoài An"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Như Quỳnh",
+      "Lệ Quyên"
+    ],
+    "nam": 1964,
+    "loaiNam": "uoc-chung",
+    "theLoai": "bolero",
+    "dip": [
+      "tiec-tung",
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "vui",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "nu",
+    "doKho": 2,
+    "lyDoDoKho": "Tiết tấu vừa phải, giai điệu tươi sáng dễ hát",
+    "nhip": "vua",
+    "diepKhuc": "Trên đường đi lễ xuân đầu năm",
+    "goiY": "Rất hợp hát dịp tất niên, tân niên và họp mặt đầu xuân.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "xuan-nay-con-khong-ve",
+    "ten": "Xuân Này Con Không Về",
+    "tacGia": [
+      "Trịnh Lâm Ngân"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Quang Lê",
+      "Duy Khánh",
+      "Như Quỳnh"
+    ],
+    "nam": 1969,
+    "loaiNam": "uoc-chung",
+    "theLoai": "bolero",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp chậm dễ hát, tình cảm sâu lắng",
+    "nhip": "cham",
+    "diepKhuc": "Con biết bây giờ mẹ chờ tin con",
+    "goiY": "Hợp hát dịp cuối năm cùng gia đình và bạn bè xa quê.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "ve-duoi-mai-nha",
+    "ten": "Về Dưới Mái Nhà",
+    "tacGia": [
+      "Xuân Tiên",
+      "Y Vân"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Quang Dũng",
+      "Cẩm Ly",
+      "Đàm Vĩnh Hưng"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "bolero",
+    "dip": [
+      "dam-cuoi",
+      "tiec-tung",
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "vui",
+      "soi-dong"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 1,
+    "lyDoDoKho": "Nhịp vui khỏe khoắn, ai cũng vỗ tay hát theo được",
+    "nhip": "nhanh",
+    "diepKhuc": "Về đây với nhau ta nối lại tình xưa",
+    "goiY": "Tuyệt vời cho tiệc đoàn tụ gia đình, đám cưới và liên hoan.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "ai-cho-toi-tinh-yeu",
+    "ten": "Ai Cho Tôi Tình Yêu",
+    "tacGia": [
+      "Trúc Phương"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Lệ Quyên",
+      "Hoàng Oanh",
+      "Quang Lê"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "bolero",
+    "dip": [
+      "karaoke",
+      "guitar"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu bolero chuẩn mực, dễ vào nhịp",
+    "nhip": "cham",
+    "diepKhuc": "Ai cho tôi tình yêu của ngày thơ ngày mộng",
+    "goiY": "Hợp hát karaoke sâu lắng hoặc đệm guitar mộc.",
+    "doTinCay": "trung-binh"
+  }
+]

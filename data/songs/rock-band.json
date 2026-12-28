@@ -1,0 +1,1044 @@
+[
+  {
+    "id": "duong-den-ngay-vinh-quang",
+    "ten": "Đường Đến Ngày Vinh Quang",
+    "tacGia": [
+      "Trần Lập"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Bức Tường"
+    ],
+    "nam": 2001,
+    "loaiNam": "phat-hanh",
+    "theLoai": "rock-band",
+    "dip": [
+      "tiec-tung",
+      "karaoke",
+      "ban-be",
+      "guitar"
+    ],
+    "tamTrang": [
+      "vui",
+      "soi-dong"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Điệp khúc hào hùng, ai cũng có thể hát đồng thanh",
+    "nhip": "vua",
+    "diepKhuc": "Ngày đó ngày đó sẽ không xa xôi",
+    "goiY": "Bài rock Việt quốc dân cho tiệc công ty, lửa trại và karaoke.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "tam-hon-cua-da",
+    "ten": "Tâm Hồn Của Đá",
+    "tacGia": [
+      "Trần Lập"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Bức Tường"
+    ],
+    "nam": 2001,
+    "loaiNam": "phat-hanh",
+    "theLoai": "rock-band",
+    "dip": [
+      "tiec-tung",
+      "karaoke",
+      "ban-be",
+      "guitar"
+    ],
+    "tamTrang": [
+      "soi-dong",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 3,
+    "lyDoDoKho": "Điệp khúc dồn dập, cần giọng khỏe và rõ chữ",
+    "nhip": "nhanh",
+    "diepKhuc": "Đừng sống giống như hòn đá",
+    "goiY": "Hợp hát karaoke cùng anh em thích rock Việt thế hệ 8x, 9x.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "bong-hong-thuy-tinh",
+    "ten": "Bông Hồng Thủy Tinh",
+    "tacGia": [
+      "Trần Lập"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Bức Tường"
+    ],
+    "nam": 2001,
+    "loaiNam": "phat-hanh",
+    "theLoai": "rock-band",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Rock ballad nhẹ nhàng, hợp âm guitar cực kỳ quen thuộc",
+    "nhip": "cham",
+    "diepKhuc": "Đặt vào tay em bông hồng thủy tinh",
+    "goiY": "Cực hợp đệm guitar thùng và hát tập thể trong buổi họp bạn.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "cay-bang",
+    "ten": "Cây Bàng",
+    "tacGia": [
+      "Trần Lập"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Bức Tường"
+    ],
+    "nam": 2003,
+    "loaiNam": "phat-hanh",
+    "theLoai": "rock-band",
+    "dip": [
+      "ban-be",
+      "karaoke",
+      "guitar"
+    ],
+    "tamTrang": [
+      "hoai-niem",
+      "vui"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp rock vừa phải, điệp khúc dễ hát cùng bạn bè",
+    "nhip": "vua",
+    "diepKhuc": "Hỡi cây bàng mùa đông trụi lá",
+    "goiY": "Hợp hát cùng nhóm bạn đại học hoặc đêm acoustic guitar.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "mat-den",
+    "ten": "Mắt Đen",
+    "tacGia": [
+      "Trần Lập"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Bức Tường"
+    ],
+    "nam": 2003,
+    "loaiNam": "phat-hanh",
+    "theLoai": "rock-band",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Rock ballad êm ái, rất dễ đệm guitar acoustic",
+    "nhip": "cham",
+    "diepKhuc": "Ánh mắt ấy sáng như sao trời",
+    "goiY": "Hợp đệm guitar hoặc hát karaoke không khí thân mật.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "nguoi-dan-ba-hoa-da",
+    "ten": "Người Đàn Bà Hóa Đá",
+    "tacGia": [
+      "Trần Lập"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Bức Tường"
+    ],
+    "nam": 2001,
+    "loaiNam": "phat-hanh",
+    "theLoai": "rock-band",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 3,
+    "lyDoDoKho": "Cao trào rock ballad mạnh, cần lực hơi tốt",
+    "nhip": "cham",
+    "diepKhuc": "Từng ngày dài trôi qua mau",
+    "goiY": "Hợp hát karaoke với nhóm bạn mê nhạc Bức Tường.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "tim-lai",
+    "ten": "Tìm Lại",
+    "tacGia": [
+      "Microwave"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Microwave"
+    ],
+    "nam": 2005,
+    "loaiNam": "phat-hanh",
+    "theLoai": "rock-band",
+    "dip": [
+      "tiec-tung",
+      "karaoke",
+      "ban-be",
+      "guitar"
+    ],
+    "tamTrang": [
+      "soi-dong",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 3,
+    "lyDoDoKho": "Điệp khúc bùng nổ, cần giữ nhịp chắc và hơi khỏe",
+    "nhip": "nhanh",
+    "diepKhuc": "Cho tôi đi tìm lại một cảm giác",
+    "goiY": "Bài rock Việt cực cháy trong phòng karaoke và tiệc bạn bè.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "sai-gon-dau-long-qua",
+    "ten": "Sài Gòn Đau Lòng Quá",
+    "tacGia": [
+      "Hứa Kim Tuyền"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Hứa Kim Tuyền",
+      "Hoàng Duyên"
+    ],
+    "nam": 2021,
+    "loaiNam": "phat-hanh",
+    "theLoai": "rock-band",
+    "dip": [
+      "karaoke",
+      "guitar",
+      "piano",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "song-ca",
+    "doKho": 2,
+    "lyDoDoKho": "Pop-rock nhẹ, song ca dễ hát và rất dễ đệm guitar",
+    "nhip": "vua",
+    "diepKhuc": "Cầm tấm vé trên tay em bay đến nơi xa",
+    "goiY": "Hợp song ca nhẹ nhàng cùng bạn bè trong quán karaoke.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "cho-toi-di-theo",
+    "ten": "Cho Tôi Đi Theo",
+    "tacGia": [
+      "Vũ Đinh Trọng Thắng"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Ngọt"
+    ],
+    "nam": 2016,
+    "loaiNam": "phat-hanh",
+    "theLoai": "rock-band",
+    "dip": [
+      "ban-be",
+      "guitar",
+      "karaoke"
+    ],
+    "tamTrang": [
+      "hoai-niem",
+      "vui"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu indie rock tự nhiên, dễ hát theo guitar",
+    "nhip": "vua",
+    "diepKhuc": "Cho tôi đi theo với",
+    "goiY": "Rất hợp đàn guitar cùng nhóm bạn trẻ yêu nhạc indie.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "em-dao-nay",
+    "ten": "Em Dạo Này",
+    "tacGia": [
+      "Vũ Đinh Trọng Thắng"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Ngọt"
+    ],
+    "nam": 2017,
+    "loaiNam": "phat-hanh",
+    "theLoai": "rock-band",
+    "dip": [
+      "ban-be",
+      "guitar",
+      "karaoke",
+      "tiec-tung"
+    ],
+    "tamTrang": [
+      "vui",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp vui tươi dí dỏm, hát nhóm rất vui",
+    "nhip": "vua",
+    "diepKhuc": "Em dạo này có còn xem phim một mình",
+    "goiY": "Bài indie quốc dân cho buổi đàn guitar và karaoke bạn bè.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "lan-cuoi",
+    "ten": "Lần Cuối",
+    "tacGia": [
+      "Vũ Đinh Trọng Thắng"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Ngọt"
+    ],
+    "nam": 2019,
+    "loaiNam": "phat-hanh",
+    "theLoai": "rock-band",
+    "dip": [
+      "guitar",
+      "piano",
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu chậm tự sự, dễ hát ở tông trung",
+    "nhip": "cham",
+    "diepKhuc": "Nhìn quanh lần cuối rừng thay lá",
+    "goiY": "Hợp hát acoustic guitar buổi tối cùng bạn bè.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "chuyen-doi",
+    "ten": "Chuyện Đời",
+    "tacGia": [
+      "Cá Hồi Hoang"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Cá Hồi Hoang"
+    ],
+    "nam": 2017,
+    "loaiNam": "phat-hanh",
+    "theLoai": "rock-band",
+    "dip": [
+      "ban-be",
+      "guitar",
+      "karaoke"
+    ],
+    "tamTrang": [
+      "hoai-niem",
+      "vui"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Alternative rock nhẹ, hợp âm đơn giản dễ đệm",
+    "nhip": "vua",
+    "diepKhuc": "",
+    "goiY": "Hợp hát cùng hội bạn thích các ban nhạc indie Việt.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "mot-dem-say",
+    "ten": "Một Đêm Say",
+    "tacGia": [
+      "Thịnh Suy"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Thịnh Suy"
+    ],
+    "nam": 2019,
+    "loaiNam": "phat-hanh",
+    "theLoai": "rock-band",
+    "dip": [
+      "ban-be",
+      "guitar",
+      "karaoke"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "vui"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 1,
+    "lyDoDoKho": "Giai điệu cực kỳ dễ hát và đệm guitar",
+    "nhip": "cham",
+    "diepKhuc": "Khi đôi môi em còn đỏ mọng",
+    "goiY": "Bài tủ của mọi buổi tụ họp đàn guitar cuối tuần.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "chuyen-rang",
+    "ten": "Chuyện Rằng",
+    "tacGia": [
+      "Thịnh Suy"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Thịnh Suy"
+    ],
+    "nam": 2020,
+    "loaiNam": "phat-hanh",
+    "theLoai": "rock-band",
+    "dip": [
+      "guitar",
+      "piano",
+      "ban-be",
+      "karaoke"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Acoustic indie nhẹ nhàng, tông vừa phải",
+    "nhip": "cham",
+    "diepKhuc": "Chuyện rằng có một chàng trai",
+    "goiY": "Hợp hát đệm guitar mộc trong không gian nhỏ.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "ban-tinh-ca-dau-tien",
+    "ten": "Bản Tình Ca Đầu Tiên",
+    "tacGia": [
+      "Duy Khoa"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Duy Khoa"
+    ],
+    "nam": 2008,
+    "loaiNam": "phat-hanh",
+    "theLoai": "rock-band",
+    "dip": [
+      "dam-cuoi",
+      "guitar",
+      "piano",
+      "karaoke"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "vui"
+    ],
+    "doTuoi": [
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu mượt mà, dễ hát khi đệm guitar hoặc piano",
+    "nhip": "cham",
+    "diepKhuc": "Và anh sẽ viết cho em bản tình ca đầu",
+    "goiY": "Rất hợp hát tặng đám cưới hoặc cầu hôn với đàn guitar.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "pho-khong-mua",
+    "ten": "Phố Không Mùa",
+    "tacGia": [
+      "Dương Trường Giang"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Bùi Anh Tuấn",
+      "Dương Trường Giang"
+    ],
+    "nam": 2013,
+    "loaiNam": "phat-hanh",
+    "theLoai": "rock-band",
+    "dip": [
+      "guitar",
+      "piano",
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "hoai-niem",
+      "lang-man"
+    ],
+    "doTuoi": [
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 3,
+    "lyDoDoKho": "Điệp khúc cần giọng cao sáng hoặc hạ tông vừa sức",
+    "nhip": "cham",
+    "diepKhuc": "Đừng khóc nhé em mùa thu sẽ về",
+    "goiY": "Hợp hát đệm guitar hoặc piano buổi tối.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "ha-noi-tra-da-via-he",
+    "ten": "Hà Nội Trà Đá Vỉa Hè",
+    "tacGia": [
+      "Đinh Mạnh Ninh"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Đinh Mạnh Ninh"
+    ],
+    "nam": 2012,
+    "loaiNam": "uoc-chung",
+    "theLoai": "rock-band",
+    "dip": [
+      "tiec-tung",
+      "ban-be",
+      "guitar",
+      "karaoke"
+    ],
+    "tamTrang": [
+      "vui",
+      "soi-dong"
+    ],
+    "doTuoi": [
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp vui tươi rộn ràng, rất hợp hát cùng bạn bè",
+    "nhip": "nhanh",
+    "diepKhuc": "",
+    "goiY": "Hợp tụ tập bạn bè, liên hoan nhẹ nhàng vui vẻ.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "ra-khoi",
+    "ten": "Ra Khơi",
+    "tacGia": [
+      "Bức Tường"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Bức Tường"
+    ],
+    "nam": 2003,
+    "loaiNam": "uoc-chung",
+    "theLoai": "rock-band",
+    "dip": [
+      "tiec-tung",
+      "ban-be",
+      "karaoke"
+    ],
+    "tamTrang": [
+      "vui",
+      "soi-dong"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 3,
+    "lyDoDoKho": "Nhịp rock mạnh mẽ, cần giọng vang khỏe",
+    "nhip": "nhanh",
+    "diepKhuc": "",
+    "goiY": "Hợp hát khí thế cùng nhóm bạn thích rock.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "ngon-lua-cao-nguyen",
+    "ten": "Ngọn Lửa Cao Nguyên",
+    "tacGia": [
+      "Trần Tiến"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Siu Black",
+      "Y Moan"
+    ],
+    "nam": 1995,
+    "loaiNam": "uoc-chung",
+    "theLoai": "rock-band",
+    "dip": [
+      "tiec-tung",
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "soi-dong",
+      "vui"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 4,
+    "lyDoDoKho": "Rock Tây Nguyên giàu năng lượng, đòi hỏi nội lực mạnh",
+    "nhip": "nhanh",
+    "diepKhuc": "Đừng nhìn em như thế đôi mắt anh là lửa",
+    "goiY": "Cực cháy trong các buổi tiệc đông người hoặc đốt lửa trại.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "ly-ca-phe-ban-me",
+    "ten": "Ly Cà Phê Ban Mê",
+    "tacGia": [
+      "Nguyễn Cường"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Siu Black",
+      "Y Moan"
+    ],
+    "nam": 1990,
+    "loaiNam": "uoc-chung",
+    "theLoai": "rock-band",
+    "dip": [
+      "tiec-tung",
+      "karaoke",
+      "ban-be",
+      "guitar"
+    ],
+    "tamTrang": [
+      "soi-dong",
+      "vui"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 3,
+    "lyDoDoKho": "Nhịp rock rộn ràng, cần giọng khỏe và dứt khoát",
+    "nhip": "nhanh",
+    "diepKhuc": "Nào ai đã một lần tới Tây Nguyên",
+    "goiY": "Rất hợp khuấy động tiệc vui và phòng karaoke.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "doi-chan-tran",
+    "ten": "Đôi Chân Trần",
+    "tacGia": [
+      "Y Phôn Ksor"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Y Moan",
+      "Siu Black"
+    ],
+    "nam": 1995,
+    "loaiNam": "uoc-chung",
+    "theLoai": "rock-band",
+    "dip": [
+      "karaoke",
+      "guitar",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "hoai-niem",
+      "buon"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 3,
+    "lyDoDoKho": "Rock ballad trầm hùng, cần giọng vang và giàu cảm xúc",
+    "nhip": "cham",
+    "diepKhuc": "Tôi muốn quên đi tháng năm dài",
+    "goiY": "Hợp hát karaoke sâu lắng hoặc đệm guitar cùng anh em.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "bui-bay-vao-mat",
+    "ten": "Bụi Bay Vào Mắt",
+    "tacGia": [
+      "Phạm Quỳnh Anh",
+      "Hamlet Trương"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Phạm Quỳnh Anh"
+    ],
+    "nam": 2008,
+    "loaiNam": "phat-hanh",
+    "theLoai": "rock-band",
+    "dip": [
+      "karaoke",
+      "guitar",
+      "piano",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40"
+    ],
+    "kieuHat": "nu",
+    "doKho": 2,
+    "lyDoDoKho": "Pop-rock nhẹ, giai điệu quen thuộc dễ hát",
+    "nhip": "cham",
+    "diepKhuc": "Không phải tại em khóc đâu",
+    "goiY": "Hợp hát karaoke cùng nhóm bạn 8x, 9x.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "dua-nhau-di-tron",
+    "ten": "Đưa Nhau Đi Trốn",
+    "tacGia": [
+      "Đen Vâu"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Đen Vâu",
+      "Linh Cáo"
+    ],
+    "nam": 2015,
+    "loaiNam": "phat-hanh",
+    "theLoai": "rock-band",
+    "dip": [
+      "tiec-tung",
+      "ban-be",
+      "guitar",
+      "karaoke"
+    ],
+    "tamTrang": [
+      "vui",
+      "soi-dong"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "song-ca",
+    "doKho": 2,
+    "lyDoDoKho": "Có đoạn rap dễ đọc, điệp khúc nữ rất bắt tai",
+    "nhip": "vua",
+    "diepKhuc": "Em ơi đi trốn với anh",
+    "goiY": "Cực hợp hát trên xe đi phượt, lửa trại và tụ tập bạn bè.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "bai-nay-chill-phet",
+    "ten": "Bài Này Chill Phết",
+    "tacGia": [
+      "Đen Vâu"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Đen Vâu",
+      "MIN"
+    ],
+    "nam": 2019,
+    "loaiNam": "phat-hanh",
+    "theLoai": "rock-band",
+    "dip": [
+      "tiec-tung",
+      "ban-be",
+      "karaoke",
+      "guitar"
+    ],
+    "tamTrang": [
+      "vui",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "song-ca",
+    "doKho": 2,
+    "lyDoDoKho": "Song ca rap nhẹ và điệp khúc dễ thuộc",
+    "nhip": "vua",
+    "diepKhuc": "Hôm nay ta lại mệt nhoài",
+    "goiY": "Hợp hát cùng đồng nghiệp sau giờ làm hoặc tiệc công ty.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "cho-toi-lang-thang",
+    "ten": "Cho Tôi Lang Thang",
+    "tacGia": [
+      "Đen Vâu",
+      "Vũ Đinh Trọng Thắng"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Ngọt",
+      "Đen Vâu"
+    ],
+    "nam": 2017,
+    "loaiNam": "phat-hanh",
+    "theLoai": "rock-band",
+    "dip": [
+      "ban-be",
+      "guitar",
+      "karaoke"
+    ],
+    "tamTrang": [
+      "vui",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "song-ca",
+    "doKho": 2,
+    "lyDoDoKho": "Điệp khúc indie mộc mạc kết hợp rap gần gũi",
+    "nhip": "vua",
+    "diepKhuc": "Cho tôi lang thang trên những con đường",
+    "goiY": "Hợp hát cùng nhóm bạn thân trong chuyến du lịch.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "cho-nguoi-noi-ay",
+    "ten": "Chờ Người Nơi Ấy",
+    "tacGia": [
+      "Huy Tuấn"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Uyên Linh"
+    ],
+    "nam": 2013,
+    "loaiNam": "phat-hanh",
+    "theLoai": "rock-band",
+    "dip": [
+      "karaoke",
+      "piano"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "nu",
+    "doKho": 4,
+    "lyDoDoKho": "Quãng giọng rộng, đoạn cao trào đòi hỏi lực hơi mạnh",
+    "nhip": "cham",
+    "diepKhuc": "Chờ người nơi ấy chờ hoài không thấy",
+    "goiY": "Dành cho giọng nữ nội lực trong phòng karaoke.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "yeu-lai-tu-dau",
+    "ten": "Yêu Lại Từ Đầu",
+    "tacGia": [
+      "Khắc Việt"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Khắc Việt"
+    ],
+    "nam": 2010,
+    "loaiNam": "phat-hanh",
+    "theLoai": "rock-band",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar"
+    ],
+    "tamTrang": [
+      "buon",
+      "lang-man"
+    ],
+    "doTuoi": [
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu pop-rock dễ hát, cả phòng dễ hát theo",
+    "nhip": "cham",
+    "diepKhuc": "Em ơi anh nhớ em nhiều lắm",
+    "goiY": "Bài karaoke ruột của thế hệ 9x.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "tim-lai-bau-troi",
+    "ten": "Tìm Lại Bầu Trời",
+    "tacGia": [
+      "Khắc Việt"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Tuấn Hưng"
+    ],
+    "nam": 2012,
+    "loaiNam": "phat-hanh",
+    "theLoai": "rock-band",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 3,
+    "lyDoDoKho": "Điệp khúc lên cao mạnh mẽ, hợp chất giọng khàn",
+    "nhip": "cham",
+    "diepKhuc": "Anh đã khóc vì em nhiều lắm",
+    "goiY": "Bài hát nam tính rất được ưa chuộng ở phòng karaoke.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "goc-ban-cong",
+    "ten": "Góc Ban Công",
+    "tacGia": [
+      "Đức Thịnh"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Vũ Cát Tường"
+    ],
+    "nam": 2016,
+    "loaiNam": "phat-hanh",
+    "theLoai": "rock-band",
+    "dip": [
+      "guitar",
+      "piano",
+      "karaoke"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp pop-rock êm dịu, hợp đệm guitar và piano",
+    "nhip": "cham",
+    "diepKhuc": "",
+    "goiY": "Hợp hát acoustic nhẹ nhàng cuối tuần.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "ngay-mai-se-khac",
+    "ten": "Ngày Mai Sẽ Khác",
+    "tacGia": [
+      "Khắc Hưng"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Lê Hiếu"
+    ],
+    "nam": 2017,
+    "loaiNam": "phat-hanh",
+    "theLoai": "rock-band",
+    "dip": [
+      "karaoke",
+      "guitar",
+      "piano",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "hoai-niem",
+      "lang-man"
+    ],
+    "doTuoi": [
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu nhẹ nhàng vừa tầm, dễ hát khi đệm đàn",
+    "nhip": "cham",
+    "diepKhuc": "Ngày mai sẽ khác thôi",
+    "goiY": "Hợp hát phòng trà hoặc karaoke nhẹ nhàng cùng bạn bè.",
+    "doTinCay": "trung-binh"
+  }
+]

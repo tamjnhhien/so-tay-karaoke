@@ -1,0 +1,1061 @@
+[
+  {
+    "id": "sau-tat-ca",
+    "ten": "Sau Tất Cả",
+    "tacGia": [
+      "Khắc Hưng"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "ERIK"
+    ],
+    "nam": 2016,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "dam-cuoi",
+      "karaoke",
+      "guitar",
+      "piano",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "vui"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu pop ballad quốc dân, dễ đệm guitar và piano",
+    "nhip": "cham",
+    "diepKhuc": "Sau tất cả mình lại trở về với nhau",
+    "goiY": "Cực hợp hát trong đám cưới bạn trẻ hoặc acoustic guitar.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "anh-nang-cua-anh",
+    "ten": "Ánh Nắng Của Anh",
+    "tacGia": [
+      "Khắc Hưng"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Đức Phúc"
+    ],
+    "nam": 2016,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "dam-cuoi",
+      "karaoke",
+      "piano",
+      "guitar"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "vui"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 3,
+    "lyDoDoKho": "Điệp khúc lên khá cao, cần giữ giọng sáng",
+    "nhip": "cham",
+    "diepKhuc": "Từ bao lâu nay anh cứ mãi cô đơn",
+    "goiY": "Bài tủ không thể thiếu khi hát tặng trong đám cưới.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "hon-ca-yeu",
+    "ten": "Hơn Cả Yêu",
+    "tacGia": [
+      "Khắc Hưng"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Đức Phúc"
+    ],
+    "nam": 2020,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "dam-cuoi",
+      "karaoke",
+      "piano",
+      "guitar"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "vui"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 3,
+    "lyDoDoKho": "Điệp khúc có đoạn vút cao giàu cảm xúc",
+    "nhip": "cham",
+    "diepKhuc": "Cao hơn cả núi dài hơn cả sông",
+    "goiY": "Lựa chọn số một cho đám cưới và lễ kỷ niệm tình yêu.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "ngay-dau-tien",
+    "ten": "Ngày Đầu Tiên",
+    "tacGia": [
+      "Khắc Hưng"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Đức Phúc"
+    ],
+    "nam": 2022,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "dam-cuoi",
+      "tiec-tung",
+      "karaoke",
+      "piano"
+    ],
+    "tamTrang": [
+      "vui",
+      "lang-man"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp vui ấm áp, lời cầu hôn rất dễ hát",
+    "nhip": "vua",
+    "diepKhuc": "Và thế là hết những ngày cô đơn",
+    "goiY": "Rất hợp hát mừng đám cưới và lễ đính hôn.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "mot-nha",
+    "ten": "Một Nhà",
+    "tacGia": [
+      "Da LAB"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Da LAB"
+    ],
+    "nam": 2014,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "dam-cuoi",
+      "tiec-tung",
+      "karaoke",
+      "ban-be",
+      "guitar"
+    ],
+    "tamTrang": [
+      "vui",
+      "lang-man",
+      "soi-dong"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Có đoạn rap ngắn vui nhộn, điệp khúc ai cũng hát theo được",
+    "nhip": "vua",
+    "diepKhuc": "Khi hai ta về một nhà",
+    "goiY": "Bài đám cưới và tiệc bạn bè vui tươi nhất nhì V-Pop.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "thanh-xuan",
+    "ten": "Thanh Xuân",
+    "tacGia": [
+      "Da LAB"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Da LAB"
+    ],
+    "nam": 2018,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "dam-cuoi",
+      "ban-be",
+      "karaoke",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu nhẹ nhàng, dễ đệm guitar cho buổi họp lớp",
+    "nhip": "vua",
+    "diepKhuc": "Hôm nay ta nghe lại chuyện xưa",
+    "goiY": "Rất hợp hát họp lớp, tiệc cưới bạn thân hoặc acoustic.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "noi-nay-co-anh",
+    "ten": "Nơi Này Có Anh",
+    "tacGia": [
+      "Sơn Tùng M-TP"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Sơn Tùng M-TP"
+    ],
+    "nam": 2017,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "dam-cuoi",
+      "tiec-tung",
+      "karaoke",
+      "ban-be",
+      "guitar"
+    ],
+    "tamTrang": [
+      "vui",
+      "lang-man"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp pop dễ thương, điệp khúc ai cũng thuộc",
+    "nhip": "vua",
+    "diepKhuc": "Cầm tay anh dựa vai anh",
+    "goiY": "Rất hợp hát đám cưới trẻ trung, karaoke hoặc đàn guitar.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "chac-ai-do-se-ve",
+    "ten": "Chắc Ai Đó Sẽ Về",
+    "tacGia": [
+      "Sơn Tùng M-TP"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Sơn Tùng M-TP"
+    ],
+    "nam": 2014,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "karaoke",
+      "guitar",
+      "piano",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Ballad chậm dễ đệm guitar và hợp phòng karaoke",
+    "nhip": "cham",
+    "diepKhuc": "Anh tìm nỗi nhớ anh tìm quá khứ",
+    "goiY": "Bài tủ của giới trẻ khi đi karaoke hoặc đàn hát tối muộn.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "thang-tu-la-loi-noi-doi-cua-em",
+    "ten": "Tháng Tư Là Lời Nói Dối Của Em",
+    "tacGia": [
+      "Phạm Toàn Thắng"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Hà Anh Tuấn"
+    ],
+    "nam": 2016,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "karaoke",
+      "guitar",
+      "piano",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "buon",
+      "lang-man",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 3,
+    "lyDoDoKho": "Cần hát mượt mà, đoạn điệp khúc có vài nốt chuyển quãng",
+    "nhip": "cham",
+    "diepKhuc": "Ký ức nơi đó có nắng vàng",
+    "goiY": "Rất hợp đệm piano, guitar hoặc hát karaoke buổi tối nhẹ nhàng.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "xuan-thi",
+    "ten": "Xuân Thì",
+    "tacGia": [
+      "Phan Mạnh Quỳnh"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Hà Anh Tuấn",
+      "Phan Mạnh Quỳnh"
+    ],
+    "nam": 2018,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "karaoke",
+      "piano",
+      "guitar"
+    ],
+    "tamTrang": [
+      "hoai-niem",
+      "lang-man"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 3,
+    "lyDoDoKho": "Giai điệu tự sự dài hơi, cần kiểm soát cảm xúc tốt",
+    "nhip": "cham",
+    "diepKhuc": "Có một người đi qua hoa cúc",
+    "goiY": "Hợp hát đệm piano hoặc phòng trà sâu lắng.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "co-chang-trai-viet-len-cay",
+    "ten": "Có Chàng Trai Viết Lên Cây",
+    "tacGia": [
+      "Phan Mạnh Quỳnh"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Phan Mạnh Quỳnh"
+    ],
+    "nam": 2018,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "karaoke",
+      "guitar",
+      "piano",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp mộc mạc kể chuyện, rất hợp đệm guitar thùng",
+    "nhip": "cham",
+    "diepKhuc": "Có chàng trai viết lên cây lời yêu thương",
+    "goiY": "Cực kỳ hợp đàn guitar cùng nhóm bạn hoặc karaoke.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "vo-nguoi-ta",
+    "ten": "Vợ Người Ta",
+    "tacGia": [
+      "Phan Mạnh Quỳnh"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Phan Mạnh Quỳnh"
+    ],
+    "nam": 2015,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "tiec-tung",
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "soi-dong",
+      "vui"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp bắt tai vui nhộn, dễ khuấy động phòng karaoke",
+    "nhip": "nhanh",
+    "diepKhuc": "Tấm thiệp mời trên bàn thời gian địa điểm rõ",
+    "goiY": "Hợp hát karaoke với hội bạn thân (nhớ tránh hát trong đám cưới thật!).",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "ngay-chua-giong-bao",
+    "ten": "Ngày Chưa Giông Bão",
+    "tacGia": [
+      "Phan Mạnh Quỳnh"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Bùi Lan Hương",
+      "Tùng Dương"
+    ],
+    "nam": 2018,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "karaoke",
+      "piano"
+    ],
+    "tamTrang": [
+      "buon",
+      "lang-man"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nu",
+    "doKho": 4,
+    "lyDoDoKho": "Quãng giọng rộng, cao trào cần độ ma mị và cột hơi vững",
+    "nhip": "cham",
+    "diepKhuc": "Khi anh qua thung lũng và bóng đêm ghì chân",
+    "goiY": "Dành cho người thích phô diễn giọng hát ở karaoke hoặc đệm piano.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "nguoi-hay-quen-em-di",
+    "ten": "Người Hãy Quên Em Đi",
+    "tacGia": [
+      "Khắc Hưng"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Mỹ Tâm"
+    ],
+    "nam": 2017,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "tiec-tung",
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "vui",
+      "soi-dong"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "nu",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp bossa nova vui tươi, dễ lắc lư và hát theo",
+    "nhip": "vua",
+    "diepKhuc": "Người yêu hỡi dù gì cũng xa nhau rồi",
+    "goiY": "Rất hợp khuấy động không khí nhẹ nhàng ở phòng karaoke.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "dung-hoi-em",
+    "ten": "Đừng Hỏi Em",
+    "tacGia": [
+      "Mỹ Tâm"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Mỹ Tâm"
+    ],
+    "nam": 2017,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "karaoke",
+      "piano",
+      "guitar"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "nu",
+    "doKho": 3,
+    "lyDoDoKho": "Ballad giàu cảm xúc, cao trào cần giọng dày",
+    "nhip": "cham",
+    "diepKhuc": "Đừng hỏi em vì sao tình yêu ta úa màu",
+    "goiY": "Hợp hát phòng karaoke hoặc đệm piano buổi tối.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "di-de-tro-ve",
+    "ten": "Đi Để Trở Về",
+    "tacGia": [
+      "Tiên Cookie"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Soobin Hoàng Sơn"
+    ],
+    "nam": 2017,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "tiec-tung",
+      "karaoke",
+      "ban-be",
+      "guitar"
+    ],
+    "tamTrang": [
+      "vui",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp tươi sáng, dễ hát và rất dễ chạm cảm xúc gia đình",
+    "nhip": "vua",
+    "diepKhuc": "Tôi đang ở một nơi rất xa",
+    "goiY": "Tuyệt vời cho tiệc tất niên, họp mặt cuối năm và chuyến đi chơi.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "phia-sau-mot-co-gai",
+    "ten": "Phía Sau Một Cô Gái",
+    "tacGia": [
+      "Tiên Cookie"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Soobin Hoàng Sơn"
+    ],
+    "nam": 2016,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "karaoke",
+      "guitar",
+      "piano",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Ballad dễ hát, điệp khúc ai cũng thuộc",
+    "nhip": "cham",
+    "diepKhuc": "Nên anh lùi bước về sau để thấy em rõ",
+    "goiY": "Bài tủ của giọng nam ở phòng karaoke và acoustic guitar.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "em-gai-mua",
+    "ten": "Em Gái Mưa",
+    "tacGia": [
+      "Mr. Siro"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Hương Tràm"
+    ],
+    "nam": 2017,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "karaoke",
+      "piano",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nu",
+    "doKho": 4,
+    "lyDoDoKho": "Điệp khúc lên rất cao và cần nội lực mạnh",
+    "nhip": "cham",
+    "diepKhuc": "Mình hợp nhau đến như vậy thế nhưng không yêu",
+    "goiY": "Bài tủ khoe giọng nữ nội lực tại phòng karaoke.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "buon-cua-anh",
+    "ten": "Buồn Của Anh",
+    "tacGia": [
+      "Đạt G"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "K-ICM",
+      "Đạt G",
+      "Masew"
+    ],
+    "nam": 2017,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu bắt tai, dễ hát theo ở tông vừa",
+    "nhip": "vua",
+    "diepKhuc": "Hai tay anh ôm xương rồng rất đau",
+    "goiY": "Hợp hát karaoke cùng hội bạn trẻ.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "hongkong1",
+    "ten": "Hongkong1",
+    "tacGia": [
+      "Nguyễn Trọng Tài"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Nguyễn Trọng Tài",
+      "San Ji"
+    ],
+    "nam": 2018,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "ban-be",
+      "guitar",
+      "karaoke"
+    ],
+    "tamTrang": [
+      "hoai-niem",
+      "lang-man"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 1,
+    "lyDoDoKho": "Rất dễ hát, nhịp lo-fi mộc mạc hợp đàn guitar",
+    "nhip": "cham",
+    "diepKhuc": "Và giờ anh biết chuyện tình mình chẳng còn gì",
+    "goiY": "Cực kỳ hợp ngồi lai rai đàn guitar cùng bạn bè.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "la-lung",
+    "ten": "Lạ Lùng",
+    "tacGia": [
+      "Vũ."
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Vũ."
+    ],
+    "nam": 2016,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "guitar",
+      "piano",
+      "ban-be",
+      "karaoke"
+    ],
+    "tamTrang": [
+      "buon",
+      "lang-man"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Hợp âm guitar cơ bản, giai điệu mộc mạc dễ hát",
+    "nhip": "cham",
+    "diepKhuc": "Kìa màn đêm hiu hắt mang tên em",
+    "goiY": "Bài indie ruột khi cầm đàn guitar hát cho bạn bè nghe.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "buoc-qua-nhau",
+    "ten": "Bước Qua Nhau",
+    "tacGia": [
+      "Vũ."
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Vũ."
+    ],
+    "nam": 2021,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "guitar",
+      "piano",
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu nhẹ nhàng, dễ đệm guitar và piano",
+    "nhip": "cham",
+    "diepKhuc": "Cuộc đời cứ trôi ta nhìn lại chúng ta",
+    "goiY": "Hợp hát acoustic buổi tối hoặc phòng karaoke yên tĩnh.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "nang-tho",
+    "ten": "Nàng Thơ",
+    "tacGia": [
+      "Hoàng Dũng"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Hoàng Dũng"
+    ],
+    "nam": 2020,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "karaoke",
+      "guitar",
+      "piano",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 3,
+    "lyDoDoKho": "Điệp khúc lên cao và chuyển giọng mềm",
+    "nhip": "cham",
+    "diepKhuc": "Em không là nàng thơ anh cũng không còn là",
+    "goiY": "Rất hợp hát đệm piano, guitar hoặc phòng karaoke.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "thang-dien",
+    "ten": "Thằng Điên",
+    "tacGia": [
+      "ViruSs",
+      "JustaTee"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "JustaTee",
+      "Phương Ly"
+    ],
+    "nam": 2018,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "vui"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "song-ca",
+    "doKho": 2,
+    "lyDoDoKho": "Song ca nam nữ dễ thương, có đoạn rap nhẹ",
+    "nhip": "vua",
+    "diepKhuc": "Giờ tôi như thằng điên giữa trời mưa",
+    "goiY": "Hợp song ca vui vẻ cùng bạn bè trong phòng karaoke.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "co-em-cho",
+    "ten": "Có Em Chờ",
+    "tacGia": [
+      "Kai Đinh"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "MIN",
+      "Mr.A"
+    ],
+    "nam": 2017,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "dam-cuoi",
+      "tiec-tung",
+      "karaoke",
+      "guitar"
+    ],
+    "tamTrang": [
+      "vui",
+      "lang-man"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nu",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp nhẹ nhàng tươi sáng, lời dễ thương",
+    "nhip": "vua",
+    "diepKhuc": "Ngoài kia nếu có khó khăn quá về nhà nhé",
+    "goiY": "Rất hợp hát tặng đám cưới hoặc acoustic nhẹ nhàng.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "yeu-5",
+    "ten": "Yêu 5",
+    "tacGia": [
+      "Rhymastic"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Rhymastic"
+    ],
+    "nam": 2017,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "dam-cuoi",
+      "tiec-tung",
+      "karaoke",
+      "ban-be",
+      "guitar"
+    ],
+    "tamTrang": [
+      "vui",
+      "lang-man"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu R&B ngọt ngào, dễ hát ở tông trung",
+    "nhip": "vua",
+    "diepKhuc": "Xin hãy là em của ngày hôm qua",
+    "goiY": "Hợp hát trong tiệc cưới trẻ trung hoặc tụ họp bạn bè.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "hoa-no-khong-mau",
+    "ten": "Hoa Nở Không Màu",
+    "tacGia": [
+      "Nguyễn Minh Cường"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Hoài Lâm"
+    ],
+    "nam": 2020,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "karaoke",
+      "guitar",
+      "piano",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 3,
+    "lyDoDoKho": "Điệp khúc lên cao và cần độ mùi mẫn",
+    "nhip": "cham",
+    "diepKhuc": "Chỉ là nỗi nhớ mãi đứng sau cuộc tình lỡ",
+    "goiY": "Bài ballad quốc dân cực kỳ được chuộng trong phòng karaoke.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "co-hen-voi-thanh-xuan",
+    "ten": "Có Hẹn Với Thanh Xuân",
+    "tacGia": [
+      "GREY D",
+      "Nicky"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "MONSTAR"
+    ],
+    "nam": 2021,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "ban-be",
+      "karaoke",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "hoai-niem",
+      "vui"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp nhẹ tươi sáng, dễ đệm guitar hát cùng bạn bè",
+    "nhip": "vua",
+    "diepKhuc": "Ta đã có hẹn với thanh xuân",
+    "goiY": "Rất hợp hát họp lớp, chia tay hoặc đi du lịch cùng bạn thân.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "ben-tren-tang-lau",
+    "ten": "Bên Trên Tầng Lầu",
+    "tacGia": [
+      "Tăng Duy Tân"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Tăng Duy Tân"
+    ],
+    "nam": 2022,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "tiec-tung",
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "soi-dong",
+      "vui"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 1,
+    "lyDoDoKho": "Điệp khúc lặp bắt tai, quãng giọng hẹp rất dễ hát",
+    "nhip": "nhanh",
+    "diepKhuc": "Em ơi đừng khóc bóng tối trước mắt sẽ bắt",
+    "goiY": "Bài khuấy động tiệc tùng và karaoke cực dễ nhảy theo.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "cat-doi-noi-sau",
+    "ten": "Cắt Đôi Nỗi Sầu",
+    "tacGia": [
+      "Tăng Duy Tân"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Tăng Duy Tân"
+    ],
+    "nam": 2023,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "tiec-tung",
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "soi-dong"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 1,
+    "lyDoDoKho": "Nhịp sôi động, điệp khúc ngắn gọn dễ thuộc",
+    "nhip": "nhanh",
+    "diepKhuc": "Cắt đôi nỗi sầu anh buông tay cắt đôi",
+    "goiY": "Hợp khuấy động phòng karaoke cùng hội bạn trẻ.",
+    "doTinCay": "cao"
+  }
+]

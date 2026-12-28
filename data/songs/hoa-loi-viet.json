@@ -1,0 +1,1018 @@
+[
+  {
+    "id": "anh-trang-noi-ho-long-toi",
+    "ten": "Ánh Trăng Nói Hộ Lòng Tôi",
+    "tacGia": [
+      "Ông Thanh Khê"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Đặng Lệ Quân",
+      "Lệ Quyên",
+      "Quang Dũng"
+    ],
+    "nam": 1977,
+    "loaiNam": "phat-hanh",
+    "theLoai": "hoa-loi-viet",
+    "dip": [
+      "dam-cuoi",
+      "karaoke",
+      "guitar",
+      "piano",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 1,
+    "lyDoDoKho": "Giai điệu cực kỳ quen thuộc, chậm rãi rất dễ hát",
+    "nhip": "cham",
+    "diepKhuc": "Bạn hỏi tôi yêu bạn có sâu đậm không",
+    "goiY": "Rất hợp hát trong đám cưới, phòng trà hoặc đệm piano.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "ben-thuong-hai",
+    "ten": "Bến Thượng Hải",
+    "tacGia": [
+      "Cố Gia Huy"
+    ],
+    "tacGiaLoiViet": "Nhật Ngân",
+    "caSi": [
+      "Như Quỳnh",
+      "Nguyễn Hưng",
+      "Đàm Vĩnh Hưng"
+    ],
+    "nam": 1980,
+    "loaiNam": "phat-hanh",
+    "theLoai": "hoa-loi-viet",
+    "dip": [
+      "karaoke",
+      "tiec-tung",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "hoai-niem",
+      "soi-dong"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 3,
+    "lyDoDoKho": "Giai điệu hào hùng, đoạn điệp khúc cần lực giọng khỏe",
+    "nhip": "vua",
+    "diepKhuc": "Tình như sóng nước trôi theo dòng",
+    "goiY": "Hợp hát karaoke cùng gia đình và người yêu phim TVB.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "kiep-phong-ba",
+    "ten": "Kiếp Phong Ba",
+    "tacGia": [],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Đan Trường",
+      "Lam Trường"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "hoa-loi-viet",
+    "dip": [
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp vừa phải, giai điệu nhạc Hoa dễ nhớ",
+    "nhip": "vua",
+    "diepKhuc": "",
+    "goiY": "Hợp hát karaoke cùng nhóm bạn 8x, 9x mê nhạc Hoa.",
+    "doTinCay": "thap"
+  },
+  {
+    "id": "di-ve-noi-xa",
+    "ten": "Đi Về Nơi Xa",
+    "tacGia": [
+      "Lê Quang"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Đan Trường"
+    ],
+    "nam": 1999,
+    "loaiNam": "phat-hanh",
+    "theLoai": "hoa-loi-viet",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu mượt mà, dễ hát ở tông trung",
+    "nhip": "cham",
+    "diepKhuc": "Đừng buồn nghe em rồi anh sẽ quay về",
+    "goiY": "Rất hợp phòng karaoke thế hệ 8x, 9x.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "tinh-khuc-vang",
+    "ten": "Tình Khúc Vàng",
+    "tacGia": [],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Đan Trường"
+    ],
+    "nam": 2001,
+    "loaiNam": "uoc-chung",
+    "theLoai": "hoa-loi-viet",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu nhẹ nhàng, dễ bắt nhịp",
+    "nhip": "cham",
+    "diepKhuc": "",
+    "goiY": "Hợp hát karaoke ôn lại ký ức cùng bạn bè 8x, 9x.",
+    "doTinCay": "thap"
+  },
+  {
+    "id": "buoc-chan-le-loi",
+    "ten": "Bước Chân Lẻ Loi",
+    "tacGia": [],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Đan Trường"
+    ],
+    "nam": 1999,
+    "loaiNam": "uoc-chung",
+    "theLoai": "hoa-loi-viet",
+    "dip": [
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Tiết tấu vừa phải, dễ thuộc điệp khúc",
+    "nhip": "vua",
+    "diepKhuc": "",
+    "goiY": "Hợp hát karaoke cùng anh em mê nhạc Đan Trường.",
+    "doTinCay": "thap"
+  },
+  {
+    "id": "tinh-don-phuong",
+    "ten": "Tình Đơn Phương",
+    "tacGia": [],
+    "tacGiaLoiViet": "Chu Minh Ký",
+    "caSi": [
+      "Lam Trường"
+    ],
+    "nam": 1998,
+    "loaiNam": "uoc-chung",
+    "theLoai": "hoa-loi-viet",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu rất quen thuộc, dễ hát ở phòng karaoke",
+    "nhip": "vua",
+    "diepKhuc": "Nhiều khi muốn nói với em nhưng anh ngại ngùng",
+    "goiY": "Bài nhạc Hoa lời Việt kinh điển của thế hệ 8x, 9x.",
+    "doTinCay": "thap"
+  },
+  {
+    "id": "999-doa-hoa-hong",
+    "ten": "999 Đóa Hoa Hồng",
+    "tacGia": [
+      "Thái Chánh Tiêu"
+    ],
+    "tacGiaLoiViet": "Nhật Ngân",
+    "caSi": [
+      "Lý Hải",
+      "Lam Trường",
+      "Cẩm Ly"
+    ],
+    "nam": 1993,
+    "loaiNam": "phat-hanh",
+    "theLoai": "hoa-loi-viet",
+    "dip": [
+      "karaoke",
+      "tiec-tung",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu ai cũng nhớ, điệp khúc dễ hát theo",
+    "nhip": "vua",
+    "diepKhuc": "Tôi đã mang cho em chín trăm chín chín đóa",
+    "goiY": "Rất hợp hát karaoke cùng gia đình và bạn bè nhiều lứa tuổi.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "nu-hon-biet-ly",
+    "ten": "Nụ Hôn Biệt Ly",
+    "tacGia": [
+      "Ân Văn Kỳ"
+    ],
+    "tacGiaLoiViet": "Minh Tâm",
+    "caSi": [
+      "Lam Trường",
+      "Đan Trường",
+      "Minh Thuận"
+    ],
+    "nam": 1993,
+    "loaiNam": "phat-hanh",
+    "theLoai": "hoa-loi-viet",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Ballad nhạc Hoa nổi tiếng (Wen Bie), dễ hát",
+    "nhip": "cham",
+    "diepKhuc": "",
+    "goiY": "Hợp phòng karaoke cho người yêu nhạc Trương Học Hữu.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "tinh-nhu-la-bay-xa",
+    "ten": "Tình Như Lá Bay Xa",
+    "tacGia": [],
+    "tacGiaLoiViet": "Khúc Lan",
+    "caSi": [
+      "Jimmy Nguyễn",
+      "Đàm Vĩnh Hưng"
+    ],
+    "nam": 1996,
+    "loaiNam": "uoc-chung",
+    "theLoai": "hoa-loi-viet",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu sâu lắng, rất dễ đệm guitar",
+    "nhip": "cham",
+    "diepKhuc": "Tình yêu đó như lá thu bay xa",
+    "goiY": "Bài tủ của anh em 7x, 8x khi đi karaoke.",
+    "doTinCay": "thap"
+  },
+  {
+    "id": "tinh-xua-nghia-cu",
+    "ten": "Tình Xưa Nghĩa Cũ",
+    "tacGia": [],
+    "tacGiaLoiViet": "Jimmy Nguyễn",
+    "caSi": [
+      "Jimmy Nguyễn"
+    ],
+    "nam": 1996,
+    "loaiNam": "uoc-chung",
+    "theLoai": "hoa-loi-viet",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp đều dễ hát, chất bụi bặm gần gũi",
+    "nhip": "vua",
+    "diepKhuc": "",
+    "goiY": "Hợp hát cùng nhóm bạn thân trong quán karaoke.",
+    "doTinCay": "thap"
+  },
+  {
+    "id": "cuoc-tinh-trong-con-mua",
+    "ten": "Cuộc Tình Trong Cơn Mưa",
+    "tacGia": [],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Đan Trường",
+      "Cẩm Ly"
+    ],
+    "nam": 2000,
+    "loaiNam": "uoc-chung",
+    "theLoai": "hoa-loi-viet",
+    "dip": [
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu bắt tai, dễ vào nhịp",
+    "nhip": "vua",
+    "diepKhuc": "",
+    "goiY": "Hợp hát karaoke ôn kỷ niệm cùng bạn bè 8x, 9x.",
+    "doTinCay": "thap"
+  },
+  {
+    "id": "nguoi-den-tu-trieu-chau",
+    "ten": "Người Đến Từ Triều Châu",
+    "tacGia": [],
+    "tacGiaLoiViet": "Lê Hựu Hà",
+    "caSi": [
+      "Quang Linh",
+      "Đàm Vĩnh Hưng",
+      "Nguyễn Hưng"
+    ],
+    "nam": 1995,
+    "loaiNam": "uoc-chung",
+    "theLoai": "hoa-loi-viet",
+    "dip": [
+      "tiec-tung",
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "vui",
+      "soi-dong"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp khỏe khoắn khí thế, rất dễ khuấy động tiệc",
+    "nhip": "nhanh",
+    "diepKhuc": "Cuộc đời người như chiếc thuyền nan",
+    "goiY": "Rất hợp khuấy động tiệc liên hoan và phòng karaoke anh em.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "tinh-nhi-nu",
+    "ten": "Tình Nhi Nữ",
+    "tacGia": [
+      "Hứa Kính Thanh"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Lệ Quyên",
+      "Ngọc Lan",
+      "Dương Hồng Loan"
+    ],
+    "nam": 1986,
+    "loaiNam": "phat-hanh",
+    "theLoai": "hoa-loi-viet",
+    "dip": [
+      "karaoke",
+      "piano",
+      "guitar"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "nu",
+    "doKho": 3,
+    "lyDoDoKho": "Nhạc phim Tây Du Ký, cần giọng mềm và ngân dài",
+    "nhip": "cham",
+    "diepKhuc": "",
+    "goiY": "Hợp hát phòng trà hoặc karaoke cùng người yêu nhạc phim cổ trang.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "mong-uyen-uong-ho-diep",
+    "ten": "Mộng Uyên Ương Hồ Điệp",
+    "tacGia": [
+      "Hoàng An"
+    ],
+    "tacGiaLoiViet": "Minh Thuận",
+    "caSi": [
+      "Minh Thuận",
+      "Cẩm Ly",
+      "Đan Trường"
+    ],
+    "nam": 1993,
+    "loaiNam": "phat-hanh",
+    "theLoai": "hoa-loi-viet",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "tiec-tung"
+    ],
+    "tamTrang": [
+      "hoai-niem",
+      "vui"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Nhạc phim Bao Thanh Thiên ai cũng thuộc giai điệu",
+    "nhip": "vua",
+    "diepKhuc": "",
+    "goiY": "Rất vui khi hát karaoke cùng thế hệ lớn lên với phim Bao Thanh Thiên.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "tinh-dau-chua-nguoi",
+    "ten": "Tình Đầu Chưa Nguôi",
+    "tacGia": [],
+    "tacGiaLoiViet": "Minh Thuận",
+    "caSi": [
+      "Minh Thuận",
+      "Nhật Hào"
+    ],
+    "nam": 1995,
+    "loaiNam": "uoc-chung",
+    "theLoai": "hoa-loi-viet",
+    "dip": [
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "hoai-niem",
+      "buon"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu pop thập niên 90 dễ nghe dễ hát",
+    "nhip": "vua",
+    "diepKhuc": "",
+    "goiY": "Hợp hát karaoke cùng anh em 7x, 8x.",
+    "doTinCay": "thap"
+  },
+  {
+    "id": "chang-trai-bac-kinh",
+    "ten": "Chàng Trai Bắc Kinh",
+    "tacGia": [],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Minh Thuận",
+      "Nhật Hào"
+    ],
+    "nam": 1994,
+    "loaiNam": "uoc-chung",
+    "theLoai": "hoa-loi-viet",
+    "dip": [
+      "tiec-tung",
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "vui",
+      "soi-dong"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp vui tươi sôi động kiểu nhạc Hồng Kông 90s",
+    "nhip": "nhanh",
+    "diepKhuc": "",
+    "goiY": "Hợp khuấy động phòng karaoke với bạn bè 8x.",
+    "doTinCay": "thap"
+  },
+  {
+    "id": "doi-cho-la-hanh-phuc",
+    "ten": "Đợi Chờ Là Hạnh Phúc",
+    "tacGia": [],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Akira Phan",
+      "Đan Trường"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "hoa-loi-viet",
+    "dip": [
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu nhẹ nhàng, dễ bắt tông",
+    "nhip": "cham",
+    "diepKhuc": "",
+    "goiY": "Hợp hát karaoke cùng bạn bè thế hệ 9x.",
+    "doTinCay": "thap"
+  },
+  {
+    "id": "nguoi-tinh-mua-dong",
+    "ten": "Người Tình Mùa Đông",
+    "tacGia": [
+      "Miyuki Nakajima"
+    ],
+    "tacGiaLoiViet": "Anh Bằng",
+    "caSi": [
+      "Như Quỳnh",
+      "Đức Phúc"
+    ],
+    "nam": 1994,
+    "loaiNam": "phat-hanh",
+    "theLoai": "hoa-loi-viet",
+    "dip": [
+      "tiec-tung",
+      "karaoke",
+      "ban-be",
+      "guitar"
+    ],
+    "tamTrang": [
+      "hoai-niem",
+      "vui"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "nu",
+    "doKho": 2,
+    "lyDoDoKho": "Nhạc Nhật qua bản Hoa Vương Phi, nhịp rõ rất dễ hát",
+    "nhip": "vua",
+    "diepKhuc": "Đường vào tim em ôi băng giá",
+    "goiY": "Bài hát siêu phổ biến ở karaoke dịp cuối năm và mùa đông.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "dong-thoai",
+    "ten": "Đồng Thoại",
+    "tacGia": [
+      "Quang Lương"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Quang Lương",
+      "Đan Trường"
+    ],
+    "nam": 2005,
+    "loaiNam": "phat-hanh",
+    "theLoai": "hoa-loi-viet",
+    "dip": [
+      "dam-cuoi",
+      "karaoke",
+      "piano",
+      "guitar"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu piano ngọt ngào (Tong Hua), rất dễ thuộc",
+    "nhip": "cham",
+    "diepKhuc": "",
+    "goiY": "Rất hợp đệm piano hoặc hát trong tiệc cưới lãng mạn.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "thien-dang-ai-an",
+    "ten": "Thiên Đàng Ái Ân",
+    "tacGia": [],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Đàm Vĩnh Hưng",
+      "Như Quỳnh"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "hoa-loi-viet",
+    "dip": [
+      "dam-cuoi",
+      "tiec-tung",
+      "karaoke"
+    ],
+    "tamTrang": [
+      "vui",
+      "lang-man"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp vui nhẹ nhàng, lời ngọt ngào",
+    "nhip": "vua",
+    "diepKhuc": "",
+    "goiY": "Hợp hát trong tiệc gia đình hoặc tiệc cưới.",
+    "doTinCay": "thap"
+  },
+  {
+    "id": "tinh-xa-khuat",
+    "ten": "Tình Xa Khuất",
+    "tacGia": [],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Cẩm Ly",
+      "Đan Trường"
+    ],
+    "nam": 2000,
+    "loaiNam": "uoc-chung",
+    "theLoai": "hoa-loi-viet",
+    "dip": [
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "song-ca",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu trữ tình dễ chia câu song ca",
+    "nhip": "cham",
+    "diepKhuc": "",
+    "goiY": "Hợp song ca nam nữ trong phòng karaoke.",
+    "doTinCay": "thap"
+  },
+  {
+    "id": "khuc-nhac-vui",
+    "ten": "Khúc Nhạc Vui",
+    "tacGia": [],
+    "tacGiaLoiViet": "Nhật Ngân",
+    "caSi": [
+      "Như Quỳnh",
+      "Nguyễn Hưng"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "hoa-loi-viet",
+    "dip": [
+      "dam-cuoi",
+      "tiec-tung",
+      "karaoke"
+    ],
+    "tamTrang": [
+      "vui",
+      "soi-dong"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 1,
+    "lyDoDoKho": "Nhịp disco vui tươi, dễ khuấy động tiệc",
+    "nhip": "nhanh",
+    "diepKhuc": "",
+    "goiY": "Hợp mở màn tiệc vui hoặc đám cưới đông khách.",
+    "doTinCay": "thap"
+  },
+  {
+    "id": "tinh-mai-ben-nhau",
+    "ten": "Tình Mãi Bên Nhau",
+    "tacGia": [],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Đan Trường",
+      "Cẩm Ly"
+    ],
+    "nam": 2001,
+    "loaiNam": "uoc-chung",
+    "theLoai": "hoa-loi-viet",
+    "dip": [
+      "dam-cuoi",
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "vui"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "song-ca",
+    "doKho": 2,
+    "lyDoDoKho": "Song ca ngọt ngào, dễ thuộc giai điệu",
+    "nhip": "vua",
+    "diepKhuc": "",
+    "goiY": "Hợp hát song ca đám cưới hoặc tiệc bạn bè.",
+    "doTinCay": "thap"
+  },
+  {
+    "id": "sa-mac-tinh-yeu",
+    "ten": "Sa Mạc Tình Yêu",
+    "tacGia": [],
+    "tacGiaLoiViet": "Khúc Lan",
+    "caSi": [
+      "Lệ Quyên",
+      "Ngọc Lan",
+      "Đàm Vĩnh Hưng"
+    ],
+    "nam": 1990,
+    "loaiNam": "uoc-chung",
+    "theLoai": "hoa-loi-viet",
+    "dip": [
+      "karaoke",
+      "piano"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "nu",
+    "doKho": 3,
+    "lyDoDoKho": "Điệp khúc lên cao và cần giọng dày cảm xúc",
+    "nhip": "cham",
+    "diepKhuc": "Tình yêu như sa mạc cháy bỏng",
+    "goiY": "Hợp hát phòng trà hoặc karaoke sâu lắng.",
+    "doTinCay": "thap"
+  },
+  {
+    "id": "nguoi-ra-di-vi-dau",
+    "ten": "Người Ra Đi Vì Đâu",
+    "tacGia": [],
+    "tacGiaLoiViet": "Lý Hải",
+    "caSi": [
+      "Lý Hải",
+      "Phạm Khánh Hưng"
+    ],
+    "nam": 2001,
+    "loaiNam": "uoc-chung",
+    "theLoai": "hoa-loi-viet",
+    "dip": [
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu dễ hát, rất quen ở phòng karaoke",
+    "nhip": "vua",
+    "diepKhuc": "",
+    "goiY": "Hợp hát karaoke cùng anh em 8x.",
+    "doTinCay": "thap"
+  },
+  {
+    "id": "ao-mong-tinh-yeu",
+    "ten": "Ảo Mộng Tình Yêu",
+    "tacGia": [],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Cẩm Ly",
+      "Đan Trường"
+    ],
+    "nam": 2000,
+    "loaiNam": "uoc-chung",
+    "theLoai": "hoa-loi-viet",
+    "dip": [
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "song-ca",
+    "doKho": 2,
+    "lyDoDoKho": "Song ca nam nữ nhịp nhẹ nhàng, dễ bắt giọng",
+    "nhip": "cham",
+    "diepKhuc": "",
+    "goiY": "Hợp hát song ca karaoke cùng thế hệ 8x, 9x.",
+    "doTinCay": "thap"
+  },
+  {
+    "id": "doi-bo",
+    "ten": "Đôi Bờ",
+    "tacGia": [],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Lê Hiếu",
+      "Quang Dũng"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "hoa-loi-viet",
+    "dip": [
+      "karaoke",
+      "piano",
+      "guitar"
+    ],
+    "tamTrang": [
+      "hoai-niem",
+      "lang-man"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu trầm ấm, hợp giọng nam trung",
+    "nhip": "cham",
+    "diepKhuc": "",
+    "goiY": "Hợp hát phòng trà hoặc karaoke nhẹ nhàng.",
+    "doTinCay": "thap"
+  },
+  {
+    "id": "tieng-sao-phieu-bong",
+    "ten": "Tiếng Sáo Phiêu Bồng",
+    "tacGia": [],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Lam Trường",
+      "Đan Trường"
+    ],
+    "nam": 1999,
+    "loaiNam": "uoc-chung",
+    "theLoai": "hoa-loi-viet",
+    "dip": [
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "hoai-niem",
+      "lang-man"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu cổ trang phóng khoáng, dễ hát",
+    "nhip": "vua",
+    "diepKhuc": "",
+    "goiY": "Hợp hát karaoke cùng người thích nhạc kiếm hiệp.",
+    "doTinCay": "thap"
+  },
+  {
+    "id": "mua-bui",
+    "ten": "Mưa Bụi",
+    "tacGia": [],
+    "tacGiaLoiViet": "Hữu Minh",
+    "caSi": [
+      "Đình Văn",
+      "Tài Linh"
+    ],
+    "nam": 1993,
+    "loaiNam": "uoc-chung",
+    "theLoai": "hoa-loi-viet",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "tiec-tung"
+    ],
+    "tamTrang": [
+      "hoai-niem",
+      "buon"
+    ],
+    "doTuoi": [
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "song-ca",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu siêu quen thuộc thập niên 90, dễ hát song ca",
+    "nhip": "vua",
+    "diepKhuc": "",
+    "goiY": "Hợp hát karaoke cùng cô chú và thế hệ 7x, 8x.",
+    "doTinCay": "thap"
+  }
+]

@@ -1,0 +1,1115 @@
+[
+  {
+    "id": "diem-xua",
+    "ten": "Diễm Xưa",
+    "tacGia": [
+      "Trịnh Công Sơn"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Khánh Ly",
+      "Hồng Nhung",
+      "Quang Dũng"
+    ],
+    "nam": 1960,
+    "loaiNam": "sang-tac",
+    "theLoai": "tinh-khuc-xua",
+    "dip": [
+      "karaoke",
+      "guitar",
+      "piano",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "hoai-niem",
+      "buon"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu nhẹ nhàng, dễ đệm guitar hoặc piano",
+    "nhip": "cham",
+    "diepKhuc": "Mưa vẫn mưa bay trên tầng tháp cổ",
+    "goiY": "Rất hợp hát acoustic guitar hoặc piano trong không gian ấm cúng.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "cat-bui",
+    "ten": "Cát Bụi",
+    "tacGia": [
+      "Trịnh Công Sơn"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Khánh Ly",
+      "Quang Dũng",
+      "Đức Tuấn"
+    ],
+    "nam": 1965,
+    "loaiNam": "sang-tac",
+    "theLoai": "tinh-khuc-xua",
+    "dip": [
+      "karaoke",
+      "guitar",
+      "piano",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "hoai-niem",
+      "buon"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp chậm đều, câu ngắn dễ thở",
+    "nhip": "cham",
+    "diepKhuc": "Hạt bụi nào hóa kiếp thân tôi",
+    "goiY": "Hợp hát phòng trà, acoustic cùng bạn bè sâu lắng.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "ha-trang",
+    "ten": "Hạ Trắng",
+    "tacGia": [
+      "Trịnh Công Sơn"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Khánh Ly",
+      "Quang Dũng",
+      "Hồng Nhung"
+    ],
+    "nam": 1961,
+    "loaiNam": "sang-tac",
+    "theLoai": "tinh-khuc-xua",
+    "dip": [
+      "karaoke",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "hoai-niem",
+      "buon"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 3,
+    "lyDoDoKho": "Điệp khúc cần lực hơi tốt và giữ nốt cao ổn định",
+    "nhip": "cham",
+    "diepKhuc": "Gọi nắng trên vai em gầy đường xa áo bay",
+    "goiY": "Hợp hát acoustic piano hoặc phòng trà cùng người yêu nhạc Trịnh.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "bien-nho",
+    "ten": "Biển Nhớ",
+    "tacGia": [
+      "Trịnh Công Sơn"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Khánh Ly",
+      "Quang Dũng",
+      "Hồng Nhung"
+    ],
+    "nam": 1962,
+    "loaiNam": "sang-tac",
+    "theLoai": "tinh-khuc-xua",
+    "dip": [
+      "karaoke",
+      "guitar",
+      "piano",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "hoai-niem",
+      "lang-man"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu mượt mà, dễ hát khi đệm đàn",
+    "nhip": "cham",
+    "diepKhuc": "Ngày mai em đi biển nhớ tên em gọi về",
+    "goiY": "Rất hợp hát trong chuyến đi biển hoặc buổi đàn hát buổi tối.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "mot-coi-di-ve",
+    "ten": "Một Cõi Đi Về",
+    "tacGia": [
+      "Trịnh Công Sơn"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Khánh Ly",
+      "Quang Dũng",
+      "Hồng Nhung"
+    ],
+    "nam": 1974,
+    "loaiNam": "sang-tac",
+    "theLoai": "tinh-khuc-xua",
+    "dip": [
+      "karaoke",
+      "guitar",
+      "piano",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp vừa dễ hát theo, lời giàu chiêm nghiệm",
+    "nhip": "vua",
+    "diepKhuc": "Bao nhiêu năm rồi còn mãi ra đi",
+    "goiY": "Hợp hát cùng bạn bè lâu năm hoặc đàn guitar quây quần.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "de-gio-cuon-di",
+    "ten": "Để Gió Cuốn Đi",
+    "tacGia": [
+      "Trịnh Công Sơn"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Hồng Nhung",
+      "Quang Dũng",
+      "Khánh Ly"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "tinh-khuc-xua",
+    "dip": [
+      "tiec-tung",
+      "ban-be",
+      "guitar",
+      "piano",
+      "karaoke"
+    ],
+    "tamTrang": [
+      "vui",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 1,
+    "lyDoDoKho": "Giai điệu nhẹ nhàng, tích cực, rất dễ hát đồng ca",
+    "nhip": "vua",
+    "diepKhuc": "Sống trong đời sống cần có một tấm lòng",
+    "goiY": "Tuyệt vời để hát tập thể cùng bạn bè, đàn guitar hoặc tiệc ấm cúng.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "noi-vong-tay-lon",
+    "ten": "Nối Vòng Tay Lớn",
+    "tacGia": [
+      "Trịnh Công Sơn"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Khánh Ly",
+      "Quang Dũng",
+      "Đức Tuấn"
+    ],
+    "nam": 1968,
+    "loaiNam": "sang-tac",
+    "theLoai": "tinh-khuc-xua",
+    "dip": [
+      "tiec-tung",
+      "ban-be",
+      "guitar",
+      "karaoke"
+    ],
+    "tamTrang": [
+      "vui",
+      "soi-dong"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 1,
+    "lyDoDoKho": "Nhịp hành khúc rộn ràng, cả phòng đều hát theo được",
+    "nhip": "nhanh",
+    "diepKhuc": "Rừng núi dang tay nối lại biển xa",
+    "goiY": "Bài kết tiệc hoặc lửa trại gắn kết mọi thế hệ.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "em-con-nho-hay-em-da-quen",
+    "ten": "Em Còn Nhớ Hay Em Đã Quên",
+    "tacGia": [
+      "Trịnh Công Sơn"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Hồng Nhung",
+      "Khánh Ly",
+      "Quang Dũng"
+    ],
+    "nam": 1979,
+    "loaiNam": "sang-tac",
+    "theLoai": "tinh-khuc-xua",
+    "dip": [
+      "karaoke",
+      "guitar",
+      "piano",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "hoai-niem",
+      "lang-man"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp vừa dễ hát, lời về Sài Gòn rất gần gũi",
+    "nhip": "vua",
+    "diepKhuc": "Em còn nhớ hay em đã quên",
+    "goiY": "Rất hợp hát cùng bạn bè xa quê hoặc đệm guitar.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "nho-mua-thu-ha-noi",
+    "ten": "Nhớ Mùa Thu Hà Nội",
+    "tacGia": [
+      "Trịnh Công Sơn"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Hồng Nhung",
+      "Quang Dũng"
+    ],
+    "nam": 1985,
+    "loaiNam": "sang-tac",
+    "theLoai": "tinh-khuc-xua",
+    "dip": [
+      "karaoke",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "hoai-niem",
+      "lang-man"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 3,
+    "lyDoDoKho": "Nhiều câu dài cần phân bổ hơi tinh tế",
+    "nhip": "cham",
+    "diepKhuc": "Hà Nội mùa thu cây cơm nguội vàng",
+    "goiY": "Hợp hát acoustic piano, guitar hoặc tiệc có nhiều người yêu Hà Nội.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "rieng-mot-goc-troi",
+    "ten": "Riêng Một Góc Trời",
+    "tacGia": [
+      "Ngô Thụy Miên"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Tuấn Ngọc",
+      "Quang Dũng",
+      "Bằng Kiều"
+    ],
+    "nam": 1997,
+    "loaiNam": "sang-tac",
+    "theLoai": "tinh-khuc-xua",
+    "dip": [
+      "karaoke",
+      "guitar",
+      "piano",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 3,
+    "lyDoDoKho": "Điệp khúc lên cao rộng quãng, cần giọng dày",
+    "nhip": "cham",
+    "diepKhuc": "Tình yêu như nắng nắng đưa em về",
+    "goiY": "Bài đỉnh cao cho giọng nam hát phòng trà hoặc đệm piano.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "ao-lua-ha-dong",
+    "ten": "Áo Lụa Hà Đông",
+    "tacGia": [
+      "Ngô Thụy Miên"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Tuấn Ngọc",
+      "Quang Dũng",
+      "Đức Tuấn"
+    ],
+    "nam": 1970,
+    "loaiNam": "uoc-chung",
+    "theLoai": "tinh-khuc-xua",
+    "dip": [
+      "karaoke",
+      "piano",
+      "guitar"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 3,
+    "lyDoDoKho": "Giai điệu trữ tình nhiều chuyển điệu, cần giữ cao độ chuẩn",
+    "nhip": "cham",
+    "diepKhuc": "Nắng Sài Gòn anh đi mà chợt mát",
+    "goiY": "Hợp hát đệm piano hoặc tặng người yêu thơ nhạc cổ điển.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "ban-tinh-cuoi",
+    "ten": "Bản Tình Cuối",
+    "tacGia": [
+      "Ngô Thụy Miên"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Tuấn Ngọc",
+      "Quang Dũng",
+      "Lệ Quyên"
+    ],
+    "nam": 1968,
+    "loaiNam": "uoc-chung",
+    "theLoai": "tinh-khuc-xua",
+    "dip": [
+      "karaoke",
+      "piano",
+      "guitar"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 3,
+    "lyDoDoKho": "Quãng giọng khá rộng, nhiều đoạn trầm rồi vút lên",
+    "nhip": "cham",
+    "diepKhuc": "Mưa có rơi và nắng có phai",
+    "goiY": "Hợp hát phòng trà hoặc đệm piano buổi tối.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "niem-khuc-cuoi",
+    "ten": "Niệm Khúc Cuối",
+    "tacGia": [
+      "Ngô Thụy Miên"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Tuấn Ngọc",
+      "Bằng Kiều",
+      "Lệ Quyên"
+    ],
+    "nam": 1971,
+    "loaiNam": "uoc-chung",
+    "theLoai": "tinh-khuc-xua",
+    "dip": [
+      "karaoke",
+      "guitar",
+      "piano",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu đẹp, dễ hát và rất dễ đệm guitar",
+    "nhip": "cham",
+    "diepKhuc": "Dù cho mưa tôi xin đưa em đến cuối đời",
+    "goiY": "Một trong những tình khúc dễ ghi điểm nhất khi hát karaoke hoặc acoustic.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "tinh-khuc-buon",
+    "ten": "Tình Khúc Buồn",
+    "tacGia": [
+      "Ngô Thụy Miên"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Tuấn Ngọc",
+      "Quang Dũng"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "tinh-khuc-xua",
+    "dip": [
+      "karaoke",
+      "piano",
+      "guitar"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 3,
+    "lyDoDoKho": "Nhịp chậm sâu lắng, cần giữ hơi chắc",
+    "nhip": "cham",
+    "diepKhuc": "",
+    "goiY": "Hợp hát với tiếng piano trong buổi tối yên tĩnh.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "em-oi-ha-noi-pho",
+    "ten": "Em Ơi Hà Nội Phố",
+    "tacGia": [
+      "Phú Quang"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Bằng Kiều",
+      "Tấn Minh",
+      "Hồng Nhung"
+    ],
+    "nam": 1986,
+    "loaiNam": "sang-tac",
+    "theLoai": "tinh-khuc-xua",
+    "dip": [
+      "karaoke",
+      "piano",
+      "guitar"
+    ],
+    "tamTrang": [
+      "hoai-niem",
+      "lang-man"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 3,
+    "lyDoDoKho": "Nhiều câu hát tự sự dài hơi và cao trào mạnh",
+    "nhip": "cham",
+    "diepKhuc": "Ta còn em mùi hoàng lan mùi hoa sữa",
+    "goiY": "Rất hợp hát khi tụ họp bạn bè Hà Nội hoặc đệm piano.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "ha-noi-ngay-tro-ve",
+    "ten": "Hà Nội Ngày Trở Về",
+    "tacGia": [
+      "Phú Quang"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Tấn Minh",
+      "Thu Phương",
+      "Mỹ Linh"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "tinh-khuc-xua",
+    "dip": [
+      "karaoke",
+      "piano"
+    ],
+    "tamTrang": [
+      "hoai-niem",
+      "lang-man"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 3,
+    "lyDoDoKho": "Cần nội lực tốt ở phần cao trào điệp khúc",
+    "nhip": "cham",
+    "diepKhuc": "Vội vã trở về vội vã ra đi",
+    "goiY": "Hợp hát trong các buổi đón bạn phương xa hoặc phòng trà.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "khuc-thuy-du",
+    "ten": "Khúc Thụy Du",
+    "tacGia": [
+      "Anh Bằng"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Tuấn Ngọc",
+      "Quang Dũng",
+      "Ngọc Lan"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "tinh-khuc-xua",
+    "dip": [
+      "karaoke",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 3,
+    "lyDoDoKho": "Nhịp điệu thay đổi cảm xúc mạnh, cần kiểm soát cột hơi",
+    "nhip": "cham",
+    "diepKhuc": "Hãy nói về cuộc đời khi tôi không còn nữa",
+    "goiY": "Hợp hát phòng trà hoặc karaoke cho người yêu thơ Du Tử Lê.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "doi-mat-nguoi-son-tay",
+    "ten": "Đôi Mắt Người Sơn Tây",
+    "tacGia": [
+      "Phạm Đình Chương"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Quang Dũng",
+      "Đức Tuấn",
+      "Thái Thanh"
+    ],
+    "nam": 1970,
+    "loaiNam": "uoc-chung",
+    "theLoai": "tinh-khuc-xua",
+    "dip": [
+      "karaoke",
+      "piano",
+      "guitar"
+    ],
+    "tamTrang": [
+      "hoai-niem",
+      "buon"
+    ],
+    "doTuoi": [
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 4,
+    "lyDoDoKho": "Giai điệu bán cổ điển có đoạn lên cao và chuyển nhịp",
+    "nhip": "cham",
+    "diepKhuc": "Em ở thành Sơn chạy giặc về",
+    "goiY": "Dành cho người có giọng chắc muốn thể hiện bài tình khúc sâu sắc.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "ly-ruou-mung",
+    "ten": "Ly Rượu Mừng",
+    "tacGia": [
+      "Phạm Đình Chương"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Hợp ca",
+      "Đức Tuấn",
+      "Quang Dũng"
+    ],
+    "nam": 1952,
+    "loaiNam": "sang-tac",
+    "theLoai": "tinh-khuc-xua",
+    "dip": [
+      "dam-cuoi",
+      "tiec-tung",
+      "karaoke",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "vui",
+      "soi-dong"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp waltz rộn ràng, không khí sang trọng vui tươi",
+    "nhip": "vua",
+    "diepKhuc": "Ngày xuân nâng chén ta chúc nơi nơi",
+    "goiY": "Tuyệt vời cho tiệc tất niên, tân niên và đám cưới đầu xuân.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "mua-xuan-dau-tien",
+    "ten": "Mùa Xuân Đầu Tiên",
+    "tacGia": [
+      "Văn Cao"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Thanh Thúy",
+      "Hồng Nhung",
+      "Quang Dũng"
+    ],
+    "nam": 1976,
+    "loaiNam": "sang-tac",
+    "theLoai": "tinh-khuc-xua",
+    "dip": [
+      "tiec-tung",
+      "karaoke",
+      "piano",
+      "guitar"
+    ],
+    "tamTrang": [
+      "vui",
+      "hoai-niem",
+      "lang-man"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp 3/4 dìu dặt êm ái, rất dễ chạm cảm xúc",
+    "nhip": "cham",
+    "diepKhuc": "Rồi dặt dìu mùa xuân theo én về",
+    "goiY": "Hợp hát dịp xuân về, tiệc gia đình hoặc đệm piano.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "ben-xuan",
+    "ten": "Bến Xuân",
+    "tacGia": [
+      "Văn Cao"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Khánh Ly",
+      "Ánh Tuyết",
+      "Quang Dũng"
+    ],
+    "nam": 1942,
+    "loaiNam": "sang-tac",
+    "theLoai": "tinh-khuc-xua",
+    "dip": [
+      "piano",
+      "guitar",
+      "karaoke"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 3,
+    "lyDoDoKho": "Giai điệu tiền chiến mềm mại, cần giữ nhịp chậm ổn định",
+    "nhip": "cham",
+    "diepKhuc": "Nhà tôi bên chiếc cầu soi nước",
+    "goiY": "Hợp hát phòng trà và buổi đệm piano cổ điển.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "suoi-mo",
+    "ten": "Suối Mơ",
+    "tacGia": [
+      "Văn Cao"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Ánh Tuyết",
+      "Hồng Nhung",
+      "Tuấn Ngọc"
+    ],
+    "nam": 1943,
+    "loaiNam": "sang-tac",
+    "theLoai": "tinh-khuc-xua",
+    "dip": [
+      "piano",
+      "guitar",
+      "karaoke"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 3,
+    "lyDoDoKho": "Giai điệu trữ tình cổ điển, cần phát âm tròn chữ",
+    "nhip": "cham",
+    "diepKhuc": "Suối mơ bên rừng thu vắng",
+    "goiY": "Hợp hát acoustic piano cho người lớn tuổi yêu nhạc tiền chiến.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "thu-quyen-ru",
+    "ten": "Thu Quyến Rũ",
+    "tacGia": [
+      "Đoàn Chuẩn",
+      "Từ Linh"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Tuấn Ngọc",
+      "Ánh Tuyết",
+      "Quang Dũng"
+    ],
+    "nam": 1950,
+    "loaiNam": "uoc-chung",
+    "theLoai": "tinh-khuc-xua",
+    "dip": [
+      "piano",
+      "guitar",
+      "karaoke"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 3,
+    "lyDoDoKho": "Chuyển hợp âm đặc trưng Đoàn Chuẩn, cần tai nghe tốt",
+    "nhip": "cham",
+    "diepKhuc": "Anh mong chờ mùa thu trời đất kia",
+    "goiY": "Hợp hát cùng piano trong không gian sang trọng, ấm cúng.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "gui-gio-cho-may-ngan-bay",
+    "ten": "Gửi Gió Cho Mây Ngàn Bay",
+    "tacGia": [
+      "Đoàn Chuẩn",
+      "Từ Linh"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Tuấn Ngọc",
+      "Quang Dũng",
+      "Hồng Nhung"
+    ],
+    "nam": 1952,
+    "loaiNam": "uoc-chung",
+    "theLoai": "tinh-khuc-xua",
+    "dip": [
+      "piano",
+      "guitar",
+      "karaoke"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 3,
+    "lyDoDoKho": "Cần sự thong thả và ngân nhẹ đúng phách",
+    "nhip": "cham",
+    "diepKhuc": "Gửi gió cho mây ngàn bay",
+    "goiY": "Hợp hát phòng trà hoặc đệm piano nhẹ nhàng.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "ngam-ngui",
+    "ten": "Ngậm Ngùi",
+    "tacGia": [
+      "Phạm Duy"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Thái Thanh",
+      "Quang Dũng",
+      "Đức Tuấn"
+    ],
+    "nam": 1966,
+    "loaiNam": "uoc-chung",
+    "theLoai": "tinh-khuc-xua",
+    "dip": [
+      "piano",
+      "guitar",
+      "karaoke"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 3,
+    "lyDoDoKho": "Phổ thơ Huy Cận, cần nhấn nhá giàu chất thơ",
+    "nhip": "cham",
+    "diepKhuc": "Nắng chia nửa bãi chiều rồi",
+    "goiY": "Hợp hát đệm piano hoặc guitar cho người yêu thơ nhạc.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "con-chut-gi-de-nho",
+    "ten": "Còn Chút Gì Để Nhớ",
+    "tacGia": [
+      "Phạm Duy"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Thái Thanh",
+      "Quang Dũng",
+      "Hồng Nhung"
+    ],
+    "nam": 1972,
+    "loaiNam": "uoc-chung",
+    "theLoai": "tinh-khuc-xua",
+    "dip": [
+      "karaoke",
+      "guitar",
+      "piano",
+      "ban-be"
+    ],
+    "tamTrang": [
+      "hoai-niem",
+      "lang-man"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp vừa thân thuộc, dễ hát và dễ nhớ lời",
+    "nhip": "vua",
+    "diepKhuc": "Phố núi cao phố núi đầy sương",
+    "goiY": "Hợp hát cùng bạn bè yêu phố núi Pleiku hoặc đàn guitar.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "ngay-xua-hoang-thi",
+    "ten": "Ngày Xưa Hoàng Thị",
+    "tacGia": [
+      "Phạm Duy"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Thái Thanh",
+      "Quang Dũng",
+      "Lệ Quyên"
+    ],
+    "nam": 1971,
+    "loaiNam": "uoc-chung",
+    "theLoai": "tinh-khuc-xua",
+    "dip": [
+      "karaoke",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "hoai-niem",
+      "lang-man"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu nhẹ nhàng, trong trẻo dễ hát",
+    "nhip": "cham",
+    "diepKhuc": "Em tan trường về đường mưa nho nhỏ",
+    "goiY": "Rất hợp hát họp lớp hoặc acoustic guitar buổi tối.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "tinh-ca-pham-duy",
+    "ten": "Tình Ca",
+    "tacGia": [
+      "Phạm Duy"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Đức Tuấn",
+      "Thái Thanh",
+      "Quang Dũng"
+    ],
+    "nam": 1953,
+    "loaiNam": "sang-tac",
+    "theLoai": "tinh-khuc-xua",
+    "dip": [
+      "tiec-tung",
+      "piano",
+      "karaoke"
+    ],
+    "tamTrang": [
+      "vui",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 4,
+    "lyDoDoKho": "Trường ca nhiều đoạn chuyển nhịp, cần nội lực tốt",
+    "nhip": "vua",
+    "diepKhuc": "Tôi yêu tiếng nước tôi từ khi mới ra đời",
+    "goiY": "Hợp hát trong các buổi giao lưu văn nghệ trang trọng.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "duong-em-di",
+    "ten": "Đường Em Đi",
+    "tacGia": [
+      "Phạm Duy"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Khánh Ly",
+      "Quang Dũng",
+      "Hồng Nhung"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "tinh-khuc-xua",
+    "dip": [
+      "dam-cuoi",
+      "piano",
+      "guitar",
+      "karaoke"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "vui"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 2,
+    "lyDoDoKho": "Nhịp điệu nhẹ nhàng, sáng sủa dễ ngân nga",
+    "nhip": "vua",
+    "diepKhuc": "",
+    "goiY": "Hợp hát trong không gian tiệc cưới ấm cúng hoặc đệm piano.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "co-nhung-niem-rieng",
+    "ten": "Có Những Niềm Riêng",
+    "tacGia": [
+      "Lê Tín Hương"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Tuấn Ngọc",
+      "Quang Dũng",
+      "Lệ Quyên"
+    ],
+    "nam": null,
+    "loaiNam": "uoc-chung",
+    "theLoai": "tinh-khuc-xua",
+    "dip": [
+      "karaoke",
+      "piano",
+      "guitar"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "40-60",
+      "tren-60"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 3,
+    "lyDoDoKho": "Cần hát chậm rãi, tình cảm ở các nốt trầm",
+    "nhip": "cham",
+    "diepKhuc": "Có những niềm riêng làm sao nói hết",
+    "goiY": "Hợp hát phòng trà hoặc tâm sự cùng bạn thân.",
+    "doTinCay": "trung-binh"
+  }
+]
