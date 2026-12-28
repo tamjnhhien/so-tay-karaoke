@@ -1963,17 +1963,13 @@ export function renderSettingsView({
     syncBody.push(
       el('p', { text: `Đang đăng nhập: ${syncInfo.user.email || syncInfo.user.displayName || 'Tài khoản Google'}` }),
       el('p', { className: 'muted', text: `Trạng thái: ${syncInfo.statusText}` }),
-      el('div', { className: 'form-field' }, [
-        el('span', { className: 'form-label', text: 'UID của bạn (dán vào firestore.rules)' }),
-        el('div', { className: 'code-box', text: syncInfo.user.uid }),
-      ]),
+      syncInfo.slotInfo
+        ? el('p', {
+            className: 'muted',
+            text: `Suất đồng bộ: ${syncInfo.slotInfo.used}/${syncInfo.slotInfo.max} tài khoản đang sử dụng (dữ liệu mỗi tài khoản được tách riêng hoàn toàn).`,
+          })
+        : null,
       el('div', { className: 'row-wrap' }, [
-        el('button', {
-          type: 'button',
-          className: 'btn btn--sm btn--subtle',
-          text: 'Sao chép UID',
-          onClick: () => handlers.onCopyUid(syncInfo.user.uid),
-        }),
         el('button', {
           type: 'button',
           className: 'btn btn--primary btn--sm',
@@ -1986,6 +1982,20 @@ export function renderSettingsView({
           text: 'Đăng xuất',
           onClick: () => handlers.onSignOut(),
         }),
+      ]),
+      el('details', { style: { marginTop: '6px' } }, [
+        el('summary', { className: 'muted', style: { cursor: 'pointer' }, text: 'Thông tin kỹ thuật (UID tài khoản)' }),
+        el('div', { className: 'stack-sm', style: { marginTop: '8px' } }, [
+          el('div', { className: 'code-box', text: syncInfo.user.uid }),
+          el('div', {}, [
+            el('button', {
+              type: 'button',
+              className: 'btn btn--sm btn--subtle',
+              text: 'Sao chép UID',
+              onClick: () => handlers.onCopyUid(syncInfo.user.uid),
+            }),
+          ]),
+        ]),
       ])
     );
   }

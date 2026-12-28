@@ -77,6 +77,7 @@ export class SyncManager {
     this.lastSyncedAt = null;
     this.lastError = null;
     this.popupBlockedHelp = null;
+    this.slotInfo = null; // { used, max }
     this.lastStatus = { state: 'local', text: 'Lưu trên máy', showSyncBtn: false };
     this.pushTimer = null;
     this.retryTimer = null;
@@ -93,6 +94,7 @@ export class SyncManager {
       statusText: this.lastStatus.text,
       popupBlockedHelp: this.popupBlockedHelp,
       lastError: this.lastError,
+      slotInfo: this.slotInfo,
     };
   }
 
@@ -293,6 +295,7 @@ export class SyncManager {
     await this.emitStatus();
 
     try {
+      await this.ensureAccessSlot();
       await this.pushQueue({ ignoreBackoff: manual });
       const changed = await this.pullDelta({ fullPull });
       this.lastSyncedAt = nowIso();
@@ -302,20 +305,72 @@ export class SyncManager {
       }
     } catch (err) {
       const code = err?.code || '';
-      if (code === 'permission-denied') {
+      if (code === 'slots-full') {
         this.lastError =
-          'Firestore từ chối truy cập (permission-denied). Hãy chắc chắn đã dán firestore.rules (có đúng UID) vào Firebase Console → Firestore → Rules và bấm Publish.';
+          'Sổ tay đã đủ giới hạn 10/10 tài khoản đồng bộ. Bạn vẫn dùng được đầy đủ tính năng lưu trên máy này.';
+      } else if (code === 'permission-denied') {
+        this.lastError =
+          'Firestore từ chối truy cập (permission-denied). Hãy chắc chắn đã Publish bản firestore.rules mới nhất trên Firebase Console.';
       } else if (code === 'not-found') {
         this.lastError =
-          'Chưa tìm thấy cơ sở dữ liệu Firestore (default). Hãy vào Firebase Console → Firestore Database → Create database (chọn vùng asia-southeast1).';
+          'Chưa tìm thấy cơ sở dữ liệu Firestore (default). Hãy vào Firebase Console → Firestore Database → Create database.';
       } else {
         this.lastError = `${code ? `[${code}] ` : ''}${err?.message || 'Lỗi kết nối đồng bộ.'}`;
       }
-      this.scheduleRetry();
+      if (code !== 'slots-full') {
+        this.scheduleRetry();
+      }
     } finally {
       this.syncing = false;
       await this.emitStatus();
     }
+  }
+
+  /**
+   * Kiểm tra và tự đăng ký suất đồng bộ (tối đa 10 tài khoản) trong /appMeta/allowedUsers.
+   * Quy tắc giới hạn 10 suất được thực thi cứng ngay ở tầng server bằng firestore.rules.
+   */
+  async ensureAccessSlot() {
+    const { fsMod } = this.sdk;
+    const uid = this.user.uid;
+    const rosterRef = fsMod.doc(this.db, 'appMeta', 'allowedUsers');
+
+    const result = await fsMod.runTransaction(this.db, async (tx) => {
+      const snap = await tx.get(rosterRef);
+      if (!snap.exists()) {
+        tx.set(rosterRef, {
+          slots: { [uid]: true },
+          maxUsers: 10,
+          updatedAt: fsMod.serverTimestamp(),
+        });
+        return { used: 1, max: 10 };
+      }
+
+      const data = snap.data() || {};
+      const slots = data.slots && typeof data.slots === 'object' ? { ...data.slots } : {};
+      const maxUsers = Number(data.maxUsers) || 10;
+      const usedCount = Object.keys(slots).length;
+
+      if (slots[uid] === true) {
+        return { used: usedCount, max: maxUsers };
+      }
+
+      if (usedCount >= maxUsers) {
+        const fullErr = new Error('Đã đủ giới hạn 10 tài khoản đồng bộ.');
+        fullErr.code = 'slots-full';
+        throw fullErr;
+      }
+
+      slots[uid] = true;
+      tx.update(rosterRef, {
+        slots,
+        maxUsers: 10,
+        updatedAt: fsMod.serverTimestamp(),
+      });
+      return { used: usedCount + 1, max: maxUsers };
+    });
+
+    this.slotInfo = result;
   }
 
   async pushQueue({ ignoreBackoff = false } = {}) {

@@ -2,18 +2,58 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    // QUAN TRỌNG:
-    // Sau khi đăng nhập Google lần đầu trên trang Cài đặt, sao chép UID của bạn
-    // và dán thay thế chuỗi "DIEN_UID_CUA_BAN_VAO_DAY" bên dưới, rồi bấm Publish.
-    function isOwner(uid) {
+    // UID quản trị viên (chủ sở hữu dự án)
+    function isAdmin() {
       return request.auth != null
-        && request.auth.uid == uid
-        && uid == "lla6oSIv4aV3L6dF9ugive7npF93";
+        && request.auth.uid == "lla6oSIv4aV3L6dF9ugive7npF93";
     }
 
-    // Chỉ cho phép chủ sở hữu đọc và ghi các collection cá nhân dưới users/{uid}/
+    // Kiểm tra người dùng đã nằm trong danh sách tối đa 10 suất đồng bộ chưa
+    function isAllowedMember(uid) {
+      let rosterPath = /databases/$(database)/documents/appMeta/allowedUsers;
+      return isAdmin()
+        || (exists(rosterPath) && uid in get(rosterPath).data.slots.keys());
+    }
+
+    // Document quản lý danh sách tối đa 10 tài khoản được phép đồng bộ
+    match /appMeta/allowedUsers {
+      // Người đã đăng nhập được đọc để kiểm tra trạng thái suất đồng bộ
+      allow read: if request.auth != null;
+
+      // Tạo mới lần đầu: chỉ cho phép tự đăng ký chính mình (hoặc Admin tạo) với đúng 1 suất
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(["slots", "maxUsers", "updatedAt"])
+        && request.resource.data.slots is map
+        && request.resource.data.slots.size() == 1
+        && request.resource.data.slots.keys().hasOnly([request.auth.uid])
+        && request.resource.data.slots[request.auth.uid] == true
+        && request.resource.data.maxUsers == 10;
+
+      // Cập nhật:
+      // - Admin được toàn quyền thêm/bớt suất
+      // - Người dùng mới chỉ được TỰ THÊM đúng 1 key là UID của chính mình
+      //   khi tổng số suất sau khi thêm <= 10 (không được sửa/xóa suất của người khác)
+      allow update: if isAdmin() || (
+        request.auth != null
+        && request.resource.data.keys().hasOnly(["slots", "maxUsers", "updatedAt"])
+        && request.resource.data.maxUsers == 10
+        && request.resource.data.slots is map
+        && request.resource.data.slots.size() <= 10
+        && request.resource.data.slots.diff(resource.data.slots).removedKeys().size() == 0
+        && request.resource.data.slots.diff(resource.data.slots).changedKeys().size() == 0
+        && request.resource.data.slots.diff(resource.data.slots).addedKeys().hasOnly([request.auth.uid])
+        && request.resource.data.slots[request.auth.uid] == true
+      );
+
+      allow delete: if isAdmin();
+    }
+
+    // Dữ liệu cá nhân tách riêng theo từng tài khoản dưới users/{uid}/
+    // Chỉ chính chủ VÀ nằm trong tối đa 10 suất đồng bộ mới được đọc/ghi
     match /users/{uid}/{collection}/{docId} {
-      allow read, write: if isOwner(uid)
+      allow read, write: if request.auth != null
+        && request.auth.uid == uid
+        && isAllowedMember(uid)
         && collection in ["events", "songNotes", "customSongs", "setlists"];
     }
 
