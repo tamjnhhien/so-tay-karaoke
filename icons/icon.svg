@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Sổ tay Karaoke">
+  <rect width="512" height="512" rx="112" fill="#1c1714"/>
+  <rect x="44" y="44" width="424" height="424" rx="84" fill="none" stroke="#e09f3e" stroke-width="14" stroke-opacity="0.35"/>
+  <circle cx="256" cy="196" r="76" fill="#e09f3e"/>
+  <path d="M190 196h132" stroke="#1c1714" stroke-width="12" stroke-linecap="round"/>
+  <path d="M204 166h104M204 226h104" stroke="#1c1714" stroke-width="8" stroke-linecap="round" stroke-opacity="0.55"/>
+  <path d="M236 272h40l-8 124h-24z" fill="#f5efe6"/>
+  <rect x="216" y="390" width="80" height="24" rx="12" fill="#e09f3e"/>
+  <path d="M352 132v84a28 28 0 1 1-18-26v-44l52-14v70a28 28 0 1 1-18-26v-56z" fill="#f5efe6"/>
+</svg>

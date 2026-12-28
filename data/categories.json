@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "categories": [
+    {
+      "id": "bolero",
+      "ten": "Bolero, trữ tình",
+      "tenNgan": "Bolero",
+      "moTa": "Nhạc vàng, bolero, trữ tình sâu lắng dễ đi vào lòng người",
+      "mau": "#b45309",
+      "mauNen": "#fef3c7"
+    },
+    {
+      "id": "tinh-khuc-xua",
+      "ten": "Nhạc Trịnh, tiền chiến, tình khúc xưa",
+      "tenNgan": "Tình khúc xưa",
+      "moTa": "Nhạc Trịnh Công Sơn, tiền chiến và những tình khúc bất hủ",
+      "mau": "#6d4c41",
+      "mauNen": "#efebe9"
+    },
+    {
+      "id": "que-huong",
+      "ten": "Quê hương, dân ca",
+      "tenNgan": "Quê hương",
+      "moTa": "Giai điệu quê hương, dân ca ba miền, nhạc cách mạng trữ tình",
+      "mau": "#15803d",
+      "mauNen": "#dcfce7"
+    },
+    {
+      "id": "vpop-8x9x",
+      "ten": "Nhạc trẻ khoảng 1995–2010",
+      "tenNgan": "V-Pop 8x–9x",
+      "moTa": "Ký ức Làn Sóng Xanh, nhạc trẻ thế hệ 8x, 9x",
+      "mau": "#0369a1",
+      "mauNen": "#e0f2fe"
+    },
+    {
+      "id": "vpop-moi",
+      "ten": "Nhạc trẻ từ 2011 đến nay",
+      "tenNgan": "V-Pop mới",
+      "moTa": "Ballad, indie và pop hiện đại được yêu thích",
+      "mau": "#be123c",
+      "mauNen": "#ffe4e6"
+    },
+    {
+      "id": "rock-band",
+      "ten": "Rock và ban nhạc Việt",
+      "tenNgan": "Rock & Band",
+      "moTa": "Rock Việt, pop-rock và các ban nhạc khuấy động không khí",
+      "mau": "#c2410c",
+      "mauNen": "#ffedd5"
+    },
+    {
+      "id": "hoa-loi-viet",
+      "ten": "Nhạc Hoa lời Việt",
+      "tenNgan": "Hoa lời Việt",
+      "moTa": "Những bản nhạc Hoa lời Việt quen thuộc thập niên 90–2000",
+      "mau": "#991b1b",
+      "mauNen": "#fee2e2"
+    },
+    {
+      "id": "quoc-te",
+      "ten": "Nhạc Âu Mỹ và quốc tế",
+      "tenNgan": "Quốc tế",
+      "moTa": "Ballad, pop, rock kinh điển và hiện đại quốc tế",
+      "mau": "#0f766e",
+      "mauNen": "#ccfbf1"
+    }
+  ],
+  "occasions": [
+    { "id": "dam-cuoi", "ten": "Đám cưới" },
+    { "id": "tiec-tung", "ten": "Tiệc tùng" },
+    { "id": "karaoke", "ten": "Karaoke" },
+    { "id": "ban-be", "ten": "Bạn bè" },
+    { "id": "guitar", "ten": "Acoustic Guitar" },
+    { "id": "piano", "ten": "Acoustic Piano" }
+  ]
+}

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sổ tay Karaoke</title>
+  <meta name="description" content="Sổ tay chọn bài hát nhanh cho đám cưới, tiệc tùng, karaoke, bạn bè và acoustic.">
+  <meta name="theme-color" content="#181411" id="meta-theme-color">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Sổ tay Karaoke">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Chuyển tới nội dung chính</a>
+
+  <!-- Thanh cảnh báo trạng thái lưu trữ / cập nhật PWA -->
+  <div id="banner-stack" class="banner-stack" aria-live="polite"></div>
+
+  <!-- Header gọn gàng phía trên -->
+  <header class="app-header">
+    <div class="header-inner">
+      <a href="#/" class="brand" aria-label="Về danh sách bài hát">
+        <span class="brand-mark" aria-hidden="true">♪</span>
+        <span class="brand-text">
+          <span class="brand-title">Sổ tay Karaoke</span>
+          <span class="sync-pill" id="sync-status-pill" data-state="local">Lưu trên máy</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Điều hướng chính">
+        <a href="#/" class="nav-link" data-tab="songs">Bài hát</a>
+        <a href="#/danh-sach" class="nav-link" data-tab="setlists">Buổi hát</a>
+        <a href="#/goi-y" class="nav-link" data-tab="suggest">Hát gì?</a>
+        <a href="#/bai-cua-toi" class="nav-link" data-tab="custom">Bài của tôi</a>
+        <a href="#/thong-ke" class="nav-link" data-tab="stats">Thống kê</a>
+        <a href="#/cai-dat" class="nav-link" data-tab="settings">Cài đặt</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="btn-sync-now" class="icon-btn" aria-label="Đồng bộ ngay" title="Đồng bộ ngay" hidden>
+          <span aria-hidden="true">↻</span>
+        </button>
+        <button type="button" id="btn-theme-toggle" class="icon-btn" aria-label="Đổi giao diện sáng tối" title="Đổi giao diện sáng/tối">
+          <span id="theme-icon" aria-hidden="true">☀</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Nội dung chính -->
+  <main id="main-content" class="app-main" tabindex="-1">
+    <div class="loading-screen" id="initial-loading">
+      <div class="loading-mark" aria-hidden="true">♪</div>
+      <p>Đang mở Sổ tay Karaoke…</p>
+    </div>
+  </main>
+
+  <!-- Thanh điều hướng đáy cho iPhone (dùng một tay) -->
+  <nav class="bottom-nav" aria-label="Điều hướng nhanh">
+    <a href="#/" class="bottom-nav-item" data-tab="songs">
+      <span class="bottom-nav-icon" aria-hidden="true">♫</span>
+      <span class="bottom-nav-label">Bài hát</span>
+    </a>
+    <a href="#/danh-sach" class="bottom-nav-item" data-tab="setlists">
+      <span class="bottom-nav-icon" aria-hidden="true">☰</span>
+      <span class="bottom-nav-label">Buổi hát</span>
+    </a>
+    <a href="#/goi-y" class="bottom-nav-item" data-tab="suggest">
+      <span class="bottom-nav-icon" aria-hidden="true">✦</span>
+      <span class="bottom-nav-label">Hát gì?</span>
+    </a>
+    <a href="#/bai-cua-toi" class="bottom-nav-item" data-tab="custom">
+      <span class="bottom-nav-icon" aria-hidden="true">＋</span>
+      <span class="bottom-nav-label">Bài riêng</span>
+    </a>
+    <a href="#/thong-ke" class="bottom-nav-item" data-tab="stats">
+      <span class="bottom-nav-icon" aria-hidden="true">◔</span>
+      <span class="bottom-nav-label">Thống kê</span>
+    </a>
+    <a href="#/cai-dat" class="bottom-nav-item" data-tab="settings">
+      <span class="bottom-nav-icon" aria-hidden="true">⚙</span>
+      <span class="bottom-nav-label">Cài đặt</span>
+    </a>
+  </nav>
+
+  <!-- Toast hoàn tác (5 giây) -->
+  <div id="toast-container" class="toast-container" role="status" aria-live="polite"></div>
+
+  <!-- Modal hộp thoại -->
+  <div id="modal-root" class="modal-root" hidden></div>
+
+  <!-- Chế độ biểu diễn toàn màn hình -->
+  <div id="stage-root" class="stage-root" hidden></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

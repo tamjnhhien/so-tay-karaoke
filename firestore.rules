@@ -1,0 +1,25 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // QUAN TRỌNG:
+    // Sau khi đăng nhập Google lần đầu trên trang Cài đặt, sao chép UID của bạn
+    // và dán thay thế chuỗi "DIEN_UID_CUA_BAN_VAO_DAY" bên dưới, rồi bấm Publish.
+    function isOwner(uid) {
+      return request.auth != null
+        && request.auth.uid == uid
+        && uid == "DIEN_UID_CUA_BAN_VAO_DAY";
+    }
+
+    // Chỉ cho phép chủ sở hữu đọc và ghi các collection cá nhân dưới users/{uid}/
+    match /users/{uid}/{collection}/{docId} {
+      allow read, write: if isOwner(uid)
+        && collection in ["events", "songNotes", "customSongs", "setlists"];
+    }
+
+    // Mặc định chặn mọi đường dẫn khác
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
