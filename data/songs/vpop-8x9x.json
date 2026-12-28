@@ -35,16 +35,16 @@
     "doTinCay": "cao"
   },
   {
-    "id": "kiep-ve-sau",
-    "ten": "Kiếp Ve Sầu",
+    "id": "di-ve-noi-xa",
+    "ten": "Đi Về Nơi Xa",
     "tacGia": [
-      "Đức Huy"
+      "Lê Quang"
     ],
     "tacGiaLoiViet": null,
     "caSi": [
       "Đan Trường"
     ],
-    "nam": 1998,
+    "nam": 1999,
     "loaiNam": "phat-hanh",
     "theLoai": "vpop-8x9x",
     "dip": [
@@ -53,8 +53,8 @@
       "guitar"
     ],
     "tamTrang": [
-      "hoai-niem",
-      "buon"
+      "buon",
+      "hoai-niem"
     ],
     "doTuoi": [
       "25-40",
@@ -62,10 +62,10 @@
     ],
     "kieuHat": "nam",
     "doKho": 2,
-    "lyDoDoKho": "Giai điệu quen thuộc, điệp khúc dễ bắt nhịp",
-    "nhip": "vua",
-    "diepKhuc": "Biết bao giờ mới quên được em",
-    "goiY": "Hợp hát karaoke cùng nhóm bạn 8x, 9x.",
+    "lyDoDoKho": "Giai điệu mượt mà, dễ hát ở tông trung",
+    "nhip": "cham",
+    "diepKhuc": "Đừng buồn nghe em rồi anh sẽ quay về",
+    "goiY": "Rất hợp phòng karaoke thế hệ 8x, 9x.",
     "doTinCay": "trung-binh"
   },
   {

@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   update-trends:
@@ -29,6 +30,8 @@ jobs:
         run: node scripts/validate.mjs
 
       - name: Commit và đẩy cập nhật nếu có thay đổi
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -36,6 +39,8 @@ jobs:
             git add data/trends.json
             git commit -m "chore: cập nhật danh sách bài hát thịnh hành hàng tuần (RSS)"
             git push
+            # Commit bằng GITHUB_TOKEN không tự kích hoạt workflow khác, nên phải gọi triển khai
+            gh workflow run deploy.yml --ref main
           else
             echo "Không có thay đổi mới trong data/trends.json."
           fi

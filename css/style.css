@@ -1789,3 +1789,18 @@ button:active:not(:disabled) {
   overflow: hidden;
   line-height: 1.32;
 }
+
+/* Tên bài trong danh sách hẹp được xuống dòng thay vì bị cắt */
+.setlist-item .song-title {
+  white-space: normal;
+}
+
+/* Vùng chạm của nút Like/Dislike đạt 44px dù nút trông nhỏ hơn */
+.vote-btn {
+  position: relative;
+}
+.vote-btn::after {
+  content: '';
+  position: absolute;
+  inset: -4px -2px;
+}

@@ -223,13 +223,19 @@ export function openModal({ title, bodyNodes = [], actions = [], onClose = null 
   if (!root) return () => {};
   clearNode(root);
 
+  const onKeydown = (e) => {
+    if (e.key === 'Escape') close();
+  };
   const close = () => {
+    document.removeEventListener('keydown', onKeydown);
+    // Hộp này đã được thay bằng hộp khác (ví dụ hộp xác nhận) thì không đóng nhầm hộp mới
+    if (!card.isConnected) return;
     root.hidden = true;
     clearNode(root);
     if (typeof onClose === 'function') onClose();
   };
 
-  const card = el('div', { className: 'modal-card', role: 'dialog', 'aria-modal': 'true' }, [
+  const card = el('div', { className: 'modal-card', role: 'dialog', 'aria-modal': 'true', 'aria-label': title, tabindex: '-1' }, [
     el('div', { className: 'sheet-handle', 'aria-hidden': 'true' }),
     el('h2', { className: 'modal-title', text: title }),
     el('div', { className: 'stack-md' }, bodyNodes),
@@ -258,6 +264,8 @@ export function openModal({ title, bodyNodes = [], actions = [], onClose = null 
   };
   root.appendChild(card);
   root.hidden = false;
+  document.addEventListener('keydown', onKeydown);
+  card.focus();
   return close;
 }
 
@@ -520,6 +528,7 @@ export function renderSongsView({
   selectedSong,
   selectedScoreInfo,
   selectedNote,
+  noteDraft,
   setlists,
   isDesktop,
   handlers,
@@ -533,6 +542,7 @@ export function renderSongsView({
         categoriesMap,
         scoreInfo: selectedScoreInfo,
         note: selectedNote,
+        noteDraft,
         setlists,
         showBackButton: true,
         handlers,
@@ -843,6 +853,7 @@ export function renderSongsView({
             categoriesMap,
             scoreInfo: selectedScoreInfo,
             note: selectedNote,
+            noteDraft,
             setlists,
             showBackButton: false,
             handlers,
@@ -901,6 +912,7 @@ export function renderSongDetailCard({
   categoriesMap,
   scoreInfo,
   note,
+  noteDraft = {},
   setlists,
   showBackButton,
   handlers,
@@ -923,60 +935,61 @@ export function renderSongDetailCard({
   const isNegative = scoreInfo.score < 0;
   const coverSrc = getCategoryImageSrc(song.theLoai);
 
+  // Ô đang gõ dở (chưa Lưu) được ưu tiên hơn giá trị đã lưu
+  const field = (name) => noteDraft[name] ?? activeNote[name] ?? '';
+  const track = (name) => (e) => handlers.onNoteDraft(song.id, name, e.target.value);
+
   const hookInput = el('input', {
     type: 'text',
     className: 'input',
-    value: activeNote.diepKhuc || '',
+    value: field('diepKhuc'),
+    onInput: track('diepKhuc'),
     placeholder: song.diepKhuc || 'Nhập câu mở đầu điệp khúc dễ nhớ…',
   });
   const toneInput = el('input', {
     type: 'text',
     className: 'input',
-    value: activeNote.tone || '',
+    value: field('tone'),
+    onInput: track('tone'),
     placeholder: 'Ví dụ: Am, C, hạ 1 tone…',
   });
   const capoInput = el('input', {
     type: 'text',
     className: 'input',
-    value: activeNote.capo || '',
+    value: field('capo'),
+    onInput: track('capo'),
     placeholder: 'Ví dụ: Capo ngăn 2',
   });
   const maSoInput = el('input', {
     type: 'text',
     className: 'input',
-    value: activeNote.maSo || '',
+    value: field('maSo'),
+    onInput: track('maSo'),
     placeholder: 'Ví dụ: 51234 (Arirang)',
   });
   const statusSelect = el(
     'select',
-    { className: 'select' },
+    { className: 'select', onChange: track('trangThai') },
     PRACTICE_STATUSES.map((st) =>
       el('option', {
         value: st.id,
         text: st.ten,
-        selected: (activeNote.trangThai || '') === st.id,
+        selected: field('trangThai') === st.id,
       })
     )
   );
   const ghiChuArea = el('textarea', {
     className: 'textarea',
     placeholder: 'Ghi chú đoạn lên cao, chỗ lấy hơi, kỷ niệm…',
+    onInput: track('ghiChu'),
   });
-  ghiChuArea.value = activeNote.ghiChu || '';
+  ghiChuArea.value = field('ghiChu');
 
   const saveNoteBtn = el('button', {
     type: 'button',
     className: 'btn btn--primary',
     text: 'Lưu ghi chú của tôi',
-    onClick: () =>
-      handlers.onSaveSongNote(song.id, {
-        diepKhuc: hookInput.value.trim(),
-        tone: toneInput.value.trim(),
-        capo: capoInput.value.trim(),
-        maSo: maSoInput.value.trim(),
-        trangThai: statusSelect.value,
-        ghiChu: ghiChuArea.value.trim(),
-      }),
+    onClick: () => handlers.onSaveSongNote(song.id),
   });
 
   const historyNodes =
@@ -1194,7 +1207,9 @@ export function renderSetlistsView({
   handlers,
 }) {
   clearNode(container);
-  const activeLists = (setlists || []).filter((s) => s && s.daXoa !== true);
+  const activeLists = (setlists || [])
+    .filter((s) => s && s.daXoa !== true)
+    .sort((a, b) => String(b.taoLuc || '').localeCompare(String(a.taoLuc || '')));
   const selected = activeLists.find((s) => s.id === activeSetlistId) || activeLists[0] || null;
 
   const newNameInput = el('input', {
@@ -1526,7 +1541,7 @@ export function renderSuggestView({ container, criteria, suggestions, trends, ca
         el('h2', { className: 'section-title', style: { margin: 0 } }, [
           el('span', { className: 'row-wrap', style: { gap: '7px' } }, [
             svgIcon('trending', 18),
-            'Đang thịnh hành tuần này (RSS)',
+            trends.updatedAt ? 'Đang thịnh hành (RSS)' : 'Bài mới để thử',
           ]),
         ]),
         trends.updatedAt
@@ -1536,7 +1551,9 @@ export function renderSuggestView({ container, criteria, suggestions, trends, ca
       el('p', {
         className: 'muted',
         style: { marginTop: 0 },
-        text: 'Tự động tổng hợp hàng tuần từ Apple Music / iTunes RSS (Việt Nam & Quốc tế). Bấm "+ Thêm" để lưu ngay vào sổ tay.',
+        text: trends.updatedAt
+          ? 'Tự động tổng hợp hàng tuần từ iTunes RSS (Việt Nam & Quốc tế). Bấm "Thêm" để lưu vào sổ tay.'
+          : 'Danh sách chọn sẵn, sẽ được thay bằng bảng xếp hạng iTunes sau lần cập nhật tự động đầu tiên.',
       }),
       el(
         'div',
@@ -1547,7 +1564,7 @@ export function renderSuggestView({ container, criteria, suggestions, trends, ca
               el('div', { className: 'song-title', text: item.ten }),
               el('div', {
                 className: 'muted',
-                text: `${item.caSi || 'Chưa rõ ca sĩ'} • ${item.khuVuc === 'VN' ? 'Top VN' : 'Top Quốc tế'}`,
+                text: `${item.caSi || 'Chưa rõ ca sĩ'} • ${item.khuVuc === 'VN' ? 'Việt Nam' : 'Quốc tế'}`,
               }),
             ]),
             el('div', { className: 'row-wrap', style: { gap: '6px' } }, [
@@ -1699,13 +1716,12 @@ export function renderCustomSongsView({ container, categories, customSongs, edit
         style: { marginTop: 0 },
         text: editing ? `Sửa bài riêng: ${editing.ten}` : 'Thêm bài hát của tôi',
       }),
-      duplicateWarning
-        ? el('div', {
-            className: 'banner',
-            style: { borderRadius: 'var(--radius-sm)', marginBottom: '10px' },
-            text: duplicateWarning,
-          })
-        : null,
+      el('div', {
+        className: 'banner dup-warning',
+        style: { borderRadius: 'var(--radius-sm)', marginBottom: '10px' },
+        text: duplicateWarning,
+        hidden: !duplicateWarning,
+      }),
       el('div', { className: 'form-grid' }, [
         formField('Tên bài hát *', tenInput, true),
         formField('Thể loại *', catSelect),
@@ -2023,7 +2039,7 @@ export function renderSettingsView({
       el('h2', { className: 'section-title', style: { marginTop: 0 }, text: 'Sao lưu & Khôi phục JSON' }),
       el('p', {
         className: 'muted',
-        text: 'Dữ liệu cá nhân tách riêng khỏi 240 bài mẫu. Bạn có thể xuất tệp JSON bất cứ lúc nào để cất giữ hoặc nhập sang máy khác.',
+        text: 'Dữ liệu cá nhân tách riêng khỏi kho bài mẫu. Bạn có thể xuất tệp JSON bất cứ lúc nào để cất giữ hoặc nhập sang máy khác.',
       }),
       fileInput,
       el('div', { className: 'row-wrap' }, [
@@ -2047,6 +2063,12 @@ export function renderSettingsView({
               el('div', { className: 'history-item' }, [
                 el('span', { text: b.reason }),
                 el('span', { className: 'muted', text: formatDateTimeVN(b.createdAt) }),
+                el('button', {
+                  type: 'button',
+                  className: 'btn btn--sm btn--subtle',
+                  text: 'Khôi phục',
+                  onClick: () => handlers.onRestoreBackup(b),
+                }),
               ])
             ),
           ])

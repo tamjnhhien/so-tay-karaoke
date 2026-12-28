@@ -102,6 +102,14 @@ export function nowIso() {
   return new Date().toISOString();
 }
 
+/**
+ * Mốc thời gian cho lần sửa kế tiếp: luôn mới hơn bản trước, kể cả khi đồng hồ máy này chạy chậm.
+ */
+export function stampAfter(...previous) {
+  const latest = Math.max(0, ...previous.map((p) => Date.parse(p) || 0));
+  return new Date(Math.max(Date.now(), latest + 1)).toISOString();
+}
+
 export function labelOf(list, id, fallback = '—') {
   const found = list.find((x) => x.id === id);
   return found ? found.ten : fallback;

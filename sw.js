@@ -1,4 +1,5 @@
-const CACHE_VERSION = 'v3.1.0';
+// Lúc triển khai, deploy.yml thay chuỗi này bằng mã commit nên mỗi bản có cache riêng
+const CACHE_VERSION = 'dev';
 const CACHE_NAME = `so-tay-karaoke-${CACHE_VERSION}`;
 
 const APP_SHELL_ASSETS = [
@@ -77,11 +78,13 @@ function shouldBypassCache(url) {
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      return Promise.allSettled(
-        APP_SHELL_ASSETS.map((asset) =>
-          cache.add(new Request(asset, { cache: 'reload' })).catch(() => {})
-        )
-      );
+      const load = (asset) => cache.add(new Request(asset, { cache: 'reload' }));
+      const isImage = (asset) => /\.(jpg|png|svg)$/.test(asset);
+      // Thiếu mã hoặc dữ liệu thì hủy cài đặt và giữ bản cũ đang chạy tốt; thiếu ảnh thì bỏ qua
+      return Promise.all([
+        ...APP_SHELL_ASSETS.filter((a) => !isImage(a)).map(load),
+        ...APP_SHELL_ASSETS.filter(isImage).map((a) => load(a).catch(() => {})),
+      ]);
     })
   );
 });
@@ -113,36 +116,24 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Navigation requests: network first with fallback to cached index.html
-  if (request.mode === 'navigate') {
+  // Danh sách thịnh hành đổi hằng tuần: lấy từ mạng trước, mất mạng thì dùng bản đã lưu
+  if (url.pathname.endsWith('/data/trends.json')) {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          if (response && response.ok) {
-            const clone = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', clone));
-          }
-          return response;
-        })
-        .catch(() => caches.match('./index.html'))
-    );
-    return;
-  }
-
-  // Static app assets and JSON data: cache first, update in background
-  event.respondWith(
-    caches.match(request).then((cached) => {
-      const networkFetch = fetch(request)
-        .then((response) => {
-          if (response && response.ok && response.type === 'basic') {
+          if (response.ok) {
             const clone = response.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
           }
           return response;
         })
-        .catch(() => cached);
+        .catch(() => caches.match(request))
+    );
+    return;
+  }
 
-      return cached || networkFetch;
-    })
-  );
+  // Còn lại dùng cache trước để mở được ngay cả khi mạng yếu. Bản mới chỉ thay nguyên bộ
+  // khi service worker mới được kích hoạt (nút "Cập nhật"), không trộn mã cũ với mã mới.
+  const key = request.mode === 'navigate' ? './index.html' : request;
+  event.respondWith(caches.match(key).then((cached) => cached || fetch(request)));
 });
