@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v1.0.0';
+const CACHE_VERSION = 'v2.0.0';
 const CACHE_NAME = `so-tay-karaoke-${CACHE_VERSION}`;
 
 const APP_SHELL_ASSETS = [
@@ -24,6 +24,15 @@ const APP_SHELL_ASSETS = [
   './data/songs/rock-band.json',
   './data/songs/hoa-loi-viet.json',
   './data/songs/quoc-te.json',
+  './images/hero-lounge.jpg',
+  './images/categories/bolero.jpg',
+  './images/categories/tinh-khuc-xua.jpg',
+  './images/categories/que-huong.jpg',
+  './images/categories/vpop-8x9x.jpg',
+  './images/categories/vpop-moi.jpg',
+  './images/categories/rock-band.jpg',
+  './images/categories/hoa-loi-viet.jpg',
+  './images/categories/quoc-te.jpg',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',

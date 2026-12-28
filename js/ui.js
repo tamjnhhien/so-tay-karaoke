@@ -15,6 +15,102 @@ import {
 } from './constants.js';
 import { buildExternalSearchLinks, getEffectiveHook } from './data.js';
 
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+/**
+ * Tạo icon SVG sắc nét bằng DOM API (không dùng innerHTML).
+ */
+export function svgIcon(name, size = 18) {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('width', String(size));
+  svg.setAttribute('height', String(size));
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '2');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('aria-hidden', 'true');
+
+  const add = (tag, attrs) => {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+    svg.appendChild(node);
+  };
+
+  if (name === 'search') {
+    add('circle', { cx: '11', cy: '11', r: '8' });
+    add('path', { d: 'm21 21-4.3-4.3' });
+  } else if (name === 'sliders') {
+    add('line', { x1: '4', x2: '20', y1: '6', y2: '6' });
+    add('line', { x1: '4', x2: '20', y1: '12', y2: '12' });
+    add('line', { x1: '4', x2: '20', y1: '18', y2: '18' });
+    add('circle', { cx: '9', cy: '6', r: '2', fill: 'currentColor' });
+    add('circle', { cx: '15', cy: '12', r: '2', fill: 'currentColor' });
+    add('circle', { cx: '11', cy: '18', r: '2', fill: 'currentColor' });
+  } else if (name === 'x') {
+    add('path', { d: 'M18 6 6 18' });
+    add('path', { d: 'm6 6 12 12' });
+  } else if (name === 'sparkles') {
+    add('path', { d: 'm12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z' });
+  } else if (name === 'plus') {
+    add('path', { d: 'M5 12h14' });
+    add('path', { d: 'M12 5v14' });
+  } else if (name === 'play') {
+    add('polygon', { points: '6 3 20 12 6 21 6 3', fill: 'currentColor', stroke: 'none' });
+  } else if (name === 'music') {
+    add('path', { d: 'M9 18V5l12-2v13' });
+    add('circle', { cx: '6', cy: '18', r: '3' });
+    add('circle', { cx: '18', cy: '16', r: '3' });
+  } else if (name === 'file-text') {
+    add('path', { d: 'M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z' });
+    add('path', { d: 'M14 2v4a2 2 0 0 0 2 2h4' });
+    add('path', { d: 'M10 9H8' });
+    add('path', { d: 'M16 13H8' });
+    add('path', { d: 'M16 17H8' });
+  } else if (name === 'arrow-left') {
+    add('path', { d: 'm12 19-7-7 7-7' });
+    add('path', { d: 'M19 12H5' });
+  } else if (name === 'sun') {
+    add('circle', { cx: '12', cy: '12', r: '4' });
+    add('path', { d: 'M12 2v2' });
+    add('path', { d: 'M12 20v2' });
+    add('path', { d: 'm4.93 4.93 1.41 1.41' });
+    add('path', { d: 'm17.66 17.66 1.41 1.41' });
+    add('path', { d: 'M2 12h2' });
+    add('path', { d: 'M20 12h2' });
+    add('path', { d: 'm6.34 17.66-1.41 1.41' });
+    add('path', { d: 'm19.07 4.93-1.41 1.41' });
+  } else if (name === 'moon') {
+    add('path', { d: 'M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z' });
+  } else if (name === 'list-plus') {
+    add('path', { d: 'M11 12H3' });
+    add('path', { d: 'M16 6H3' });
+    add('path', { d: 'M16 18H3' });
+    add('path', { d: 'M18 9v6' });
+    add('path', { d: 'M21 12h-6' });
+  } else if (name === 'ban') {
+    add('circle', { cx: '12', cy: '12', r: '10' });
+    add('path', { d: 'm4.9 4.9 14.2 14.2' });
+  }
+  return svg;
+}
+
+export function getCategoryImageSrc(catId) {
+  const valid = [
+    'bolero',
+    'tinh-khuc-xua',
+    'que-huong',
+    'vpop-8x9x',
+    'vpop-moi',
+    'rock-band',
+    'hoa-loi-viet',
+    'quoc-te',
+  ];
+  const safe = valid.includes(catId) ? catId : 'bolero';
+  return `./images/categories/${safe}.jpg`;
+}
+
 /**
  * Helper tạo DOM an toàn: luôn dùng textContent cho văn bản, không bao giờ dùng innerHTML.
  */
@@ -95,7 +191,7 @@ export function showToast(message, { undoLabel = 'Hoàn tác', onUndo = null, du
 }
 
 /**
- * Hiện Modal hộp thoại an toàn.
+ * Hiện Modal / Bottom Sheet hộp thoại an toàn.
  */
 export function openModal({ title, bodyNodes = [], actions = [], onClose = null }) {
   const root = document.getElementById('modal-root');
@@ -109,6 +205,7 @@ export function openModal({ title, bodyNodes = [], actions = [], onClose = null 
   };
 
   const card = el('div', { className: 'modal-card', role: 'dialog', 'aria-modal': 'true' }, [
+    el('div', { className: 'sheet-handle', 'aria-hidden': 'true' }),
     el('h2', { className: 'modal-title', text: title }),
     el('div', { className: 'stack-md' }, bodyNodes),
     el(
@@ -181,7 +278,7 @@ export function updateSyncPill({ state = 'local', text = 'Lưu trên máy', show
 }
 
 /**
- * Render một dòng bài hát trong danh sách.
+ * Render một dòng bài hát chuẩn Apple Music / Spotify với thumbnail thể loại + pill đếm lượt.
  */
 export function renderSongRow({ item, categoriesMap, selectedSongId, onSelect, onIncrement, onDecrement }) {
   const { song, scoreInfo, hook, isNegative } = item;
@@ -196,13 +293,42 @@ export function renderSongRow({ item, categoriesMap, selectedSongId, onSelect, o
       ? 'score-value is-negative'
       : 'score-value';
 
-  const row = el(
+  const metaParts = [(song.caSi || []).join(', ') || 'Chưa rõ ca sĩ'];
+  if (song.nam) metaParts.push(String(song.nam));
+  if (cat) metaParts.push(cat.tenNgan || cat.ten);
+  metaParts.push(`Khó ${song.doKho || 2}/5`);
+
+  return el(
     'article',
     {
       className: `song-row${isNegative ? ' is-negative' : ''}${selectedSongId === song.id ? ' is-selected' : ''}`,
-      style: { '--row-cat-color': catColor },
     },
     [
+      el(
+        'a',
+        {
+          href: `#/bai/${encodeURIComponent(song.id)}`,
+          className: 'song-thumb',
+          'aria-hidden': 'true',
+          tabIndex: -1,
+          onClick: (e) => {
+            if (typeof onSelect === 'function') {
+              e.preventDefault();
+              onSelect(song.id);
+            }
+          },
+        },
+        [
+          el('img', {
+            src: getCategoryImageSrc(song.theLoai),
+            alt: '',
+            loading: 'lazy',
+            width: 48,
+            height: 48,
+          }),
+          el('span', { className: 'song-thumb-dot', style: { background: catColor } }),
+        ]
+      ),
       el(
         'a',
         {
@@ -226,18 +352,16 @@ export function renderSongRow({ item, categoriesMap, selectedSongId, onSelect, o
                     : 'Không hợp',
                 })
               : null,
-            song.isCustom ? el('span', { className: 'badge badge--accent', text: 'Bài riêng' }) : null,
+            song.isCustom ? el('span', { className: 'badge badge--accent', text: 'Riêng' }) : null,
           ]),
           el('div', {
             className: hook ? 'song-hook' : 'song-hook song-hook--empty',
             text: hook || 'Chạm để thêm câu dễ nhớ',
           }),
-          el('div', { className: 'song-meta' }, [
-            el('span', { text: (song.caSi || []).join(', ') || 'Chưa rõ ca sĩ' }),
-            song.nam ? el('span', { text: `• ${song.nam}` }) : null,
-            cat ? el('span', { text: `• ${cat.tenNgan || cat.ten}` }) : null,
-            el('span', { text: `• Độ khó ${song.doKho || 2}/5` }),
-          ]),
+          el('div', {
+            className: 'song-meta',
+            text: metaParts.join(' • '),
+          }),
         ]
       ),
       el('div', { className: 'score-control' }, [
@@ -263,12 +387,84 @@ export function renderSongRow({ item, categoriesMap, selectedSongId, onSelect, o
       ]),
     ]
   );
-
-  return row;
 }
 
 /**
- * Render màn hình Danh sách bài (có hỗ trợ 2 cột trên iPad/MacBook).
+ * Mở Bottom Sheet bộ lọc nâng cao gọn gàng (không đẩy danh sách xuống xa).
+ */
+export function openFiltersSheet({ filters, handlers }) {
+  const draft = { ...filters };
+
+  const bodyNodes = [
+    el('div', { className: 'form-grid' }, [
+      buildSelectField('Thập niên', draft.thapNien, DECADES, (v) => {
+        draft.thapNien = v;
+      }),
+      buildSelectField('Độ tuổi người nghe', draft.doTuoi, AGE_GROUPS, (v) => {
+        draft.doTuoi = v;
+      }),
+      buildSelectField('Tâm trạng', draft.tamTrang, MOODS, (v) => {
+        draft.tamTrang = v;
+      }),
+      buildSelectField('Kiểu hát', draft.kieuHat, SINGING_STYLES, (v) => {
+        draft.kieuHat = v;
+      }),
+      buildSelectField(
+        'Độ khó',
+        draft.doKho,
+        [1, 2, 3, 4, 5].map((n) => ({ id: String(n), ten: `Mức ${n}/5` })),
+        (v) => {
+          draft.doKho = v;
+        }
+      ),
+      buildSelectField(
+        'Sắp xếp',
+        draft.sort,
+        [
+          { id: 'ten', ten: 'Tên A–Z' },
+          { id: 'nam', ten: 'Năm mới nhất' },
+          { id: 'hat-nhieu', ten: 'Hát nhiều nhất' },
+          { id: 'lau-chua-hat', ten: 'Lâu chưa hát' },
+          { id: 'de-nhat', ten: 'Dễ nhất trước' },
+        ],
+        (v) => {
+          draft.sort = v;
+        },
+        false
+      ),
+    ]),
+    el('label', { className: 'toggle-label' }, [
+      el('input', {
+        type: 'checkbox',
+        checked: Boolean(draft.hideNegative),
+        onChange: (e) => {
+          draft.hideNegative = e.target.checked;
+        },
+      }),
+      'Ẩn hẳn các bài điểm âm',
+    ]),
+  ];
+
+  openModal({
+    title: 'Bộ lọc & Sắp xếp',
+    bodyNodes,
+    actions: [
+      {
+        label: 'Xóa hết bộ lọc',
+        variant: 'subtle',
+        onClick: () => handlers.onClearFilters(),
+      },
+      {
+        label: 'Áp dụng',
+        variant: 'primary',
+        onClick: () => handlers.onFilterChange(draft),
+      },
+    ],
+  });
+}
+
+/**
+ * Render màn hình Danh sách bài (Hero Lounge + Search Pill + Visual Category Cards + Quick Occasions + List).
  */
 export function renderSongsView({
   container,
@@ -276,8 +472,8 @@ export function renderSongsView({
   categoriesMap,
   items,
   totalCount,
+  totalSungEvents,
   filters,
-  showAdvancedFilters,
   selectedSong,
   selectedScoreInfo,
   selectedNote,
@@ -287,7 +483,7 @@ export function renderSongsView({
 }) {
   clearNode(container);
 
-  // Trên mobile: nếu đang mở chi tiết bài thì chỉ hiện màn chi tiết (có nút quay lại)
+  // Trên mobile: nếu đang mở chi tiết bài thì chỉ hiện màn chi tiết
   if (!isDesktop && selectedSong) {
     container.appendChild(
       renderSongDetailCard({
@@ -303,142 +499,204 @@ export function renderSongsView({
     return;
   }
 
-  const hasActiveFilter = Boolean(
-    filters.query ||
-      filters.theLoai ||
-      filters.dip ||
-      filters.thapNien ||
-      filters.doTuoi ||
-      filters.tamTrang ||
-      filters.kieuHat ||
-      filters.doKho
+  const advancedFilterCount = [
+    filters.thapNien,
+    filters.doTuoi,
+    filters.tamTrang,
+    filters.kieuHat,
+    filters.doKho,
+    filters.hideNegative ? '1' : '',
+  ].filter(Boolean).length;
+
+  const hasAnyFilter = Boolean(
+    filters.query || filters.theLoai || filters.dip || advancedFilterCount > 0
   );
+
+  // Hero banner chỉ hiện khi chưa gõ tìm kiếm (giữ không gian khám phá đẹp mắt, gõ là tập trung ngay vào kết quả)
+  const heroBanner = !filters.query
+    ? el('section', { className: 'hero-card', 'aria-label': 'Chọn nhanh bài hát' }, [
+        el('img', {
+          src: './images/hero-lounge.jpg',
+          alt: '',
+          className: 'hero-bg',
+          width: 960,
+          height: 540,
+        }),
+        el('div', { className: 'hero-scrim', 'aria-hidden': 'true' }),
+        el('div', { className: 'hero-content' }, [
+          el('span', { className: 'hero-kicker', text: 'Sổ tay cá nhân' }),
+          el('h1', { className: 'hero-title', text: 'Hôm nay hát bài gì?' }),
+          el('p', {
+            className: 'hero-subtitle',
+            text: `${totalCount} bài sẵn sàng • ${totalSungEvents} lượt đã hát`,
+          }),
+          el('div', { className: 'hero-actions' }, [
+            el(
+              'a',
+              { href: '#/goi-y', className: 'btn btn--primary btn--sm' },
+              [svgIcon('sparkles', 16), 'Gợi ý 5 bài ngay']
+            ),
+            el(
+              'a',
+              { href: '#/bai-cua-toi', className: 'btn btn--glass btn--sm' },
+              [svgIcon('plus', 16), 'Bài của tôi']
+            ),
+          ]),
+        ]),
+      ])
+    : null;
 
   const searchInput = el('input', {
     type: 'search',
-    className: 'input',
-    placeholder: 'Tìm tên bài, ca sĩ, nhạc sĩ, câu điệp khúc… (gõ không dấu)',
+    className: 'input-search',
+    placeholder: 'Tìm tên bài, ca sĩ, nhạc sĩ, điệp khúc…',
     value: filters.query || '',
     'aria-label': 'Tìm kiếm bài hát',
     onInput: (e) => handlers.onFilterChange({ query: e.target.value }, { preserveFocus: true }),
   });
 
-  const searchPanel = el('section', { className: 'search-panel', 'aria-label': 'Tìm kiếm và lọc bài hát' }, [
-    el('div', { className: 'search-row' }, [
-      el('div', { className: 'search-input-wrap' }, [
-        searchInput,
-        filters.query
-          ? el('button', {
+  const searchBar = el('div', { className: 'search-bar-wrap' }, [
+    el('div', { className: 'search-input-wrap' }, [
+      el('span', { className: 'search-icon' }, [svgIcon('search', 18)]),
+      searchInput,
+      filters.query
+        ? el(
+            'button',
+            {
               type: 'button',
               className: 'search-clear-btn',
               'aria-label': 'Xóa từ khóa tìm kiếm',
-              text: '×',
               onClick: () => handlers.onFilterChange({ query: '' }),
-            })
+            },
+            [svgIcon('x', 17)]
+          )
+        : null,
+    ]),
+    el(
+      'button',
+      {
+        type: 'button',
+        className: `filter-trigger-btn${advancedFilterCount > 0 ? ' has-active' : ''}`,
+        'aria-label': 'Mở bộ lọc nâng cao',
+        onClick: () => openFiltersSheet({ filters, handlers }),
+      },
+      [
+        svgIcon('sliders', 17),
+        'Lọc',
+        advancedFilterCount > 0
+          ? el('span', { className: 'filter-count-dot', text: String(advancedFilterCount) })
           : null,
-      ]),
-      el('button', {
-        type: 'button',
-        className: `btn${showAdvancedFilters ? ' btn--primary' : ''}`,
-        text: showAdvancedFilters ? 'Ẩn lọc' : 'Bộ lọc',
-        onClick: () => handlers.onToggleAdvancedFilters(),
-      }),
-    ]),
+      ]
+    ),
+  ]);
 
-    // Thanh chọn nhanh thể loại
-    el('div', { className: 'chip-strip', role: 'group', 'aria-label': 'Lọc nhanh theo thể loại' }, [
-      el('button', {
-        type: 'button',
-        className: `chip${!filters.theLoai ? ' is-active' : ''}`,
-        text: 'Tất cả',
-        onClick: () => handlers.onFilterChange({ theLoai: '' }),
-      }),
-      ...categories.map((cat) =>
+  // Băng thẻ thể loại có ảnh minh họa (ẩn khi đang gõ tìm kiếm để tập trung kết quả)
+  const categorySection = !filters.query
+    ? el('section', { 'aria-label': 'Khám phá theo thể loại' }, [
+        el('div', { className: 'section-kicker-row' }, [
+          el('span', { className: 'section-kicker', text: 'Thể loại' }),
+          filters.theLoai
+            ? el('button', {
+                type: 'button',
+                className: 'btn btn--sm btn--subtle',
+                text: 'Xem tất cả',
+                onClick: () => handlers.onFilterChange({ theLoai: '' }),
+              })
+            : null,
+        ]),
         el(
-          'button',
-          {
-            type: 'button',
-            className: `chip${filters.theLoai === cat.id ? ' is-active' : ''}`,
-            onClick: () =>
-              handlers.onFilterChange({ theLoai: filters.theLoai === cat.id ? '' : cat.id }),
-          },
-          [
-            el('span', { className: 'cat-dot', style: { background: getCategoryCssVar(cat.id) } }),
-            cat.tenNgan || cat.ten,
-          ]
-        )
-      ),
-    ]),
+          'div',
+          { className: 'category-rail' },
+          categories.map((cat) =>
+            el(
+              'button',
+              {
+                type: 'button',
+                className: `cat-card${filters.theLoai === cat.id ? ' is-active' : ''}`,
+                onClick: () =>
+                  handlers.onFilterChange({
+                    theLoai: filters.theLoai === cat.id ? '' : cat.id,
+                  }),
+              },
+              [
+                el('img', {
+                  src: getCategoryImageSrc(cat.id),
+                  alt: '',
+                  className: 'cat-card-img',
+                  loading: 'lazy',
+                  width: 118,
+                  height: 92,
+                }),
+                el('div', { className: 'cat-card-scrim', 'aria-hidden': 'true' }),
+                el('span', { className: 'cat-card-label' }, [
+                  el('span', { className: 'cat-dot', style: { background: getCategoryCssVar(cat.id) } }),
+                  cat.tenNgan || cat.ten,
+                ]),
+              ]
+            )
+          )
+        ),
+      ])
+    : null;
 
-    // Thanh chọn nhanh dịp hát
-    el('div', { className: 'chip-strip', role: 'group', 'aria-label': 'Lọc nhanh theo dịp hát' }, [
+  // Băng chọn nhanh dịp hát 1 chạm
+  const occasionStrip = el(
+    'div',
+    { className: 'chip-strip', role: 'group', 'aria-label': 'Lọc nhanh theo dịp hát' },
+    [
+      el('button', {
+        type: 'button',
+        className: `chip${!filters.dip ? ' is-active' : ''}`,
+        text: 'Mọi dịp',
+        onClick: () => handlers.onFilterChange({ dip: '' }),
+      }),
       ...OCCASIONS.map((occ) =>
         el('button', {
           type: 'button',
           className: `chip${filters.dip === occ.id ? ' is-active' : ''}`,
           text: occ.ten,
-          onClick: () => handlers.onFilterChange({ dip: filters.dip === occ.id ? '' : occ.id }),
+          onClick: () =>
+            handlers.onFilterChange({ dip: filters.dip === occ.id ? '' : occ.id }),
         })
       ),
-    ]),
+    ]
+  );
 
-    // Bộ lọc mở rộng
-    showAdvancedFilters
-      ? el('div', { className: 'filter-grid' }, [
-          buildSelectField('Thập niên', filters.thapNien, DECADES, (v) =>
-            handlers.onFilterChange({ thapNien: v })
-          ),
-          buildSelectField('Độ tuổi người nghe', filters.doTuoi, AGE_GROUPS, (v) =>
-            handlers.onFilterChange({ doTuoi: v })
-          ),
-          buildSelectField('Tâm trạng', filters.tamTrang, MOODS, (v) =>
-            handlers.onFilterChange({ tamTrang: v })
-          ),
-          buildSelectField('Kiểu hát', filters.kieuHat, SINGING_STYLES, (v) =>
-            handlers.onFilterChange({ kieuHat: v })
-          ),
-          buildSelectField(
-            'Độ khó',
-            filters.doKho,
-            [1, 2, 3, 4, 5].map((n) => ({ id: String(n), ten: `Mức ${n}/5` })),
-            (v) => handlers.onFilterChange({ doKho: v })
-          ),
-          buildSelectField(
-            'Sắp xếp',
-            filters.sort,
-            [
-              { id: 'ten', ten: 'Tên A–Z' },
-              { id: 'nam', ten: 'Năm mới nhất' },
-              { id: 'hat-nhieu', ten: 'Hát nhiều nhất' },
-              { id: 'lau-chua-hat', ten: 'Lâu chưa hát' },
-              { id: 'de-nhat', ten: 'Dễ nhất trước' },
-            ],
-            (v) => handlers.onFilterChange({ sort: v }),
-            false
-          ),
-        ])
-      : null,
+  // Thanh kết quả + Sắp xếp nhanh + Xóa bộ lọc
+  const sortSelect = el(
+    'select',
+    {
+      className: 'toolbar-sort-select',
+      'aria-label': 'Sắp xếp danh sách',
+      onChange: (e) => handlers.onFilterChange({ sort: e.target.value }),
+    },
+    [
+      { id: 'ten', ten: 'Tên A–Z' },
+      { id: 'nam', ten: 'Năm mới nhất' },
+      { id: 'hat-nhieu', ten: 'Hát nhiều nhất' },
+      { id: 'lau-chua-hat', ten: 'Lâu chưa hát' },
+      { id: 'de-nhat', ten: 'Dễ nhất trước' },
+    ].map((opt) =>
+      el('option', {
+        value: opt.id,
+        text: opt.ten,
+        selected: filters.sort === opt.id,
+      })
+    )
+  );
 
-    el('div', { className: 'toolbar-meta' }, [
-      el('span', { text: `Hiển thị ${items.length} / ${totalCount} bài` }),
-      el('div', { className: 'row-wrap' }, [
-        el('label', { className: 'toggle-label' }, [
-          el('input', {
-            type: 'checkbox',
-            checked: Boolean(filters.hideNegative),
-            onChange: (e) => handlers.onFilterChange({ hideNegative: e.target.checked }),
-          }),
-          'Ẩn bài điểm âm',
-        ]),
-        hasActiveFilter
-          ? el('button', {
-              type: 'button',
-              className: 'btn btn--sm',
-              text: 'Xóa hết bộ lọc',
-              onClick: () => handlers.onClearFilters(),
-            })
-          : null,
-      ]),
+  const toolbarMeta = el('div', { className: 'toolbar-meta' }, [
+    el('span', { text: `Hiển thị ${items.length} / ${totalCount} bài` }),
+    el('div', { className: 'row-wrap' }, [
+      sortSelect,
+      hasAnyFilter
+        ? el('button', {
+            type: 'button',
+            className: 'btn btn--sm btn--subtle',
+            text: 'Xóa lọc',
+            onClick: () => handlers.onClearFilters(),
+          })
+        : null,
     ]),
   ]);
 
@@ -447,11 +705,11 @@ export function renderSongsView({
     listNode.appendChild(
       el('div', { className: 'empty-state' }, [
         el('p', { text: 'Không tìm thấy bài hát nào khớp bộ lọc hiện tại.' }),
-        hasActiveFilter
+        hasAnyFilter
           ? el('button', {
               type: 'button',
               className: 'btn btn--primary',
-              text: 'Xóa bộ lọc',
+              text: 'Xóa hết bộ lọc',
               onClick: () => handlers.onClearFilters(),
             })
           : null,
@@ -472,7 +730,14 @@ export function renderSongsView({
     }
   }
 
-  const listPane = el('div', { className: 'list-pane' }, [searchPanel, listNode]);
+  const listPane = el('div', { className: 'list-pane' }, [
+    heroBanner,
+    searchBar,
+    categorySection,
+    occasionStrip,
+    toolbarMeta,
+    listNode,
+  ]);
 
   if (isDesktop) {
     const detailPane = selectedSong
@@ -488,7 +753,17 @@ export function renderSongsView({
           }),
         ])
       : el('div', { className: 'detail-pane detail-pane--empty' }, [
-          el('p', { text: 'Chọn một bài hát bên trái để xem chi tiết, ghi chú giọng, hợp âm và lịch sử hát.' }),
+          el('img', {
+            src: './images/hero-lounge.jpg',
+            alt: '',
+            style: { width: '240px', height: '135px', objectFit: 'cover', borderRadius: '14px' },
+          }),
+          el('h2', { style: { margin: 0, fontSize: '18px' }, text: 'Chọn một bài hát bên trái' }),
+          el('p', {
+            className: 'muted',
+            style: { margin: 0, maxWidth: '340px' },
+            text: 'Xem nhanh tone hợp giọng, capo, mã số karaoke, link YouTube và lịch sử các lần hát.',
+          }),
         ]);
 
     container.appendChild(el('div', { className: 'split-layout' }, [listPane, detailPane]));
@@ -516,14 +791,14 @@ function buildSelectField(label, value, options, onChange, includeAll = true) {
       ),
     ]
   );
-  return el('label', { className: 'filter-field' }, [
-    el('span', { className: 'filter-label', text: label }),
+  return el('label', { className: 'form-field' }, [
+    el('span', { className: 'form-label', text: label }),
     select,
   ]);
 }
 
 /**
- * Render màn hình Chi tiết bài hát (Mục 4B).
+ * Render màn hình Chi tiết bài hát với Visual Cover Header kiểu Apple Music.
  */
 export function renderSongDetailCard({
   song,
@@ -550,8 +825,8 @@ export function renderSongDetailCard({
       : 'Mọi độ tuổi';
 
   const isNegative = scoreInfo.score < 0;
+  const coverSrc = getCategoryImageSrc(song.theLoai);
 
-  // Form phần của riêng tôi (sửa được)
   const hookInput = el('input', {
     type: 'text',
     className: 'input',
@@ -608,7 +883,6 @@ export function renderSongDetailCard({
       }),
   });
 
-  // Lịch sử các lần hát
   const historyNodes =
     scoreInfo.history && scoreInfo.history.length > 0
       ? el(
@@ -631,162 +905,190 @@ export function renderSongDetailCard({
         )
       : el('p', { className: 'muted', text: 'Chưa có lịch sử hát cho bài này.' });
 
-  const card = el('section', { className: 'card', 'aria-label': `Chi tiết bài ${song.ten}` }, [
-    showBackButton
-      ? el('div', { style: { marginBottom: '10px' } }, [
-          el('button', {
-            type: 'button',
-            className: 'btn btn--sm mobile-only-back',
-            text: '← Quay lại danh sách',
-            onClick: () => handlers.onBackToList(),
-          }),
-        ])
-      : null,
-
-    el('div', { className: 'detail-header' }, [
-      el('div', { className: 'row-wrap' }, [
-        cat
-          ? el('span', {
-              className: 'badge',
-              style: { borderColor: getCategoryCssVar(cat.id), color: getCategoryCssVar(cat.id) },
-              text: cat.ten,
-            })
+  return el('section', { className: 'card detail-card', 'aria-label': `Chi tiết bài ${song.ten}` }, [
+    // Visual Cover Header
+    el('div', { className: 'detail-hero' }, [
+      el('img', { src: coverSrc, alt: '', className: 'detail-hero-bg' }),
+      el('div', { className: 'detail-hero-scrim', 'aria-hidden': 'true' }),
+      el('div', { className: 'detail-hero-inner' }, [
+        showBackButton
+          ? el('div', {}, [
+              el(
+                'button',
+                {
+                  type: 'button',
+                  className: 'btn btn--sm btn--subtle mobile-only-back',
+                  onClick: () => handlers.onBackToList(),
+                },
+                [svgIcon('arrow-left', 16), 'Danh sách']
+              ),
+            ])
           : null,
-        song.isCustom ? el('span', { className: 'badge badge--accent', text: 'Bài tự thêm' }) : null,
-        isNegative
-          ? el('span', {
-              className: 'badge badge--negative',
-              text: scoreInfo.lastReason
-                ? `Không hợp: ${labelOf(NOT_FOR_ME_REASONS, scoreInfo.lastReason)}`
-                : 'Không hợp với tôi',
-            })
-          : null,
-      ]),
-      el('h1', { className: 'detail-title', text: song.ten }),
-      el('p', {
-        className: 'detail-hook',
-        text: effectiveHook ? `“${effectiveHook}”` : 'Chưa có câu điệp khúc dễ nhớ',
-      }),
-      el('p', { className: 'muted', text: ageText }),
 
-      // Đếm lượt + Không hợp với tôi + Thêm vào buổi hát
-      el('div', { className: 'detail-actions-row' }, [
-        el('div', { className: 'score-control' }, [
-          el('button', {
-            type: 'button',
-            className: 'score-btn',
-            'aria-label': 'Trừ 1 lượt',
-            text: '−',
-            onClick: () => handlers.onDecrement(song),
-          }),
-          el('span', {
-            className:
-              scoreInfo.score > 0
-                ? 'score-value is-positive'
-                : scoreInfo.score < 0
-                ? 'score-value is-negative'
-                : 'score-value',
-            text: String(scoreInfo.score),
-          }),
-          el('button', {
-            type: 'button',
-            className: 'score-btn score-btn--plus',
-            'aria-label': 'Cộng 1 lượt hát',
-            text: '+',
-            onClick: () => handlers.onIncrement(song),
-          }),
+        el('div', { className: 'detail-top-row' }, [
+          el('img', { src: coverSrc, alt: '', className: 'detail-cover', width: 84, height: 84 }),
+          el('div', { className: 'detail-heading-col' }, [
+            el('div', { className: 'row-wrap' }, [
+              cat
+                ? el('span', {
+                    className: 'badge',
+                    style: { color: getCategoryCssVar(cat.id) },
+                    text: cat.tenNgan || cat.ten,
+                  })
+                : null,
+              song.isCustom ? el('span', { className: 'badge badge--accent', text: 'Bài riêng' }) : null,
+              isNegative
+                ? el('span', {
+                    className: 'badge badge--negative',
+                    text: scoreInfo.lastReason
+                      ? `Không hợp: ${labelOf(NOT_FOR_ME_REASONS, scoreInfo.lastReason)}`
+                      : 'Không hợp với tôi',
+                  })
+                : null,
+            ]),
+            el('h1', { className: 'detail-title', text: song.ten }),
+            el('div', { className: 'muted', text: (song.caSi || []).join(', ') || 'Chưa rõ ca sĩ' }),
+          ]),
         ]),
-        el('button', {
-          type: 'button',
-          className: 'btn btn--danger btn--sm',
-          text: 'Không hợp với tôi',
-          onClick: () => handlers.onMarkNotForMe(song),
+
+        el('p', {
+          className: 'detail-hook',
+          text: effectiveHook ? `“${effectiveHook}”` : 'Chưa có câu điệp khúc dễ nhớ',
         }),
-        el('button', {
-          type: 'button',
-          className: 'btn btn--sm',
-          text: '+ Thêm vào buổi hát',
-          onClick: () => handlers.onAddToSetlistPrompt(song, setlists),
-        }),
+        el('div', { className: 'muted', text: ageText }),
+
+        el('div', { className: 'detail-actions-row' }, [
+          el('div', { className: 'score-control' }, [
+            el('button', {
+              type: 'button',
+              className: 'score-btn',
+              'aria-label': 'Trừ 1 lượt',
+              text: '−',
+              onClick: () => handlers.onDecrement(song),
+            }),
+            el('span', {
+              className:
+                scoreInfo.score > 0
+                  ? 'score-value is-positive'
+                  : scoreInfo.score < 0
+                  ? 'score-value is-negative'
+                  : 'score-value',
+              text: String(scoreInfo.score),
+            }),
+            el('button', {
+              type: 'button',
+              className: 'score-btn score-btn--plus',
+              'aria-label': 'Cộng 1 lượt hát',
+              text: '+',
+              onClick: () => handlers.onIncrement(song),
+            }),
+          ]),
+          el(
+            'button',
+            {
+              type: 'button',
+              className: 'btn btn--sm btn--subtle',
+              onClick: () => handlers.onAddToSetlistPrompt(song, setlists),
+            },
+            [svgIcon('list-plus', 16), 'Thêm buổi hát']
+          ),
+          el(
+            'button',
+            {
+              type: 'button',
+              className: 'btn btn--danger btn--sm',
+              onClick: () => handlers.onMarkNotForMe(song),
+            },
+            [svgIcon('ban', 15), 'Không hợp']
+          ),
+        ]),
       ]),
     ]),
 
-    // Nút mở link tìm kiếm ngoài
-    el('div', { className: 'detail-actions-row', style: { marginTop: '12px' } }, [
-      el('a', {
-        href: links.youtubeKaraoke,
-        target: '_blank',
-        rel: 'noopener noreferrer',
-        className: 'btn btn--primary btn--sm',
-        text: 'YouTube Karaoke',
-      }),
-      el('a', {
-        href: links.youtubeOriginal,
-        target: '_blank',
-        rel: 'noopener noreferrer',
-        className: 'btn btn--sm',
-        text: 'YouTube bản gốc',
-      }),
-      el('a', {
-        href: links.chords,
-        target: '_blank',
-        rel: 'noopener noreferrer',
-        className: 'btn btn--sm',
-        text: 'Tìm hợp âm',
-      }),
-      el('a', {
-        href: links.lyrics,
-        target: '_blank',
-        rel: 'noopener noreferrer',
-        className: 'btn btn--sm',
-        text: 'Tìm lời bài hát',
-      }),
+    // Detail Body
+    el('div', { className: 'detail-body' }, [
+      el('div', { className: 'external-links-grid' }, [
+        el(
+          'a',
+          {
+            href: links.youtubeKaraoke,
+            target: '_blank',
+            rel: 'noopener noreferrer',
+            className: 'btn btn--primary btn--sm',
+          },
+          [svgIcon('play', 15), 'Karaoke']
+        ),
+        el(
+          'a',
+          {
+            href: links.youtubeOriginal,
+            target: '_blank',
+            rel: 'noopener noreferrer',
+            className: 'btn btn--sm btn--subtle',
+          },
+          [svgIcon('music', 15), 'Bản gốc']
+        ),
+        el(
+          'a',
+          {
+            href: links.chords,
+            target: '_blank',
+            rel: 'noopener noreferrer',
+            className: 'btn btn--sm btn--subtle',
+          },
+          [svgIcon('music', 15), 'Hợp âm']
+        ),
+        el(
+          'a',
+          {
+            href: links.lyrics,
+            target: '_blank',
+            rel: 'noopener noreferrer',
+            className: 'btn btn--sm btn--subtle',
+          },
+          [svgIcon('file-text', 15), 'Lời bài']
+        ),
+      ]),
+
+      song.goiY
+        ? el('div', { className: 'info-box', style: { marginBottom: '12px' } }, [
+            el('div', { className: 'info-box-label', text: 'Gợi ý sử dụng' }),
+            el('div', { className: 'info-box-value', text: song.goiY }),
+          ])
+        : null,
+
+      el('div', { className: 'info-grid' }, [
+        infoBox('Nhạc sĩ / Tác giả', (song.tacGia || []).join(', ') || 'Chưa rõ'),
+        song.tacGiaLoiViet ? infoBox('Lời Việt', String(song.tacGiaLoiViet)) : null,
+        infoBox('Kiểu hát', labelOf(SINGING_STYLES, song.kieuHat)),
+        infoBox('Độ khó', `${song.doKho || 2}/5${song.lyDoDoKho ? ` — ${song.lyDoDoKho}` : ''}`),
+        infoBox('Nhịp điệu', labelOf(TEMPOS, song.nhip)),
+        infoBox(
+          'Dịp phù hợp',
+          (song.dip || []).map((d) => labelOf(OCCASIONS, d)).join(', ') || 'Chưa gắn'
+        ),
+        infoBox(
+          'Tâm trạng',
+          (song.tamTrang || []).map((m) => labelOf(MOODS, m)).join(', ') || 'Chưa gắn'
+        ),
+        infoBox('Hợp với người nghe', audienceText),
+      ]),
+
+      el('h2', { className: 'section-title', text: 'Ghi chú của riêng tôi' }),
+      el('div', { className: 'form-grid' }, [
+        formField('Câu điệp khúc dễ nhớ', hookInput, true),
+        formField('Tone hợp giọng', toneInput),
+        formField('Vị trí capo', capoInput),
+        formField('Mã số đầu karaoke', maSoInput),
+        formField('Trạng thái luyện tập', statusSelect),
+        formField('Ghi chú cá nhân', ghiChuArea, true),
+      ]),
+      el('div', { style: { marginTop: '12px' } }, [saveNoteBtn]),
+
+      el('h2', { className: 'section-title', text: `Lịch sử lượt hát (${scoreInfo.sungCount} lần đã hát)` }),
+      historyNodes,
     ]),
-
-    // Thông tin bài hát
-    el('div', { className: 'info-grid' }, [
-      infoBox('Ca sĩ gắn liền', (song.caSi || []).join(', ') || 'Chưa rõ'),
-      infoBox('Nhạc sĩ / Tác giả', (song.tacGia || []).join(', ') || 'Chưa rõ'),
-      song.tacGiaLoiViet ? infoBox('Lời Việt', String(song.tacGiaLoiViet)) : null,
-      infoBox('Kiểu hát', labelOf(SINGING_STYLES, song.kieuHat)),
-      infoBox('Độ khó', `${song.doKho || 2}/5${song.lyDoDoKho ? ` — ${song.lyDoDoKho}` : ''}`),
-      infoBox('Nhịp điệu', labelOf(TEMPOS, song.nhip)),
-      infoBox(
-        'Dịp phù hợp',
-        (song.dip || []).map((d) => labelOf(OCCASIONS, d)).join(', ') || 'Chưa gắn'
-      ),
-      infoBox(
-        'Tâm trạng',
-        (song.tamTrang || []).map((m) => labelOf(MOODS, m)).join(', ') || 'Chưa gắn'
-      ),
-      infoBox('Hợp với người nghe', audienceText),
-    ]),
-
-    song.goiY
-      ? el('div', { className: 'info-box', style: { marginBottom: '12px' } }, [
-          el('div', { className: 'info-box-label', text: 'Gợi ý sử dụng' }),
-          el('div', { className: 'info-box-value', text: song.goiY }),
-        ])
-      : null,
-
-    // Phần của riêng tôi
-    el('h2', { className: 'section-title', text: 'Ghi chú của riêng tôi' }),
-    el('div', { className: 'form-grid' }, [
-      formField('Câu điệp khúc dễ nhớ', hookInput, true),
-      formField('Tone hợp giọng', toneInput),
-      formField('Vị trí capo', capoInput),
-      formField('Mã số đầu karaoke', maSoInput),
-      formField('Trạng thái luyện tập', statusSelect),
-      formField('Ghi chú cá nhân', ghiChuArea, true),
-    ]),
-    el('div', { style: { marginTop: '10px' } }, [saveNoteBtn]),
-
-    // Lịch sử các lần hát
-    el('h2', { className: 'section-title', text: `Lịch sử lượt hát (${scoreInfo.sungCount} lần đã hát)` }),
-    historyNodes,
   ]);
-
-  return card;
 }
 
 function infoBox(label, value) {
@@ -827,12 +1129,12 @@ export function renderSetlistsView({
 
   const createCard = el('section', { className: 'card' }, [
     el('h1', { className: 'section-title', style: { marginTop: 0 }, text: 'Danh sách cho từng buổi' }),
-    el('div', { className: 'search-row' }, [
+    el('div', { className: 'search-bar-wrap', style: { marginBottom: 0 } }, [
       newNameInput,
       el('button', {
         type: 'button',
         className: 'btn btn--primary',
-        text: 'Tạo danh sách',
+        text: 'Tạo mới',
         onClick: () => {
           const name = newNameInput.value.trim();
           if (!name) return;
@@ -856,13 +1158,12 @@ export function renderSetlistsView({
         )
       : el('p', {
           className: 'muted',
-          style: { marginTop: '12px' },
+          style: { marginTop: '12px', marginBottom: 0 },
           text: 'Chưa có danh sách nào. Tạo danh sách mới rồi thêm bài từ màn hình Bài hát.',
         }),
   ]);
 
   container.appendChild(createCard);
-
   if (!selected) return;
 
   const items = selected.items || [];
@@ -871,17 +1172,20 @@ export function renderSetlistsView({
       el('h2', { className: 'section-title', style: { margin: 0 }, text: selected.ten }),
       el('div', { className: 'row-wrap' }, [
         items.length > 0
-          ? el('button', {
-              type: 'button',
-              className: 'btn btn--primary btn--sm',
-              text: 'Chế độ biểu diễn',
-              onClick: () => handlers.onOpenStageMode(selected),
-            })
+          ? el(
+              'button',
+              {
+                type: 'button',
+                className: 'btn btn--primary btn--sm',
+                onClick: () => handlers.onOpenStageMode(selected),
+              },
+              [svgIcon('play', 14), 'Biểu diễn']
+            )
           : null,
         el('button', {
           type: 'button',
           className: 'btn btn--danger btn--sm',
-          text: 'Xóa danh sách',
+          text: 'Xóa',
           onClick: () => handlers.onDeleteSetlist(selected),
         }),
       ]),
@@ -889,7 +1193,7 @@ export function renderSetlistsView({
     items.length === 0
       ? el('p', {
           className: 'muted',
-          text: 'Danh sách chưa có bài nào. Mở một bài hát bất kỳ và bấm "+ Thêm vào buổi hát".',
+          text: 'Danh sách chưa có bài nào. Mở một bài hát bất kỳ và bấm "Thêm buổi hát".',
         })
       : el(
           'div',
@@ -903,9 +1207,14 @@ export function renderSetlistsView({
                 type: 'checkbox',
                 checked: Boolean(entry.daHat),
                 'aria-label': `Đánh dấu đã hát ${song ? song.ten : entry.songId}`,
-                style: { width: '22px', height: '22px', accentColor: 'var(--accent)' },
+                style: { width: '22px', height: '22px', accentColor: 'var(--accent)', flexShrink: 0 },
                 onChange: (e) => handlers.onToggleSetlistItemSung(selected.id, idx, e.target.checked),
               }),
+              song
+                ? el('div', { className: 'song-thumb' }, [
+                    el('img', { src: getCategoryImageSrc(song.theLoai), alt: '', loading: 'lazy' }),
+                  ])
+                : null,
               el('div', { className: 'setlist-item-main' }, [
                 el('a', {
                   href: `#/bai/${encodeURIComponent(entry.songId)}`,
@@ -926,7 +1235,7 @@ export function renderSetlistsView({
                     })
                   : null,
               ]),
-              el('div', { className: 'row-wrap' }, [
+              el('div', { className: 'row-wrap', style: { gap: '4px' } }, [
                 el('button', {
                   type: 'button',
                   className: 'icon-btn',
@@ -943,13 +1252,16 @@ export function renderSetlistsView({
                   text: '↓',
                   onClick: () => handlers.onMoveSetlistItem(selected.id, idx, 1),
                 }),
-                el('button', {
-                  type: 'button',
-                  className: 'icon-btn',
-                  'aria-label': 'Xóa khỏi danh sách',
-                  text: '×',
-                  onClick: () => handlers.onRemoveSetlistItem(selected.id, idx),
-                }),
+                el(
+                  'button',
+                  {
+                    type: 'button',
+                    className: 'icon-btn',
+                    'aria-label': 'Xóa khỏi danh sách',
+                    onClick: () => handlers.onRemoveSetlistItem(selected.id, idx),
+                  },
+                  [svgIcon('x', 16)]
+                ),
               ]),
             ]);
           })
@@ -980,7 +1292,6 @@ export function renderStageMode({ setlist, index, songsMap, notesMap, wakeLockAc
   const song = songsMap.get(currentEntry.songId);
   const note = notesMap.get(currentEntry.songId) || {};
   const hook = song ? getEffectiveHook(song, note) : '';
-
   const nextSong = nextEntry ? songsMap.get(nextEntry.songId) : null;
 
   root.appendChild(
@@ -994,7 +1305,7 @@ export function renderStageMode({ setlist, index, songsMap, notesMap, wakeLockAc
       ]),
       el('button', {
         type: 'button',
-        className: 'btn btn--sm',
+        className: 'btn btn--sm btn--glass',
         text: 'Thoát biểu diễn',
         onClick: onExit,
       }),
@@ -1030,7 +1341,7 @@ export function renderStageMode({ setlist, index, songsMap, notesMap, wakeLockAc
     el('div', { className: 'stage-controls' }, [
       el('button', {
         type: 'button',
-        className: 'btn',
+        className: 'btn btn--glass',
         disabled: safeIdx === 0,
         text: '← Bài trước',
         onClick: () => onChangeIndex(safeIdx - 1),
@@ -1069,13 +1380,16 @@ export function renderSuggestView({ container, criteria, suggestions, categories
         handlers.onCriteriaChange({ tamTrang: v })
       ),
     ]),
-    el('div', { className: 'row-wrap', style: { marginTop: '12px' } }, [
-      el('button', {
-        type: 'button',
-        className: 'btn btn--primary',
-        text: 'Đổi gợi ý khác',
-        onClick: () => handlers.onReroll(),
-      }),
+    el('div', { className: 'row-wrap', style: { marginTop: '14px' } }, [
+      el(
+        'button',
+        {
+          type: 'button',
+          className: 'btn btn--primary',
+          onClick: () => handlers.onReroll(),
+        },
+        [svgIcon('sparkles', 16), 'Đổi 5 gợi ý khác']
+      ),
     ]),
   ]);
 
@@ -1089,6 +1403,9 @@ export function renderSuggestView({ container, criteria, suggestions, categories
           suggestions.map((sug) => {
             const cat = categoriesMap.get(sug.song.theLoai);
             return el('div', { className: 'setlist-item' }, [
+              el('div', { className: 'song-thumb' }, [
+                el('img', { src: getCategoryImageSrc(sug.song.theLoai), alt: '', loading: 'lazy' }),
+              ]),
               el('div', { className: 'setlist-item-main' }, [
                 el('a', {
                   href: `#/bai/${encodeURIComponent(sug.song.id)}`,
@@ -1100,14 +1417,14 @@ export function renderSuggestView({ container, criteria, suggestions, categories
                   text: `${(sug.song.caSi || []).join(', ')} • ${cat ? cat.tenNgan : ''}`,
                 }),
                 el('div', {
-                  style: { fontSize: '13px', color: 'var(--accent)', marginTop: '2px' },
+                  style: { fontSize: '12.5px', color: 'var(--accent)', marginTop: '2px' },
                   text: `Lý do: ${sug.reasonText}`,
                 }),
               ]),
               el('button', {
                 type: 'button',
                 className: 'btn btn--sm btn--primary',
-                text: '+1 Hát luôn',
+                text: '+1 Hát',
                 onClick: () => handlers.onIncrement(sug.song),
               }),
             ]);
@@ -1272,7 +1589,7 @@ export function renderCustomSongsView({ container, categories, customSongs, edit
         editing
           ? el('button', {
               type: 'button',
-              className: 'btn',
+              className: 'btn btn--subtle',
               text: 'Hủy sửa',
               onClick: () => handlers.onCancelEdit(),
             })
@@ -1295,6 +1612,9 @@ export function renderCustomSongsView({ container, categories, customSongs, edit
           { className: 'stack-sm' },
           activeCustom.map((song) =>
             el('div', { className: 'setlist-item' }, [
+              el('div', { className: 'song-thumb' }, [
+                el('img', { src: getCategoryImageSrc(song.theLoai), alt: '', loading: 'lazy' }),
+              ]),
               el('div', { className: 'setlist-item-main' }, [
                 el('a', {
                   href: `#/bai/${encodeURIComponent(song.id)}`,
@@ -1309,7 +1629,7 @@ export function renderCustomSongsView({ container, categories, customSongs, edit
               el('div', { className: 'row-wrap' }, [
                 el('button', {
                   type: 'button',
-                  className: 'btn btn--sm',
+                  className: 'btn btn--sm btn--subtle',
                   text: 'Sửa',
                   onClick: () => handlers.onEditCustomSong(song),
                 }),
@@ -1337,9 +1657,9 @@ export function renderStatsView({ container, stats }) {
 
   container.appendChild(
     el('div', { className: 'stat-grid' }, [
-      statCard(String(stats.totalSongs), 'Tổng số bài trong sổ'),
-      statCard(String(stats.totalSungEvents), 'Tổng lượt đã hát'),
-      statCard(String(stats.wantToPractice.length), 'Bài đang muốn tập'),
+      statCard(String(stats.totalSongs), 'Tổng số bài'),
+      statCard(String(stats.totalSungEvents), 'Lượt đã hát'),
+      statCard(String(stats.wantToPractice.length), 'Muốn tập'),
     ])
   );
 
@@ -1420,7 +1740,7 @@ function statCard(value, label) {
 }
 
 /**
- * Render màn hình Cài đặt: Đồng bộ Firebase, Sao lưu/Nhập JSON, Giao diện (Mục 5 & 6).
+ * Render màn hình Cài đặt: Đồng bộ Firebase, Sao lưu/Nhập JSON, Bài riêng, Giao diện.
  */
 export function renderSettingsView({
   container,
@@ -1431,7 +1751,6 @@ export function renderSettingsView({
 }) {
   clearNode(container);
 
-  // 1. Thẻ đồng bộ Firebase
   const syncBody = [];
   if (!syncInfo.configured) {
     syncBody.push(
@@ -1473,7 +1792,7 @@ export function renderSettingsView({
       el('div', { className: 'row-wrap' }, [
         el('button', {
           type: 'button',
-          className: 'btn btn--sm',
+          className: 'btn btn--sm btn--subtle',
           text: 'Sao chép UID',
           onClick: () => handlers.onCopyUid(syncInfo.user.uid),
         }),
@@ -1500,7 +1819,6 @@ export function renderSettingsView({
     ])
   );
 
-  // 2. Thẻ sao lưu & nhập JSON
   const fileInput = el('input', {
     type: 'file',
     accept: 'application/json,.json',
@@ -1529,7 +1847,7 @@ export function renderSettingsView({
         }),
         el('button', {
           type: 'button',
-          className: 'btn',
+          className: 'btn btn--subtle',
           text: 'Nhập tệp JSON…',
           onClick: () => fileInput.click(),
         }),
@@ -1548,22 +1866,26 @@ export function renderSettingsView({
     ])
   );
 
-  // 3. Giao diện
   container.appendChild(
     el('section', { className: 'card stack-md' }, [
-      el('h2', { className: 'section-title', style: { marginTop: 0 }, text: 'Hiển thị' }),
+      el('h2', { className: 'section-title', style: { marginTop: 0 }, text: 'Hiển thị & Quản lý' }),
       el('div', { className: 'row-wrap' }, [
         el('button', {
           type: 'button',
-          className: `btn${theme === 'dark' ? ' btn--primary' : ''}`,
+          className: `btn${theme === 'dark' ? ' btn--primary' : ' btn--subtle'}`,
           text: 'Nền tối (phòng karaoke)',
           onClick: () => handlers.onSetTheme('dark'),
         }),
         el('button', {
           type: 'button',
-          className: `btn${theme === 'light' ? ' btn--primary' : ''}`,
+          className: `btn${theme === 'light' ? ' btn--primary' : ' btn--subtle'}`,
           text: 'Nền sáng (sổ giấy)',
           onClick: () => handlers.onSetTheme('light'),
+        }),
+        el('a', {
+          href: '#/bai-cua-toi',
+          className: 'btn btn--subtle',
+          text: 'Quản lý bài tự thêm',
         }),
       ]),
     ])

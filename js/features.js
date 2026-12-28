@@ -9,6 +9,8 @@ import { computeAllScores, validateImportPayload } from './merge.js';
 import { combineCatalog, filterAndSortSongs, suggestSongs, computeStats } from './data.js';
 import {
   el,
+  svgIcon,
+  clearNode,
   showToast,
   openModal,
   updateActiveNav,
@@ -96,9 +98,12 @@ export class KaraokeController {
     this.theme = mode === 'light' ? 'light' : 'dark';
     document.documentElement.dataset.theme = this.theme;
     const meta = document.getElementById('meta-theme-color');
-    if (meta) meta.setAttribute('content', this.theme === 'dark' ? '#181411' : '#f6f1e7');
+    if (meta) meta.setAttribute('content', this.theme === 'dark' ? '#0f0c0a' : '#f6f2eb');
     const icon = document.getElementById('theme-icon');
-    if (icon) icon.textContent = this.theme === 'dark' ? '☀' : '☾';
+    if (icon) {
+      clearNode(icon);
+      icon.appendChild(svgIcon(this.theme === 'dark' ? 'sun' : 'moon', 19));
+    }
     if (persist) {
       this.store.setMeta('theme', this.theme).catch(() => {});
     }
@@ -152,14 +157,19 @@ export class KaraokeController {
         : null;
       const selectedNote = selectedSong ? this.notesMap.get(selectedSong.id) || null : null;
 
+      const totalSungEvents = Array.from(this.scoresMap.values()).reduce(
+        (acc, s) => acc + (s.sungCount || 0),
+        0
+      );
+
       renderSongsView({
         container: main,
         categories: this.categories,
         categoriesMap: this.categoriesMap,
         items,
         totalCount: this.allSongs.length,
+        totalSungEvents,
         filters: this.filters,
-        showAdvancedFilters: this.showAdvancedFilters,
         selectedSong,
         selectedScoreInfo,
         selectedNote,
@@ -169,10 +179,6 @@ export class KaraokeController {
           onFilterChange: (patch, opts) => {
             this.filters = { ...this.filters, ...patch };
             this.render({ preserveFocus: Boolean(opts?.preserveFocus) });
-          },
-          onToggleAdvancedFilters: () => {
-            this.showAdvancedFilters = !this.showAdvancedFilters;
-            this.render();
           },
           onClearFilters: () => {
             this.filters = {
@@ -185,6 +191,7 @@ export class KaraokeController {
               tamTrang: '',
               kieuHat: '',
               doKho: '',
+              hideNegative: false,
             };
             this.render();
           },
