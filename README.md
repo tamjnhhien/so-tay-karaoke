@@ -3,7 +3,7 @@
 Ứng dụng web PWA thuần (HTML, CSS, JavaScript ES modules — không framework, không bước build) giúp chọn nhanh bài hát khi đi đám cưới, tiệc tùng, karaoke, tụ họp bạn bè hoặc hát acoustic với guitar/piano.
 
 - **270 bài hát mẫu** thuộc 9 thể loại (30 bài/thể loại), tách biệt rõ với **dữ liệu cá nhân** lưu cục bộ trên máy (IndexedDB).
-- **Thiết kế ưu tiên iPhone** (một tay, thanh điều hướng đáy, hỗ trợ thêm vào màn hình chính và dùng khi mất mạng), tự động chuyển **2 cột** trên iPad và MacBook.
+- **Thiết kế ưu tiên iPhone** (một tay, thanh điều hướng đáy, hỗ trợ thêm vào màn hình chính và dùng khi mất mạng), trên iPad ngang và MacBook danh sách dùng hết chiều rộng, mở một bài thì chuyển **2 cột**.
 - **Đồng bộ miễn phí giữa iPhone, iPad và MacBook** qua Firebase Authentication (Google) + Cloud Firestore gói Spark (tùy chọn; chưa cấu hình Firebase vẫn dùng đủ 100% tính năng trên máy).
 
 ---

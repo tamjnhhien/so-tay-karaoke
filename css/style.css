@@ -452,7 +452,7 @@ button:active:not(:disabled) {
   place-items: center;
 }
 
-/* ---------- Bottom Navigation (5 mục chuẩn iOS) ---------- */
+/* ---------- Bottom Navigation (4 mục) ---------- */
 .bottom-nav {
   position: fixed;
   left: 0;
@@ -464,7 +464,7 @@ button:active:not(:disabled) {
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   border-top: 1px solid var(--border);
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   padding-bottom: var(--safe-bottom);
   padding-left: var(--safe-left);
   padding-right: var(--safe-right);
@@ -579,16 +579,12 @@ button:active:not(:disabled) {
   margin-top: 2px;
 }
 
-/* ---------- Master-Detail Layout (iPad & MacBook) ---------- */
+/* ---------- Danh sách toàn trang, và hai cột khi đang xem một bài ---------- */
 .split-layout {
   display: grid;
   grid-template-columns: 1fr;
   gap: 18px;
   align-items: start;
-}
-
-.detail-pane--empty {
-  display: none;
 }
 
 @media (min-width: 900px) {
@@ -619,25 +615,6 @@ button:active:not(:disabled) {
     max-height: calc(100dvh - var(--header-h) - 28px);
     overflow-y: auto;
     padding-right: 6px;
-  }
-
-  .detail-pane--empty {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    min-height: 480px;
-    background: var(--bg-elevated);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    color: var(--text-muted);
-    text-align: center;
-    padding: 36px;
-  }
-
-  .mobile-only-back {
-    display: none !important;
   }
 }
 
@@ -1803,4 +1780,123 @@ button:active:not(:disabled) {
   content: '';
   position: absolute;
   inset: -4px -2px;
+}
+
+/* ---------- Bố cục trang chủ trên màn hình rộng ---------- */
+.icon-btn.is-active {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+@media (min-width: 700px) {
+  .list-pane--full .category-rail,
+  .list-pane--full .occasion-rail {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+    overflow: visible;
+  }
+
+  .list-pane--full .cat-card,
+  .list-pane--full .occ-card {
+    width: auto;
+    min-width: 0;
+  }
+
+  .list-pane--full .song-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: 8px;
+  }
+
+  .list-pane--full .song-list > .empty-state {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Hai cột: cột trái chỉ để chọn bài nên thu gọn, bộ lọc thành nhãn chữ và không bị cắt */
+@media (min-width: 900px) {
+  .split-layout .hero-card,
+  .split-layout .cat-card-img,
+  .split-layout .occ-card-img,
+  .split-layout .cat-card-scrim,
+  .split-layout .occ-card-scrim {
+    display: none;
+  }
+
+  .split-layout .category-rail,
+  .split-layout .occasion-rail {
+    flex-wrap: wrap;
+    gap: 6px;
+    overflow: visible;
+  }
+
+  .split-layout .cat-card,
+  .split-layout .occ-card {
+    width: auto;
+    height: auto;
+    min-height: 34px;
+    padding: 0 12px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-subtle);
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .split-layout .cat-card-label,
+  .split-layout .occ-card-label {
+    position: static;
+    padding: 0;
+    color: var(--text);
+    text-shadow: none;
+  }
+}
+
+/* ---------- Tab Thịnh hành ---------- */
+.trend-head {
+  margin: 4px 2px 14px;
+}
+
+.trend-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  gap: 8px;
+}
+
+.trend-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.trend-rank {
+  width: 28px;
+  flex-shrink: 0;
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.trend-rank.is-top {
+  color: var(--accent);
+  font-size: 19px;
+}
+
+.trend-title {
+  white-space: normal;
+}
+
+.trend-owned {
+  flex-shrink: 0;
+  min-width: 74px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
 }

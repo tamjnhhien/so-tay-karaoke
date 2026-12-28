@@ -46,11 +46,16 @@ jobs:
     steps:
       - name: Lấy mã nguồn
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Gắn mã phiên bản cho bộ nhớ offline
+        # Bỏ qua trends.json: bảng thịnh hành đổi hằng tuần không cần hiện nút "Cập nhật"
         run: |
-          sed -i "s/const CACHE_VERSION = 'dev'/const CACHE_VERSION = '${GITHUB_SHA::12}'/" sw.js
-          grep -q "${GITHUB_SHA::12}" sw.js
+          VERSION=$(git log -1 --format=%h --abbrev=12 -- . ':(exclude)data/trends.json')
+          test -n "$VERSION"
+          sed -i "s/const CACHE_VERSION = 'dev'/const CACHE_VERSION = '$VERSION'/" sw.js
+          grep -q "'$VERSION'" sw.js
 
       - name: Cấu hình GitHub Pages
         uses: actions/configure-pages@v5

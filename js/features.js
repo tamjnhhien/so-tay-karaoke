@@ -7,7 +7,14 @@ import {
   normalizeVietnamese,
 } from './constants.js';
 import { computeAllScores, validateImportPayload } from './merge.js';
-import { combineCatalog, filterAndSortSongs, suggestSongs, computeStats } from './data.js';
+import {
+  combineCatalog,
+  filterAndSortSongs,
+  suggestSongs,
+  computeStats,
+  loadTrends,
+  findTrendInBook,
+} from './data.js';
 import {
   el,
   svgIcon,
@@ -19,6 +26,7 @@ import {
   renderSetlistsView,
   renderStageMode,
   renderSuggestView,
+  renderTrendsView,
   renderCustomSongsView,
   renderStatsView,
   renderSettingsView,
@@ -31,7 +39,7 @@ export class KaraokeController {
     this.categories = catalog.categories;
     this.occasions = catalog.occasions;
     this.builtInSongs = catalog.builtInSongs;
-    this.trends = catalog.trends || null;
+    this.trends = undefined; // undefined: chưa tải, null: tải không được
     this.categoriesMap = new Map(this.categories.map((c) => [c.id, c]));
 
     this.personal = {
@@ -125,6 +133,7 @@ export class KaraokeController {
     if (parts[0] === 'danh-sach') {
       return { tab: 'setlists', param: parts[1] ? decodeURIComponent(parts[1]) : null };
     }
+    if (parts[0] === 'thinh-hanh') return { tab: 'trends', param: null };
     if (parts[0] === 'goi-y') return { tab: 'suggest', param: null };
     if (parts[0] === 'bai-cua-toi') return { tab: 'custom', param: null };
     if (parts[0] === 'thong-ke') return { tab: 'stats', param: null };
@@ -149,14 +158,28 @@ export class KaraokeController {
     this.route = this.parseRoute();
     const { tab, param } = this.route;
     // Trên điện thoại, danh sách và chi tiết bài là hai màn hình có vị trí cuộn riêng
-    const nextKey = tab === 'songs' && param && !this.isDesktop() ? `bai:${param}` : tab;
+    // Trên máy tính, xem chi tiết là bố cục hai cột nên cũng tách khỏi danh sách toàn trang.
+    const isDetail = tab === 'songs' && param && this.songsMap.has(param);
+    const nextKey = !isDetail ? tab : this.isDesktop() ? 'songs-split' : `bai:${param}`;
     const changedView = nextKey !== this.viewKey;
     if (changedView && this.viewKey) this.scrollByView.set(this.viewKey, window.scrollY);
+    const listScroll = document.querySelector('.split-layout .list-pane')?.scrollTop;
     await this.renderView(options);
+    const listPane = document.querySelector('.split-layout .list-pane');
+    if (listPane && listScroll !== undefined) {
+      listPane.scrollTop = listScroll;
+    } else if (listPane) {
+      // Vừa chuyển sang hai cột: đưa bài đang chọn vào giữa cột trái
+      const row = listPane.querySelector('.song-row.is-selected');
+      if (row) listPane.scrollTop = row.offsetTop - listPane.offsetTop - listPane.clientHeight / 2;
+    }
     if (changedView) {
       this.viewKey = nextKey;
       window.scrollTo(0, nextKey === 'songs' ? this.scrollByView.get('songs') || 0 : 0);
+    } else if (isDetail && param !== this.lastSongId) {
+      window.scrollTo(0, 0);
     }
+    this.lastSongId = isDetail ? param : null;
   }
 
   async renderView({ preserveFocus = false } = {}) {
@@ -302,7 +325,6 @@ export class KaraokeController {
         container: main,
         criteria: this.suggestCriteria,
         suggestions: this.currentSuggestions,
-        trends: this.trends,
         categoriesMap: this.categoriesMap,
         handlers: {
           onCriteriaChange: (patch) => {
@@ -316,9 +338,22 @@ export class KaraokeController {
             this.render();
           },
           onIncrement: (song) => this.recordScoreEvent(song, 'cong'),
-          onAddTrendSong: (item) => this.addTrendSong(item),
         },
       });
+      return;
+    }
+
+    if (this.route.tab === 'trends') {
+      if (!this.trends && !this.trendsLoading) {
+        this.trendsLoading = true;
+        loadTrends().then((data) => {
+          this.trendsLoading = false;
+          this.trends = data;
+          // Tải lỗi thì không tự vẽ lại qua đây để tránh lặp vô hạn
+          if (this.route.tab === 'trends') this.renderTrends(main);
+        });
+      }
+      this.renderTrends(main);
       return;
     }
 
@@ -403,6 +438,19 @@ export class KaraokeController {
         },
       });
     }
+  }
+
+  renderTrends(main) {
+    renderTrendsView({
+      container: main,
+      trends: this.trends,
+      loading: Boolean(this.trendsLoading),
+      findInBook: (item) => findTrendInBook(this.allSongs, item),
+      handlers: {
+        onAddTrendSong: (item) => this.addTrendSong(item),
+        onRetry: () => this.render(),
+      },
+    });
   }
 
   showDuplicateWarning(main) {
@@ -912,23 +960,18 @@ export class KaraokeController {
   }
 
   async addTrendSong(item) {
-    const norm = normalizeVietnamese(item.ten);
-    const exists = this.allSongs.find((s) => normalizeVietnamese(s.ten) === norm);
-    if (exists) {
-      showToast(`Bài "${exists.ten}" đã có sẵn trong sổ tay.`);
-      return;
-    }
+    if (findTrendInBook(this.allSongs, item)) return;
     await this.saveCustomSong({
       id: null,
       ten: item.ten,
-      theLoai: item.khuVuc === 'VN' ? 'top-hit' : 'quoc-te',
-      caSi: item.caSi ? [item.caSi] : [],
+      theLoai: 'top-hit',
+      caSi: item.caSi || [],
       tacGia: [],
-      nam: item.nam || new Date().getFullYear(),
+      nam: item.nam || null,
       diepKhuc: '',
       doKho: 2,
       dip: ['karaoke', 'ban-be'],
-      goiY: 'Thêm từ danh sách thịnh hành hàng tuần (RSS).',
+      goiY: 'Thêm từ bảng thịnh hành Việt Nam.',
     });
   }
 
