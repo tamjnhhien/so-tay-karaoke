@@ -1,0 +1,467 @@
+import { firebaseConfig } from './firebase-config.js';
+import {
+  mergeEvent,
+  mergeSongNote,
+  mergeCustomSong,
+  mergeSetlist,
+  mergeAllData,
+  normalizeSongNote,
+} from './merge.js';
+import { formatTimeShortVN, nowIso } from './constants.js';
+
+// Ghim phiên bản cụ thể có thật của Firebase Modular SDK từ gstatic chính thức
+export const FIREBASE_SDK_VERSION = '11.6.0';
+const GSTATIC_BASE = `https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}`;
+
+const OVERLAP_MS = 5 * 60 * 1000; // Lùi lại 5 phút khi kéo delta theo serverUpdatedAt
+const DEBOUNCE_PUSH_MS = 2000;
+const BASE_RETRY_MS = 3000;
+const MAX_RETRY_MS = 5 * 60 * 1000;
+const COLLECTIONS = ['events', 'songNotes', 'customSongs', 'setlists'];
+
+function isValidFirebaseConfig(cfg) {
+  return Boolean(cfg && typeof cfg === 'object' && cfg.apiKey && cfg.projectId && cfg.appId);
+}
+
+function getDocKeyField(collection) {
+  if (collection === 'events') return 'eventId';
+  if (collection === 'songNotes') return 'songId';
+  return 'id';
+}
+
+function mergeByCollection(collection, localDoc, remoteDoc) {
+  if (collection === 'events') return mergeEvent(localDoc, remoteDoc);
+  if (collection === 'songNotes') return mergeSongNote(localDoc, remoteDoc);
+  if (collection === 'customSongs') return mergeCustomSong(localDoc, remoteDoc);
+  return mergeSetlist(localDoc, remoteDoc);
+}
+
+function stripServerFields(docData) {
+  if (!docData) return null;
+  const copy = { ...docData };
+  delete copy.serverUpdatedAt;
+  return copy;
+}
+
+export class SyncManager {
+  constructor({ store, onStatusChange, onDataChanged, onNotify }) {
+    this.store = store;
+    this.onStatusChange = onStatusChange || (() => {});
+    this.onDataChanged = onDataChanged || (() => {});
+    this.onNotify = onNotify || (() => {});
+
+    this.configured = isValidFirebaseConfig(firebaseConfig);
+    this.sdk = null;
+    this.app = null;
+    this.auth = null;
+    this.db = null;
+    this.user = null;
+
+    this.syncing = false;
+    this.lastSyncedAt = null;
+    this.lastError = null;
+    this.popupBlockedHelp = null;
+    this.lastStatus = { state: 'local', text: 'Lưu trên máy', showSyncBtn: false };
+    this.pushTimer = null;
+    this.retryTimer = null;
+  }
+
+  isSignedIn() {
+    return Boolean(this.user);
+  }
+
+  getUiInfo() {
+    return {
+      configured: this.configured,
+      user: this.user,
+      statusText: this.lastStatus.text,
+      popupBlockedHelp: this.popupBlockedHelp,
+      lastError: this.lastError,
+    };
+  }
+
+  async init() {
+    this.lastSyncedAt = await this.store.getMeta('lastSyncedAt');
+    await this.emitStatus();
+
+    // Chỉ tải Firebase SDK nếu đã cấu hình VÀ người dùng đã từng đăng nhập trước đó
+    const hadSession = await this.store.getMeta('syncEnabled');
+    if (this.configured && hadSession) {
+      await this.ensureSdkLoaded();
+    }
+
+    // Lắng nghe sự kiện có mạng lại và quay lại tab
+    window.addEventListener('online', () => {
+      this.emitStatus();
+      if (this.user) this.syncNow();
+    });
+    window.addEventListener('offline', () => {
+      this.emitStatus();
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && this.user) {
+        this.syncNow();
+      }
+    });
+  }
+
+  async ensureSdkLoaded() {
+    if (!this.configured) return false;
+    if (this.sdk) return true;
+
+    try {
+      const [appMod, authMod, fsMod] = await Promise.all([
+        import(`${GSTATIC_BASE}/firebase-app.js`),
+        import(`${GSTATIC_BASE}/firebase-auth.js`),
+        import(`${GSTATIC_BASE}/firebase-firestore.js`),
+      ]);
+      this.sdk = { appMod, authMod, fsMod };
+      this.app = appMod.getApps().length
+        ? appMod.getApps()[0]
+        : appMod.initializeApp(firebaseConfig);
+      this.auth = authMod.getAuth(this.app);
+      this.db = fsMod.getFirestore(this.app);
+
+      authMod.onAuthStateChanged(this.auth, async (user) => {
+        const prevUid = this.user?.uid || null;
+        this.user = user || null;
+        if (user) {
+          await this.store.setMeta('syncEnabled', true);
+          await this.handleAccountSession(user, prevUid);
+        }
+        await this.emitStatus();
+      });
+      return true;
+    } catch (err) {
+      this.lastError = `Không tải được Firebase SDK (${err?.message || 'mất mạng'}). Ứng dụng vẫn dùng bình thường trên máy này.`;
+      await this.emitStatus();
+      return false;
+    }
+  }
+
+  /**
+   * Đăng nhập Google bằng signInWithPopup, gọi trực tiếp từ sự kiện bấm nút.
+   */
+  async signIn() {
+    if (!this.configured) {
+      this.onNotify('Chưa cấu hình Firebase trong js/firebase-config.js.');
+      return;
+    }
+    this.popupBlockedHelp = null;
+    this.lastError = null;
+
+    const loaded = await this.ensureSdkLoaded();
+    if (!loaded) {
+      this.onNotify(this.lastError || 'Không thể tải Firebase SDK lúc này.');
+      return;
+    }
+
+    const { authMod } = this.sdk;
+    const provider = new authMod.GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
+
+    try {
+      const cred = await authMod.signInWithPopup(this.auth, provider);
+      this.user = cred.user;
+      await this.store.setMeta('syncEnabled', true);
+      await this.handleAccountSession(cred.user, null);
+      await this.emitStatus();
+    } catch (err) {
+      const code = err?.code || '';
+      if (
+        code === 'auth/popup-blocked' ||
+        code === 'auth/cancelled-popup-request' ||
+        code === 'auth/popup-closed-by-user'
+      ) {
+        this.popupBlockedHelp =
+          'Cửa sổ đăng nhập Google bị trình duyệt chặn hoặc đóng sớm (thường gặp khi mở từ màn hình chính iPhone). Hãy mở trang này trực tiếp trong Safari để đăng nhập, hoặc cho phép cửa sổ bật lên rồi bấm thử lại.';
+      } else {
+        this.lastError = `Đăng nhập thất bại: ${err?.message || code || 'lỗi không xác định'}`;
+      }
+      await this.emitStatus();
+    }
+  }
+
+  /**
+   * Xử lý chuyển đổi tài khoản hoặc đăng nhập lần đầu:
+   * - Không tự trộn dữ liệu hai tài khoản Google khác nhau.
+   * - Lần đầu đăng nhập trên máy đã có dữ liệu: tự lưu bản sao dự phòng rồi gộp local + cloud.
+   */
+  async handleAccountSession(user, prevUid) {
+    if (prevUid && prevUid === user.uid) return;
+    const lastUid = await this.store.getMeta('lastSyncedUid');
+
+    if (lastUid && lastUid !== user.uid) {
+      // Tài khoản khác: không tự trộn dữ liệu 2 tài khoản
+      await this.store.saveAutoBackup(`Trước khi chuyển sang tài khoản ${user.email || user.uid}`);
+      await this.store.clearAllPersonalData();
+      await this.store.setMeta('lastPullCursorMs', 0);
+      await this.store.setMeta('lastSyncedUid', user.uid);
+      this.onNotify('Đã chuyển sang tài khoản Google khác. Dữ liệu cũ đã được sao lưu cục bộ và không bị trộn.');
+      await this.syncNow({ fullPull: true });
+      return;
+    }
+
+    if (!lastUid) {
+      // Lần đầu đăng nhập trên máy này: lưu backup cục bộ và đưa dữ liệu cục bộ vào hàng đợi gộp
+      const localData = await this.store.loadAllPersonalData();
+      const hasLocalData =
+        localData.events.length > 0 ||
+        localData.songNotes.length > 0 ||
+        localData.customSongs.length > 0 ||
+        localData.setlists.length > 0;
+      if (hasLocalData) {
+        await this.store.saveAutoBackup('Trước khi gộp dữ liệu lần đầu đăng nhập');
+        await this.store.enqueueAllForSync();
+      }
+      await this.store.setMeta('lastSyncedUid', user.uid);
+      await this.syncNow({ fullPull: true });
+      return;
+    }
+
+    // Mở lại cùng tài khoản
+    await this.syncNow();
+  }
+
+  async signOut({ clearLocal = false } = {}) {
+    if (this.pushTimer) clearTimeout(this.pushTimer);
+    if (this.retryTimer) clearTimeout(this.retryTimer);
+
+    if (this.auth && this.sdk) {
+      try {
+        await this.sdk.authMod.signOut(this.auth);
+      } catch {
+        // vẫn tiếp tục dọn trạng thái cục bộ
+      }
+    }
+    this.user = null;
+    this.lastError = null;
+    await this.store.setMeta('syncEnabled', false);
+
+    if (clearLocal) {
+      await this.store.clearAllPersonalData();
+      await this.store.setMeta('lastSyncedUid', null);
+      await this.store.setMeta('lastPullCursorMs', 0);
+      await this.store.setMeta('lastSyncedAt', null);
+      this.lastSyncedAt = null;
+    }
+    await this.emitStatus();
+  }
+
+  schedulePush() {
+    if (!this.configured || !this.user) {
+      this.emitStatus();
+      return;
+    }
+    if (this.pushTimer) clearTimeout(this.pushTimer);
+    this.pushTimer = setTimeout(() => {
+      this.syncNow();
+    }, DEBOUNCE_PUSH_MS);
+    this.emitStatus();
+  }
+
+  async syncNow({ manual = false, fullPull = false } = {}) {
+    if (!this.configured || !this.user || !this.db || !this.sdk) {
+      await this.emitStatus();
+      return;
+    }
+    if (!navigator.onLine) {
+      await this.emitStatus();
+      if (manual) this.onNotify('Đang mất mạng. Các thay đổi đã lưu an toàn trên máy và sẽ tự gửi khi có mạng.');
+      return;
+    }
+    if (this.syncing) return;
+
+    this.syncing = true;
+    this.lastError = null;
+    await this.emitStatus();
+
+    try {
+      await this.pushQueue();
+      const changed = await this.pullDelta({ fullPull });
+      this.lastSyncedAt = nowIso();
+      await this.store.setMeta('lastSyncedAt', this.lastSyncedAt);
+      if (changed) {
+        await this.onDataChanged();
+      }
+    } catch (err) {
+      const code = err?.code || '';
+      if (code === 'permission-denied') {
+        this.lastError = 'Firestore từ chối truy cập. Hãy kiểm tra UID trong firestore.rules và Publish.';
+      } else {
+        this.lastError = err?.message || 'Lỗi kết nối đồng bộ.';
+      }
+      this.scheduleRetry();
+    } finally {
+      this.syncing = false;
+      await this.emitStatus();
+    }
+  }
+
+  async pushQueue() {
+    const queue = await this.store.getSyncQueue();
+    if (queue.length === 0) return;
+
+    const { fsMod } = this.sdk;
+    const uid = this.user.uid;
+    const nowMs = Date.now();
+    let anyFailed = false;
+
+    for (const item of queue) {
+      if (item.nextRetryAt && item.nextRetryAt > nowMs) {
+        continue;
+      }
+      const localRecord = await this.store.getRecord(item.collection, item.docId);
+      if (!localRecord) {
+        await this.store.removeFromSyncQueue(item.queueKey);
+        continue;
+      }
+
+      const ref = fsMod.doc(this.db, 'users', uid, item.collection, item.docId);
+
+      try {
+        const merged = await fsMod.runTransaction(this.db, async (tx) => {
+          const snap = await tx.get(ref);
+          const remote = snap.exists() ? stripServerFields(snap.data()) : null;
+          const next = remote
+            ? mergeByCollection(item.collection, localRecord, remote)
+            : item.collection === 'songNotes'
+            ? normalizeSongNote(localRecord)
+            : { ...localRecord };
+          tx.set(ref, {
+            ...next,
+            serverUpdatedAt: fsMod.serverTimestamp(),
+          });
+          return next;
+        });
+
+        await this.store.putRecord(item.collection, merged, { enqueue: false });
+        // Chỉ xóa khỏi hàng đợi sau khi Firestore xác nhận đã ghi thành công
+        await this.store.removeFromSyncQueue(item.queueKey);
+      } catch (err) {
+        anyFailed = true;
+        const attempts = (item.attempts || 0) + 1;
+        const delay = Math.min(MAX_RETRY_MS, BASE_RETRY_MS * Math.pow(2, attempts - 1));
+        await this.store.updateSyncQueueItem({
+          ...item,
+          attempts,
+          nextRetryAt: Date.now() + delay,
+        });
+        if (err?.code === 'permission-denied') {
+          throw err;
+        }
+      }
+    }
+
+    if (anyFailed) {
+      this.scheduleRetry();
+    }
+  }
+
+  async pullDelta({ fullPull = false } = {}) {
+    const { fsMod } = this.sdk;
+    const uid = this.user.uid;
+    const lastCursorMs = fullPull ? 0 : (await this.store.getMeta('lastPullCursorMs')) || 0;
+    const queryFromMs = lastCursorMs > 0 ? Math.max(0, lastCursorMs - OVERLAP_MS) : 0;
+
+    let maxServerMs = lastCursorMs;
+    const incoming = {
+      events: [],
+      songNotes: [],
+      customSongs: [],
+      setlists: [],
+    };
+
+    for (const colName of COLLECTIONS) {
+      const colRef = fsMod.collection(this.db, 'users', uid, colName);
+      const q =
+        queryFromMs > 0
+          ? fsMod.query(
+              colRef,
+              fsMod.where('serverUpdatedAt', '>=', fsMod.Timestamp.fromMillis(queryFromMs))
+            )
+          : colRef;
+
+      const snap = await fsMod.getDocs(q);
+      snap.forEach((docSnap) => {
+        const raw = docSnap.data();
+        const srvMs = raw?.serverUpdatedAt?.toMillis ? raw.serverUpdatedAt.toMillis() : 0;
+        if (srvMs > maxServerMs) maxServerMs = srvMs;
+        const clean = stripServerFields(raw);
+        const keyField = getDocKeyField(colName);
+        if (!clean[keyField]) clean[keyField] = docSnap.id;
+        incoming[colName].push(clean);
+      });
+    }
+
+    const totalPulled =
+      incoming.events.length +
+      incoming.songNotes.length +
+      incoming.customSongs.length +
+      incoming.setlists.length;
+
+    if (totalPulled > 0) {
+      const current = await this.store.loadAllPersonalData();
+      const merged = mergeAllData(current, incoming);
+      await this.store.writeFullPersonalData(merged, { clearFirst: false, enqueueSync: false });
+    }
+
+    await this.store.setMeta('lastPullCursorMs', maxServerMs || Date.now());
+    return totalPulled > 0;
+  }
+
+  scheduleRetry() {
+    if (this.retryTimer) clearTimeout(this.retryTimer);
+    this.retryTimer = setTimeout(() => {
+      if (this.user && navigator.onLine) {
+        this.syncNow();
+      }
+    }, 10000);
+  }
+
+  async buildStatus() {
+    const queue = await this.store.getSyncQueue();
+    const pending = queue.length;
+
+    if (!this.configured) {
+      return { state: 'local', text: 'Lưu trên máy', showSyncBtn: false };
+    }
+    if (!this.user) {
+      return { state: 'local', text: 'Chưa đăng nhập đồng bộ', showSyncBtn: false };
+    }
+    if (this.syncing) {
+      return { state: 'syncing', text: 'Đang đồng bộ…', showSyncBtn: true };
+    }
+    if (!navigator.onLine) {
+      return {
+        state: 'offline',
+        text: pending > 0 ? `Mất mạng, còn ${pending} thay đổi chờ gửi` : 'Đang mất mạng',
+        showSyncBtn: true,
+      };
+    }
+    if (this.lastError) {
+      return { state: 'error', text: `Lỗi: ${this.lastError}`, showSyncBtn: true };
+    }
+    if (pending > 0) {
+      return {
+        state: 'offline',
+        text: `Còn ${pending} thay đổi chờ gửi`,
+        showSyncBtn: true,
+      };
+    }
+    if (this.lastSyncedAt) {
+      return {
+        state: 'synced',
+        text: `Đã đồng bộ lúc ${formatTimeShortVN(this.lastSyncedAt)}`,
+        showSyncBtn: true,
+      };
+    }
+    return { state: 'synced', text: 'Sẵn sàng đồng bộ', showSyncBtn: true };
+  }
+
+  async emitStatus() {
+    const status = await this.buildStatus();
+    this.lastStatus = status;
+    this.onStatusChange(status);
+  }
+}
