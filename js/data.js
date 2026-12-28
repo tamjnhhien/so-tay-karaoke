@@ -1,0 +1,320 @@
+import { normalizeVietnamese, matchesDecade, OCCASIONS } from './constants.js';
+
+/**
+ * Tải danh mục thể loại và 8 file dữ liệu bài hát mẫu bằng đường dẫn tương đối.
+ */
+export async function loadBuiltInCatalog() {
+  const catRes = await fetch('./data/categories.json');
+  if (!catRes.ok) {
+    throw new Error('Không thể tải data/categories.json');
+  }
+  const catJson = await catRes.json();
+  const categories = catJson.categories || [];
+
+  const songArrays = await Promise.all(
+    categories.map(async (cat) => {
+      const res = await fetch(`./data/songs/${cat.id}.json`);
+      if (!res.ok) {
+        throw new Error(`Không thể tải data/songs/${cat.id}.json`);
+      }
+      return res.json();
+    })
+  );
+
+  const builtInSongs = songArrays.flat().map((song) => ({
+    ...song,
+    isCustom: false,
+  }));
+
+  return {
+    categories,
+    occasions: catJson.occasions || OCCASIONS,
+    builtInSongs,
+  };
+}
+
+/**
+ * Gộp bài mẫu với bài tự thêm chưa bị xóa.
+ */
+export function combineCatalog(builtInSongs, customSongs) {
+  const activeCustom = (customSongs || [])
+    .filter((s) => s && s.daXoa !== true)
+    .map((s) => ({
+      tacGia: [],
+      tacGiaLoiViet: null,
+      caSi: [],
+      nam: null,
+      loaiNam: 'uoc-chung',
+      dip: [],
+      tamTrang: [],
+      doTuoi: [],
+      kieuHat: 'ai-cung-hat-duoc',
+      doKho: 2,
+      lyDoDoKho: '',
+      nhip: 'vua',
+      diepKhuc: '',
+      goiY: '',
+      doTinCay: 'cao',
+      ...s,
+      isCustom: true,
+    }));
+
+  return [...builtInSongs, ...activeCustom];
+}
+
+/**
+ * Lấy câu điệp khúc hiệu lực (ưu tiên ghi chú riêng của người dùng).
+ */
+export function getEffectiveHook(song, note) {
+  if (note && note.daXoa !== true && typeof note.diepKhuc === 'string' && note.diepKhuc.trim()) {
+    return note.diepKhuc.trim();
+  }
+  return (song.diepKhuc || '').trim();
+}
+
+/**
+ * Lọc và sắp xếp danh sách bài hát theo bộ lọc + tìm kiếm không dấu + điểm số.
+ */
+export function filterAndSortSongs(songs, { filters, scoresMap, notesMap }) {
+  const q = normalizeVietnamese(filters.query || '');
+  const hideNegative = Boolean(filters.hideNegative);
+
+  const matched = [];
+  for (const song of songs) {
+    const scoreInfo = scoresMap.get(song.id) || {
+      score: 0,
+      sungCount: 0,
+      lastSungAt: null,
+      lastReason: null,
+    };
+    const note = notesMap.get(song.id) || null;
+    const isNegative = scoreInfo.score < 0;
+
+    if (hideNegative && isNegative) continue;
+
+    if (filters.theLoai && song.theLoai !== filters.theLoai) continue;
+    if (filters.dip && !(song.dip || []).includes(filters.dip)) continue;
+    if (filters.thapNien && !matchesDecade(song.nam, filters.thapNien)) continue;
+    if (filters.doTuoi && !(song.doTuoi || []).includes(filters.doTuoi)) continue;
+    if (filters.tamTrang && !(song.tamTrang || []).includes(filters.tamTrang)) continue;
+    if (filters.kieuHat && song.kieuHat !== filters.kieuHat) continue;
+    if (filters.doKho && Number(song.doKho) !== Number(filters.doKho)) continue;
+
+    if (q) {
+      const hook = getEffectiveHook(song, note);
+      const haystack = normalizeVietnamese(
+        [
+          song.ten,
+          ...(song.tacGia || []),
+          song.tacGiaLoiViet || '',
+          ...(song.caSi || []),
+          hook,
+          song.diepKhuc || '',
+        ].join(' ')
+      );
+      if (!haystack.includes(q)) continue;
+    }
+
+    matched.push({
+      song,
+      scoreInfo,
+      note,
+      hook: getEffectiveHook(song, note),
+      isNegative,
+    });
+  }
+
+  const sortBy = filters.sort || 'ten';
+
+  matched.sort((a, b) => {
+    // Mặc định luôn đưa bài điểm âm xuống cuối
+    if (a.isNegative !== b.isNegative) {
+      return a.isNegative ? 1 : -1;
+    }
+
+    if (sortBy === 'nam') {
+      const ya = typeof a.song.nam === 'number' ? a.song.nam : -9999;
+      const yb = typeof b.song.nam === 'number' ? b.song.nam : -9999;
+      if (yb !== ya) return yb - ya;
+    } else if (sortBy === 'hat-nhieu') {
+      if (b.scoreInfo.score !== a.scoreInfo.score) {
+        return b.scoreInfo.score - a.scoreInfo.score;
+      }
+      if (b.scoreInfo.sungCount !== a.scoreInfo.sungCount) {
+        return b.scoreInfo.sungCount - a.scoreInfo.sungCount;
+      }
+    } else if (sortBy === 'lau-chua-hat') {
+      const ta = a.scoreInfo.lastSungAt ? Date.parse(a.scoreInfo.lastSungAt) : 0;
+      const tb = b.scoreInfo.lastSungAt ? Date.parse(b.scoreInfo.lastSungAt) : 0;
+      if (ta !== tb) return ta - tb;
+    } else if (sortBy === 'de-nhat') {
+      const da = a.song.doKho || 3;
+      const db = b.song.doKho || 3;
+      if (da !== db) return da - db;
+    }
+
+    return a.song.ten.localeCompare(b.song.ten, 'vi');
+  });
+
+  return matched;
+}
+
+/**
+ * Gợi ý 5 bài cho tính năng "Hát gì bây giờ?".
+ * Ưu tiên bài trạng thái "hat-tot" và lâu chưa hát, loại bài điểm âm.
+ */
+export function suggestSongs(
+  songs,
+  { dip, doTuoi, tamTrang, scoresMap, notesMap, excludeIds = [], limit = 5 }
+) {
+  const excluded = new Set(excludeIds);
+  const now = Date.now();
+
+  const candidates = [];
+  for (const song of songs) {
+    if (excluded.has(song.id)) continue;
+    const scoreInfo = scoresMap.get(song.id) || {
+      score: 0,
+      sungCount: 0,
+      lastSungAt: null,
+    };
+    if (scoreInfo.score < 0) continue;
+
+    // Nếu chọn đám cưới, tuyệt đối loại bài tâm trạng buồn
+    if (dip === 'dam-cuoi' && (song.tamTrang || []).includes('buon')) {
+      continue;
+    }
+
+    let matchPoints = 0;
+    const reasons = [];
+
+    if (dip) {
+      if ((song.dip || []).includes(dip)) {
+        matchPoints += 40;
+        reasons.push('đúng dịp hát');
+      } else {
+        continue; // Bắt buộc khớp dịp khi người dùng chọn dịp
+      }
+    }
+
+    if (doTuoi) {
+      if ((song.doTuoi || []).includes(doTuoi)) {
+        matchPoints += 25;
+        reasons.push('hợp độ tuổi người nghe');
+      }
+    }
+
+    if (tamTrang) {
+      if ((song.tamTrang || []).includes(tamTrang)) {
+        matchPoints += 25;
+        reasons.push('đúng tâm trạng');
+      }
+    }
+
+    const note = notesMap.get(song.id);
+    if (note && note.daXoa !== true && note.trangThai === 'hat-tot') {
+      matchPoints += 35;
+      reasons.push('bài bạn hát tốt');
+    } else if (note && note.daXoa !== true && note.trangThai === 'dang-tap') {
+      matchPoints += 10;
+    }
+
+    // Ưu tiên lâu chưa hát (hoặc chưa hát lần nào nhưng đã quen/dễ hát)
+    if (scoreInfo.lastSungAt) {
+      const days = Math.floor((now - Date.parse(scoreInfo.lastSungAt)) / (1000 * 60 * 60 * 24));
+      if (days >= 14) {
+        matchPoints += Math.min(25, 10 + Math.floor(days / 10));
+        reasons.push(`đã ${days} ngày chưa hát lại`);
+      }
+    } else {
+      matchPoints += 12;
+      reasons.push('lâu chưa lên sóng');
+    }
+
+    if (song.doKho <= 2) {
+      matchPoints += 6;
+    }
+
+    // Thêm chút ngẫu nhiên nhẹ để nút "Đổi gợi ý khác" đa dạng nhưng vẫn ưu tiên nhóm đầu
+    const jitter = Math.random() * 8;
+    candidates.push({
+      song,
+      scoreInfo,
+      note,
+      rank: matchPoints + jitter,
+      reasonText: reasons.length > 0 ? reasons.join(', ') : song.goiY || 'Dễ hát và dễ vào không khí',
+    });
+  }
+
+  candidates.sort((a, b) => b.rank - a.rank);
+  return candidates.slice(0, limit);
+}
+
+/**
+ * Tạo liên kết tìm kiếm (YouTube karaoke, YouTube bản gốc, hợp âm, lời bài hát).
+ */
+export function buildExternalSearchLinks(song) {
+  const singer = (song.caSi && song.caSi[0]) || '';
+  const baseQuery = `${song.ten} ${singer}`.trim();
+  return {
+    youtubeKaraoke: `https://www.youtube.com/results?search_query=${encodeURIComponent(`${song.ten} karaoke ${singer}`.trim())}`,
+    youtubeOriginal: `https://www.youtube.com/results?search_query=${encodeURIComponent(baseQuery)}`,
+    chords: `https://www.google.com/search?q=${encodeURIComponent(`hợp âm ${baseQuery}`)}`,
+    lyrics: `https://www.google.com/search?q=${encodeURIComponent(`lời bài hát ${baseQuery}`)}`,
+  };
+}
+
+/**
+ * Tính các thống kê ngắn cho màn hình Thống kê.
+ */
+export function computeStats(songs, scoresMap, notesMap, occasions) {
+  const mostSung = [];
+  const notSungRecently = [];
+  const wantToPractice = [];
+  const goodByOccasion = new Map();
+  for (const occ of occasions) {
+    goodByOccasion.set(occ.id, 0);
+  }
+
+  for (const song of songs) {
+    const scoreInfo = scoresMap.get(song.id) || { score: 0, sungCount: 0, lastSungAt: null };
+    const note = notesMap.get(song.id);
+    const activeNote = note && note.daXoa !== true ? note : null;
+
+    if (scoreInfo.sungCount > 0 && scoreInfo.score >= 0) {
+      mostSung.push({ song, scoreInfo });
+      notSungRecently.push({ song, scoreInfo });
+    }
+
+    if (activeNote && activeNote.trangThai === 'muon-tap') {
+      wantToPractice.push({ song, note: activeNote, scoreInfo });
+    }
+
+    if (activeNote && activeNote.trangThai === 'hat-tot' && scoreInfo.score >= 0) {
+      for (const d of song.dip || []) {
+        if (goodByOccasion.has(d)) {
+          goodByOccasion.set(d, goodByOccasion.get(d) + 1);
+        }
+      }
+    }
+  }
+
+  mostSung.sort((a, b) => b.scoreInfo.sungCount - a.scoreInfo.sungCount || b.scoreInfo.score - a.scoreInfo.score);
+  notSungRecently.sort((a, b) => {
+    const ta = a.scoreInfo.lastSungAt ? Date.parse(a.scoreInfo.lastSungAt) : 0;
+    const tb = b.scoreInfo.lastSungAt ? Date.parse(b.scoreInfo.lastSungAt) : 0;
+    return ta - tb;
+  });
+
+  return {
+    totalSongs: songs.length,
+    totalSungEvents: Array.from(scoresMap.values()).reduce((acc, s) => acc + s.sungCount, 0),
+    mostSung: mostSung.slice(0, 10),
+    notSungRecently: notSungRecently.slice(0, 10),
+    wantToPractice,
+    goodByOccasion: occasions.map((occ) => ({
+      ...occ,
+      count: goodByOccasion.get(occ.id) || 0,
+    })),
+  };
+}
