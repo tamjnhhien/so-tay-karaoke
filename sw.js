@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v3.0.0';
+const CACHE_VERSION = 'v3.0.1';
 const CACHE_NAME = `so-tay-karaoke-${CACHE_VERSION}`;
 
 const APP_SHELL_ASSETS = [

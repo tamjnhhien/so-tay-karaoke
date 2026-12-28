@@ -43,6 +43,22 @@ function stripServerFields(docData) {
   return copy;
 }
 
+function sanitizeForFirestore(value) {
+  if (Array.isArray(value)) {
+    return value.map(sanitizeForFirestore);
+  }
+  if (value && typeof value === 'object') {
+    const out = {};
+    for (const [k, v] of Object.entries(value)) {
+      if (v !== undefined) {
+        out[k] = sanitizeForFirestore(v);
+      }
+    }
+    return out;
+  }
+  return value;
+}
+
 export class SyncManager {
   constructor({ store, onStatusChange, onDataChanged, onNotify }) {
     this.store = store;
@@ -277,7 +293,7 @@ export class SyncManager {
     await this.emitStatus();
 
     try {
-      await this.pushQueue();
+      await this.pushQueue({ ignoreBackoff: manual });
       const changed = await this.pullDelta({ fullPull });
       this.lastSyncedAt = nowIso();
       await this.store.setMeta('lastSyncedAt', this.lastSyncedAt);
@@ -287,9 +303,13 @@ export class SyncManager {
     } catch (err) {
       const code = err?.code || '';
       if (code === 'permission-denied') {
-        this.lastError = 'Firestore từ chối truy cập. Hãy kiểm tra UID trong firestore.rules và Publish.';
+        this.lastError =
+          'Firestore từ chối truy cập (permission-denied). Hãy chắc chắn đã dán firestore.rules (có đúng UID) vào Firebase Console → Firestore → Rules và bấm Publish.';
+      } else if (code === 'not-found') {
+        this.lastError =
+          'Chưa tìm thấy cơ sở dữ liệu Firestore (default). Hãy vào Firebase Console → Firestore Database → Create database (chọn vùng asia-southeast1).';
       } else {
-        this.lastError = err?.message || 'Lỗi kết nối đồng bộ.';
+        this.lastError = `${code ? `[${code}] ` : ''}${err?.message || 'Lỗi kết nối đồng bộ.'}`;
       }
       this.scheduleRetry();
     } finally {
@@ -298,17 +318,17 @@ export class SyncManager {
     }
   }
 
-  async pushQueue() {
+  async pushQueue({ ignoreBackoff = false } = {}) {
     const queue = await this.store.getSyncQueue();
     if (queue.length === 0) return;
 
     const { fsMod } = this.sdk;
     const uid = this.user.uid;
     const nowMs = Date.now();
-    let anyFailed = false;
+    let firstError = null;
 
     for (const item of queue) {
-      if (item.nextRetryAt && item.nextRetryAt > nowMs) {
+      if (!ignoreBackoff && item.nextRetryAt && item.nextRetryAt > nowMs) {
         continue;
       }
       const localRecord = await this.store.getRecord(item.collection, item.docId);
@@ -329,7 +349,7 @@ export class SyncManager {
             ? normalizeSongNote(localRecord)
             : { ...localRecord };
           tx.set(ref, {
-            ...next,
+            ...sanitizeForFirestore(next),
             serverUpdatedAt: fsMod.serverTimestamp(),
           });
           return next;
@@ -339,7 +359,7 @@ export class SyncManager {
         // Chỉ xóa khỏi hàng đợi sau khi Firestore xác nhận đã ghi thành công
         await this.store.removeFromSyncQueue(item.queueKey);
       } catch (err) {
-        anyFailed = true;
+        if (!firstError) firstError = err;
         const attempts = (item.attempts || 0) + 1;
         const delay = Math.min(MAX_RETRY_MS, BASE_RETRY_MS * Math.pow(2, attempts - 1));
         await this.store.updateSyncQueueItem({
@@ -347,14 +367,14 @@ export class SyncManager {
           attempts,
           nextRetryAt: Date.now() + delay,
         });
-        if (err?.code === 'permission-denied') {
+        if (err?.code === 'permission-denied' || err?.code === 'not-found') {
           throw err;
         }
       }
     }
 
-    if (anyFailed) {
-      this.scheduleRetry();
+    if (firstError) {
+      throw firstError;
     }
   }
 
