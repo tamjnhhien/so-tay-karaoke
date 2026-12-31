@@ -121,6 +121,7 @@ export function filterAndSortSongs(songs, { filters, scoresMap, notesMap }) {
     if (hideNegative && isNegative) continue;
 
     if (filters.theLoai && song.theLoai !== filters.theLoai) continue;
+    if (filters.caSi && !(song.caSi || []).includes(filters.caSi)) continue;
     if (filters.dip && !(song.dip || []).includes(filters.dip)) continue;
     if (filters.nam && Number(song.nam) !== Number(filters.nam)) continue;
     if (filters.thapNien && !matchesDecade(song.nam, filters.thapNien)) continue;

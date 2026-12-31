@@ -142,8 +142,8 @@ for (const catId of VALID_CATEGORIES) {
     continue;
   }
 
-  if (songs.length !== 30) {
-    addError(`${relPath} phải có đúng 30 bài (hiện có ${songs.length} bài).`);
+  if (songs.length < 30) {
+    addError(`${relPath} phải có ít nhất 30 bài (hiện có ${songs.length} bài).`);
   }
 
   songs.forEach((song, index) => {
@@ -325,7 +325,7 @@ for (const [occ, count] of occasionCounts.entries()) {
 
 // 4. Print report
 console.log('=== KIỂM TRA DỮ LIỆU SỔ TAY KARAOKE ===');
-console.log(`Tổng số bài: ${totalSongs} / ${VALID_CATEGORIES.size * 30}`);
+console.log(`Tổng số bài: ${totalSongs}`);
 console.log('Phân bổ theo dịp:');
 for (const [occ, count] of occasionCounts.entries()) {
   console.log(`  - ${occ}: ${count} bài`);

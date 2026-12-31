@@ -13,6 +13,7 @@ const APP_SHELL_ASSETS = [
   './js/data.js',
   './js/firebase-config.js',
   './js/sync.js',
+  './js/trends-refresh.js',
   './js/ui.js',
   './js/features.js',
   './js/app.js',

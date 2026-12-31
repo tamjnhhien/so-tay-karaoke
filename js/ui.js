@@ -12,6 +12,7 @@ import {
   formatDateTimeVN,
   formatDateShortVN,
   getCategoryCssVar,
+  GITHUB_REPO,
 } from './constants.js';
 import { buildExternalSearchLinks, getEffectiveHook } from './data.js';
 
@@ -48,6 +49,11 @@ export function svgIcon(name, size = 18) {
     add('circle', { cx: '9', cy: '6', r: '2', fill: 'currentColor' });
     add('circle', { cx: '15', cy: '12', r: '2', fill: 'currentColor' });
     add('circle', { cx: '11', cy: '18', r: '2', fill: 'currentColor' });
+  } else if (name === 'refresh') {
+    add('path', { d: 'M3 12a9 9 0 0 1 15-6.7L21 8' });
+    add('path', { d: 'M21 3v5h-5' });
+    add('path', { d: 'M21 12a9 9 0 0 1-15 6.7L3 16' });
+    add('path', { d: 'M3 21v-5h5' });
   } else if (name === 'x') {
     add('path', { d: 'M18 6 6 18' });
     add('path', { d: 'm6 6 12 12' });
@@ -437,13 +443,21 @@ export function renderSongRow({ item, categoriesMap, selectedSongId, onSelect, o
 /**
  * Mở Bottom Sheet bộ lọc nâng cao gọn gàng (có thêm lọc theo từng năm).
  */
-export function openFiltersSheet({ filters, availableYears = [], handlers }) {
+export function openFiltersSheet({ filters, availableYears = [], availableSingers = [], handlers }) {
   const draft = { ...filters };
 
   const yearOptions = availableYears.map((y) => ({ id: String(y), ten: `Năm ${y}` }));
 
   const bodyNodes = [
     el('div', { className: 'form-grid' }, [
+      buildSelectField(
+        'Ca sĩ',
+        draft.caSi,
+        availableSingers.map((s) => ({ id: s.ten, ten: `${s.ten} (${s.soBai})` })),
+        (v) => {
+          draft.caSi = v;
+        }
+      ),
       buildSelectField('Năm cụ thể', draft.nam, yearOptions, (v) => {
         draft.nam = v;
       }),
@@ -524,6 +538,7 @@ export function renderSongsView({
   totalCount,
   totalSungEvents,
   availableYears = [],
+  availableSingers = [],
   filters,
   selectedSong,
   selectedScoreInfo,
@@ -552,6 +567,7 @@ export function renderSongsView({
   }
 
   const advancedFilterCount = [
+    filters.caSi,
     filters.nam,
     filters.thapNien,
     filters.doTuoi,
@@ -633,7 +649,7 @@ export function renderSongsView({
         type: 'button',
         className: `filter-trigger-btn${advancedFilterCount > 0 ? ' has-active' : ''}`,
         'aria-label': 'Mở bộ lọc nâng cao',
-        onClick: () => openFiltersSheet({ filters, availableYears, handlers }),
+        onClick: () => openFiltersSheet({ filters, availableYears, availableSingers, handlers }),
       },
       [
         svgIcon('sliders', 17),
@@ -778,7 +794,9 @@ export function renderSongsView({
   );
 
   const toolbarMeta = el('div', { className: 'toolbar-meta' }, [
-    el('span', { text: `Hiển thị ${items.length} / ${totalCount} bài` }),
+    el('span', {
+      text: `${filters.caSi ? `${filters.caSi}: ` : 'Hiển thị '}${items.length} / ${totalCount} bài`,
+    }),
     el('div', { className: 'row-wrap' }, [
       sortSelect,
       hasAnyFilter
@@ -1043,7 +1061,21 @@ export function renderSongDetailCard({
                 : null,
             ]),
             el('h1', { className: 'detail-title', text: song.ten }),
-            el('div', { className: 'muted', text: (song.caSi || []).join(', ') || 'Chưa rõ ca sĩ' }),
+            (song.caSi || []).length > 0
+              ? el(
+                  'div',
+                  { className: 'singer-links' },
+                  song.caSi.map((name) =>
+                    el('button', {
+                      type: 'button',
+                      className: 'singer-link',
+                      text: name,
+                      title: `Xem các bài của ${name}`,
+                      onClick: () => handlers.onShowSinger(name),
+                    })
+                  )
+                )
+              : el('div', { className: 'muted', text: 'Chưa rõ ca sĩ' }),
           ]),
         ]),
 
@@ -1525,12 +1557,32 @@ export function renderSuggestView({ container, criteria, suggestions, categories
 /**
  * Render tab Thịnh hành: bảng nghe nhiều nhất tại Việt Nam, chỉ giữ nhạc Việt.
  */
-export function renderTrendsView({ container, trends, loading, findInBook, handlers }) {
+export function renderTrendsView({ container, trends, loading, refreshing, findInBook, handlers }) {
   clearNode(container);
   const items = trends?.items || [];
 
   const intro = el('header', { className: 'trend-head' }, [
-    el('h1', { className: 'section-title', style: { margin: 0 }, text: 'Thịnh hành tại Việt Nam' }),
+    el('div', { className: 'trend-head-row' }, [
+      el('h1', { className: 'section-title', style: { margin: 0 }, text: 'Thịnh hành tại Việt Nam' }),
+      el(
+        'button',
+        {
+          type: 'button',
+          className: `btn btn--sm btn--subtle${refreshing ? ' is-refreshing' : ''}`,
+          disabled: Boolean(refreshing),
+          onClick: () => handlers.onRefresh(),
+        },
+        [svgIcon('refresh', 16), refreshing ? 'Đang cập nhật…' : 'Cập nhật bảng']
+      ),
+    ]),
+    refreshing
+      ? el('p', {
+          className: 'muted',
+          role: 'status',
+          style: { margin: '4px 0 0' },
+          text: 'GitHub đang lấy bảng mới, thường mất dưới 1 phút. Bạn vẫn dùng các tab khác được.',
+        })
+      : null,
     items.length > 0
       ? el('p', {
           className: 'muted',
@@ -1945,9 +1997,71 @@ function statCard(value, label) {
 /**
  * Render màn hình Cài đặt: Đồng bộ Firebase, Sao lưu/Nhập JSON, Bài riêng, Giao diện.
  */
+/**
+ * Hộp nhập mã GitHub để nút "Cập nhật bảng" chạy được workflow.
+ */
+export function openGithubTokenModal({ message = '', onSave }) {
+  const input = el('input', {
+    type: 'password',
+    className: 'input',
+    placeholder: 'github_pat_…',
+    autocomplete: 'off',
+    autocapitalize: 'off',
+    spellcheck: 'false',
+  });
+  const error = el('p', { className: 'form-error', role: 'alert', text: message, hidden: !message });
+  const link = (href, text) => el('a', { href, target: '_blank', rel: 'noopener noreferrer', text });
+
+  openModal({
+    title: 'Cho phép cập nhật từ trang này',
+    bodyNodes: [
+      el('p', {
+        style: { margin: 0 },
+        text: 'GitHub chỉ cho chủ repo chạy workflow, nên cần một mã riêng. Bạn chỉ phải làm một lần trên mỗi máy.',
+      }),
+      el('ol', { className: 'token-steps' }, [
+        el('li', {}, [link('https://github.com/settings/personal-access-tokens/new', 'Mở trang tạo mã GitHub'), '.']),
+        el('li', { text: `Repository access: chọn Only select repositories, rồi chọn ${GITHUB_REPO.split('/')[1]}.` }),
+        el('li', { text: 'Permissions → Repository permissions → Actions: chọn Read and write.' }),
+        el('li', { text: 'Bấm Generate token, sao chép mã và dán vào đây.' }),
+      ]),
+      formField('Mã GitHub', input),
+      error,
+      el('p', {
+        className: 'muted',
+        style: { margin: 0 },
+        text: 'Mã chỉ lưu trên máy này, không đồng bộ và không nằm trong tệp sao lưu. Đừng chọn quyền nào khác.',
+      }),
+      el('p', { style: { margin: 0 } }, [
+        'Không muốn tạo mã? ',
+        link(`https://github.com/${GITHUB_REPO}/actions/workflows/weekly-trends.yml`, 'Mở GitHub và bấm Run workflow'),
+        '.',
+      ]),
+    ],
+    actions: [
+      { label: 'Đóng', variant: 'subtle' },
+      {
+        label: 'Lưu và cập nhật',
+        variant: 'primary',
+        onClick: () => {
+          const token = input.value.trim();
+          if (!/^(github_pat_|ghp_)\w{20,}$/.test(token)) {
+            error.textContent = 'Mã chưa đúng. Mã GitHub bắt đầu bằng github_pat_.';
+            error.hidden = false;
+            return true;
+          }
+          onSave(token);
+          return false;
+        },
+      },
+    ],
+  });
+}
+
 export function renderSettingsView({
   container,
   theme,
+  hasGithubToken,
   syncInfo,
   backups,
   handlers,
@@ -2088,6 +2202,17 @@ export function renderSettingsView({
   container.appendChild(
     el('section', { className: 'card stack-md' }, [
       el('h2', { className: 'section-title', style: { marginTop: 0 }, text: 'Hiển thị & Quản lý' }),
+      hasGithubToken
+        ? el('div', { className: 'history-item' }, [
+            el('span', { text: 'Máy này đang lưu mã GitHub để cập nhật bảng thịnh hành.' }),
+            el('button', {
+              type: 'button',
+              className: 'btn btn--sm btn--subtle',
+              text: 'Xóa mã',
+              onClick: () => handlers.onRemoveGithubToken(),
+            }),
+          ])
+        : null,
       el('div', { className: 'row-wrap' }, [
         el('button', {
           type: 'button',

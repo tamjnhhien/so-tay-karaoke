@@ -538,7 +538,7 @@
     ],
     "tacGiaLoiViet": null,
     "caSi": [
-      "Soobin Hoàng Sơn"
+      "SOOBIN"
     ],
     "nam": 2017,
     "loaiNam": "phat-hanh",
@@ -574,7 +574,7 @@
     ],
     "tacGiaLoiViet": null,
     "caSi": [
-      "Soobin Hoàng Sơn"
+      "SOOBIN"
     ],
     "nam": 2016,
     "loaiNam": "phat-hanh",
@@ -1057,5 +1057,619 @@
     "diepKhuc": "Cắt đôi nỗi sầu anh buông tay cắt đôi nỗi sầu anh cắt đi cả bóng hình",
     "goiY": "Hợp khuấy động phòng karaoke cùng hội bạn trẻ.",
     "doTinCay": "cao"
+  },
+  {
+    "id": "bon-chu-lam",
+    "ten": "Bốn Chữ Lắm",
+    "tacGia": [
+      "Phạm Toàn Thắng"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Trúc Nhân",
+      "Trương Thảo Nhi"
+    ],
+    "nam": 2014,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar",
+      "piano",
+      "tiec-tung"
+    ],
+    "tamTrang": [
+      "vui",
+      "lang-man"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "song-ca",
+    "doKho": 3,
+    "lyDoDoKho": "Hai giọng đối đáp, cần giữ nhịp cùng nhau",
+    "nhip": "vua",
+    "diepKhuc": "",
+    "goiY": "Song ca nam nữ, hợp nhóm bạn thích nhạc vui và lạ.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "muon-khoc-that-to",
+    "ten": "Muốn Khóc Thật To",
+    "tacGia": [
+      "Tăng Nhật Tuệ"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Trúc Nhân"
+    ],
+    "nam": 2015,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "buon"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 4,
+    "lyDoDoKho": "Cần nhiều cảm xúc và hơi dài ở điệp khúc",
+    "nhip": "cham",
+    "diepKhuc": "",
+    "goiY": "Hợp lúc muốn hát một bài buồn ở phòng karaoke.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "that-bat-ngo",
+    "ten": "Thật Bất Ngờ",
+    "tacGia": [
+      "Mew Amazing"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Trúc Nhân"
+    ],
+    "nam": 2015,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "tiec-tung"
+    ],
+    "tamTrang": [
+      "vui",
+      "soi-dong"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 4,
+    "lyDoDoKho": "Nhịp lạ, nhả chữ nhanh",
+    "nhip": "nhanh",
+    "diepKhuc": "",
+    "goiY": "Khuấy động nhóm bạn, lời châm biếm hài hước.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "ngoi-hat-do-buon",
+    "ten": "Ngồi Hát Đỡ Buồn",
+    "tacGia": [
+      "Nguyễn Hải Phong"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Trúc Nhân"
+    ],
+    "nam": 2017,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar",
+      "piano",
+      "tiec-tung"
+    ],
+    "tamTrang": [
+      "vui"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 3,
+    "lyDoDoKho": "Giữ nhịp thoải mái, nhả chữ rõ",
+    "nhip": "vua",
+    "diepKhuc": "",
+    "goiY": "Đúng tinh thần ngồi hát với bạn bè.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "nguoi-ta-co-thuong-minh-dau",
+    "ten": "Người Ta Có Thương Mình Đâu",
+    "tacGia": [],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Trúc Nhân"
+    ],
+    "nam": 2018,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "buon"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 3,
+    "lyDoDoKho": "Ballad nhẹ, cần tiết chế cảm xúc",
+    "nhip": "cham",
+    "diepKhuc": "",
+    "goiY": "Bài buồn nhẹ nhàng, hợp hát với piano.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "lon-roi-con-khoc-nhe",
+    "ten": "Lớn Rồi Còn Khóc Nhè",
+    "tacGia": [],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Trúc Nhân"
+    ],
+    "nam": 2019,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar",
+      "piano",
+      "tiec-tung"
+    ],
+    "tamTrang": [
+      "buon",
+      "vui"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 4,
+    "lyDoDoKho": "Đổi sắc thái liên tục",
+    "nhip": "vua",
+    "diepKhuc": "",
+    "goiY": "Vừa buồn vừa tếu, hợp phòng karaoke đông bạn.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "sang-mat-chua",
+    "ten": "Sáng Mắt Chưa",
+    "tacGia": [
+      "Mew Amazing"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Trúc Nhân"
+    ],
+    "nam": 2019,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "tiec-tung"
+    ],
+    "tamTrang": [
+      "vui",
+      "soi-dong"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 4,
+    "lyDoDoKho": "Nhịp nhanh, nhiều chữ",
+    "nhip": "nhanh",
+    "diepKhuc": "",
+    "goiY": "Bài sôi động nhiều người biết, dễ kéo cả phòng hát theo.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "phut-ban-dau",
+    "ten": "Phút Ban Đầu",
+    "tacGia": [
+      "Vũ."
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Vũ."
+    ],
+    "nam": 2013,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Quãng vừa phải",
+    "nhip": "cham",
+    "diepKhuc": "",
+    "goiY": "Mộc mạc, hợp guitar.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "dong-kiem-em",
+    "ten": "Đông Kiếm Em",
+    "tacGia": [
+      "Vũ."
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Vũ."
+    ],
+    "nam": 2015,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Quãng vừa, hát nhẹ",
+    "nhip": "cham",
+    "diepKhuc": "",
+    "goiY": "Bài guitar quen thuộc khi ngồi với bạn bè.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "mua-he-cua-em",
+    "ten": "Mùa Hè Của Em",
+    "tacGia": [
+      "Vũ."
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Vũ."
+    ],
+    "nam": 2019,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Hát thả lỏng, giữ nhịp đều",
+    "nhip": "vua",
+    "diepKhuc": "",
+    "goiY": "Nhẹ nhàng, hợp buổi hát acoustic. Tên tiếng Anh là Her Summer.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "buoc-qua-mua-co-don",
+    "ten": "Bước Qua Mùa Cô Đơn",
+    "tacGia": [
+      "Vũ."
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Vũ."
+    ],
+    "nam": 2020,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "buon"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 3,
+    "lyDoDoKho": "Điệp khúc cần giữ hơi",
+    "nhip": "cham",
+    "diepKhuc": "",
+    "goiY": "Hợp hát với guitar hoặc piano lúc khuya.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "cha-gia-roi-dung-khong",
+    "ten": "Cha Già Rồi Đúng Không",
+    "tacGia": [
+      "Phạm Hồng Phước"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Phạm Hồng Phước",
+      "Anh Tú"
+    ],
+    "nam": 2016,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 3,
+    "lyDoDoKho": "Dễ nghẹn vì cảm xúc",
+    "nhip": "cham",
+    "diepKhuc": "",
+    "goiY": "Bài về cha, hợp họp mặt gia đình.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "cuoc-song-em-on-khong",
+    "ten": "Cuộc Sống Em Ổn Không",
+    "tacGia": [
+      "Vương Anh Tú"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Anh Tú"
+    ],
+    "nam": 2018,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "buon"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 4,
+    "lyDoDoKho": "Điệp khúc cao, cần lực",
+    "nhip": "cham",
+    "diepKhuc": "",
+    "goiY": "Ballad buồn quen thuộc ở phòng karaoke.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "manh-me-len-co-gai",
+    "ten": "Mạnh Mẽ Lên Cô Gái",
+    "tacGia": [],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Anh Tú"
+    ],
+    "nam": 2019,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "buon"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 3,
+    "lyDoDoKho": "Cần giữ hơi ở câu dài",
+    "nhip": "cham",
+    "diepKhuc": "",
+    "goiY": "Bài động viên một người vừa chia tay.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "neu-ta-khong-may",
+    "ten": "Nếu Ta Không May",
+    "tacGia": [
+      "LyLy"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Anh Tú",
+      "LyLy"
+    ],
+    "nam": 2020,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "buon"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "song-ca",
+    "doKho": 3,
+    "lyDoDoKho": "Cần hòa giọng nam nữ",
+    "nhip": "cham",
+    "diepKhuc": "",
+    "goiY": "Song ca nam nữ, ballad buồn.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "anh-da-quen-voi-co-don",
+    "ten": "Anh Đã Quen Với Cô Đơn",
+    "tacGia": [],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "SOOBIN"
+    ],
+    "nam": 2017,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "buon"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 4,
+    "lyDoDoKho": "Điệp khúc lên cao",
+    "nhip": "cham",
+    "diepKhuc": "",
+    "goiY": "Bản ballad quen thuộc của giọng nam.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "neu-ngay-ay",
+    "ten": "Nếu Ngày Ấy",
+    "tacGia": [],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "SOOBIN"
+    ],
+    "nam": 2019,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 4,
+    "lyDoDoKho": "Quãng rộng, nhiều cảm xúc",
+    "nhip": "cham",
+    "diepKhuc": "",
+    "goiY": "Hợp hát với piano.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "thang-nam",
+    "ten": "Tháng Năm",
+    "tacGia": [],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "SOOBIN"
+    ],
+    "nam": 2020,
+    "loaiNam": "phat-hanh",
+    "theLoai": "vpop-moi",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 4,
+    "lyDoDoKho": "Điệp khúc cần lực",
+    "nhip": "cham",
+    "diepKhuc": "",
+    "goiY": "Hợp dịp chia tay, họp lớp.",
+    "doTinCay": "trung-binh"
   }
 ]

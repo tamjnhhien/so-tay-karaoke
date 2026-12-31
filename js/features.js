@@ -1,3 +1,4 @@
+import { refreshTrends } from './trends-refresh.js';
 import {
   NOT_FOR_ME_REASONS,
   SONG_NOTE_FIELDS,
@@ -27,6 +28,7 @@ import {
   renderStageMode,
   renderSuggestView,
   renderTrendsView,
+  openGithubTokenModal,
   renderCustomSongsView,
   renderStatsView,
   renderSettingsView,
@@ -56,6 +58,7 @@ export class KaraokeController {
     this.filters = {
       query: '',
       theLoai: '',
+      caSi: '',
       dip: '',
       nam: '',
       thapNien: '',
@@ -215,6 +218,15 @@ export class KaraokeController {
         new Set(this.allSongs.map((s) => s.nam).filter((y) => Number.isInteger(y)))
       ).sort((a, b) => b - a);
 
+      const songsPerSinger = new Map();
+      for (const s of this.allSongs) {
+        for (const name of s.caSi || []) songsPerSinger.set(name, (songsPerSinger.get(name) || 0) + 1);
+      }
+      const availableSingers = [...songsPerSinger]
+        .filter(([name, count]) => count >= 2 || name === this.filters.caSi)
+        .map(([ten, soBai]) => ({ ten, soBai }))
+        .sort((a, b) => a.ten.localeCompare(b.ten, 'vi'));
+
       // Khi đang gõ tìm kiếm phải giữ nguyên ô nhập, nếu không bộ gõ tiếng Việt sẽ bị ngắt giữa chừng
       const liveSearch = preserveFocus ? main.querySelector('.search-bar-wrap') : null;
       const container = liveSearch ? el('div') : main;
@@ -227,6 +239,7 @@ export class KaraokeController {
         totalCount: this.allSongs.length,
         totalSungEvents,
         availableYears,
+        availableSingers,
         filters: this.filters,
         selectedSong,
         selectedScoreInfo,
@@ -239,11 +252,18 @@ export class KaraokeController {
             this.filters = { ...this.filters, ...patch };
             this.render({ preserveFocus: Boolean(opts?.preserveFocus) });
           },
+          onShowSinger: (name) => {
+            this.filters = { ...this.filters, query: '', theLoai: '', dip: '', caSi: name };
+            this.scrollByView.delete('songs');
+            if (this.route.param) window.location.hash = '#/';
+            else this.render();
+          },
           onClearFilters: () => {
             this.filters = {
               ...this.filters,
               query: '',
               theLoai: '',
+              caSi: '',
               dip: '',
               nam: '',
               thapNien: '',
@@ -413,6 +433,7 @@ export class KaraokeController {
       const backups = await this.store.listBackups();
       renderSettingsView({
         container: main,
+        hasGithubToken: Boolean(await this.store.getMeta('githubToken')),
         theme: this.theme,
         syncInfo: this.syncManager.getUiInfo(),
         backups,
@@ -427,6 +448,11 @@ export class KaraokeController {
             } catch {
               showToast('Không tự sao chép được, bạn hãy bôi đen UID để sao chép.');
             }
+          },
+          onRemoveGithubToken: async () => {
+            await this.store.setMeta('githubToken', null);
+            this.render();
+            showToast('Đã xóa mã GitHub khỏi máy này.');
           },
           onRestoreBackup: (backup) => this.restoreBackup(backup),
           onExportJson: () => this.exportJsonFile(),
@@ -445,10 +471,53 @@ export class KaraokeController {
       container: main,
       trends: this.trends,
       loading: Boolean(this.trendsLoading),
+      refreshing: Boolean(this.trendsRefreshing),
       findInBook: (item) => findTrendInBook(this.allSongs, item),
       handlers: {
         onAddTrendSong: (item) => this.addTrendSong(item),
         onRetry: () => this.render(),
+        onRefresh: () => this.refreshTrendsNow(),
+      },
+    });
+  }
+
+  /**
+   * Nút "Cập nhật bảng": chạy workflow trên GitHub bằng mã đã lưu trên máy này.
+   */
+  async refreshTrendsNow() {
+    if (this.trendsRefreshing) return;
+    const token = await this.store.getMeta('githubToken');
+    if (!token) {
+      this.askGithubToken();
+      return;
+    }
+    const redraw = () => {
+      if (this.route.tab === 'trends') this.renderTrends(document.getElementById('main-content'));
+    };
+    this.trendsRefreshing = true;
+    redraw();
+    try {
+      this.trends = await refreshTrends(token);
+      showToast('Đã cập nhật bảng thịnh hành.');
+    } catch (err) {
+      if (err.badToken) {
+        await this.store.setMeta('githubToken', null);
+        this.askGithubToken(err.message);
+      } else {
+        showToast(err.message || 'Chưa cập nhật được bảng thịnh hành.');
+      }
+    } finally {
+      this.trendsRefreshing = false;
+      redraw();
+    }
+  }
+
+  askGithubToken(message = '') {
+    openGithubTokenModal({
+      message,
+      onSave: async (token) => {
+        await this.store.setMeta('githubToken', token);
+        this.refreshTrendsNow();
       },
     });
   }

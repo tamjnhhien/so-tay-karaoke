@@ -2,7 +2,7 @@
 
 Ứng dụng web PWA thuần (HTML, CSS, JavaScript ES modules — không framework, không bước build) giúp chọn nhanh bài hát khi đi đám cưới, tiệc tùng, karaoke, tụ họp bạn bè hoặc hát acoustic với guitar/piano.
 
-- **270 bài hát mẫu** thuộc 9 thể loại (30 bài/thể loại), tách biệt rõ với **dữ liệu cá nhân** lưu cục bộ trên máy (IndexedDB).
+- **315 bài hát mẫu** thuộc 9 thể loại (ít nhất 30 bài/thể loại), tách biệt rõ với **dữ liệu cá nhân** lưu cục bộ trên máy (IndexedDB).
 - **Thiết kế ưu tiên iPhone** (một tay, thanh điều hướng đáy, hỗ trợ thêm vào màn hình chính và dùng khi mất mạng), trên iPad ngang và MacBook danh sách dùng hết chiều rộng, mở một bài thì chuyển **2 cột**.
 - **Đồng bộ miễn phí giữa iPhone, iPad và MacBook** qua Firebase Authentication (Google) + Cloud Firestore gói Spark (tùy chọn; chưa cấu hình Firebase vẫn dùng đủ 100% tính năng trên máy).
 
@@ -27,7 +27,7 @@ Sau đó mở trình duyệt tại `http://localhost:8080/`.
 Yêu cầu Node.js 20+ (khuyên dùng Node 22):
 
 ```bash
-# Kiểm tra toàn bộ 270 bài hát mẫu
+# Kiểm tra toàn bộ 315 bài hát mẫu
 node scripts/validate.mjs
 
 # Chạy kiểm thử tự động logic tính điểm và gộp đồng bộ
@@ -131,3 +131,16 @@ Bạn **không** cần thẻ tín dụng hay nâng cấp gói Blaze. Chỉ dùng
 2. Vào Firebase Console → **Firestore Database** → tab **Rules**.
 3. Dán toàn bộ nội dung `firestore.rules` đã điền UID của bạn vào ô soạn thảo rồi bấm **Publish**.
 4. Quay lại trang Sổ tay Karaoke → bấm **Đồng bộ ngay** (biểu tượng `↻` hoặc trong Cài đặt). Trạng thái chuyển sang **"Đã đồng bộ lúc..."** là hoàn tất!
+
+---
+
+## Nút "Cập nhật bảng" ở tab Thịnh hành
+
+Nút này chạy workflow `weekly-trends.yml` ngay từ trang web. GitHub yêu cầu một mã riêng, nhập một lần trên mỗi máy:
+
+1. Mở https://github.com/settings/personal-access-tokens/new
+2. **Repository access** → **Only select repositories** → chọn `so-tay-karaoke`.
+3. **Permissions** → **Repository permissions** → **Actions** → **Read and write**. Không chọn quyền nào khác.
+4. Bấm **Generate token**, sao chép mã rồi dán vào hộp hiện ra khi bấm **Cập nhật bảng**.
+
+Mã chỉ lưu trong IndexedDB của máy đó, không đồng bộ, không nằm trong tệp sao lưu. Xóa mã trong **Cài đặt**, hoặc thu hồi trên GitHub nếu mất máy.
