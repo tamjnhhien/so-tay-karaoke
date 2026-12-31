@@ -13,6 +13,7 @@ import {
   suggestSongs,
   computeStats,
   loadTrends,
+  pickNewerTrends,
   getEffectiveHook,
   findTrendInBook,
 } from './data.js';
@@ -523,8 +524,10 @@ export class KaraokeController {
         this.store.setMeta('savedTrends', data).catch(() => {});
       },
     });
-    const changed = latest && latest.updatedAt !== this.trends?.updatedAt;
-    if (latest) this.trends = latest;
+    // Worker lỗi thì nhận bản trên trang, có thể cũ hơn bảng đang xem: giữ bản mới hơn
+    const newest = pickNewerTrends(this.trends, latest);
+    const changed = newest?.updatedAt !== this.trends?.updatedAt;
+    if (latest) this.trends = newest;
     this.trendsRefreshing = false;
     redraw();
     if (!latest) showToast('Chưa tải được. Kiểm tra mạng rồi thử lại.');

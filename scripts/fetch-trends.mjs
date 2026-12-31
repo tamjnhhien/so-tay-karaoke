@@ -12,19 +12,13 @@ import {
   parseEntry,
   keepVietnamese,
 } from '../worker/trends-parser.mjs';
+import { KNOWN_ARTISTS } from '../worker/known-artists.mjs';
 
 export { parseEntry, keepVietnamese };
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FEED_URL = APPLE_TRENDS_URL;
 const MIN_ITEMS = 10;
-
-function catalogVietnameseArtists() {
-  const dir = path.join(ROOT, 'data', 'songs');
-  return ['vpop-moi', 'vpop-8x9x', 'rock-band'].flatMap((name) =>
-    JSON.parse(fs.readFileSync(path.join(dir, `${name}.json`), 'utf8')).flatMap((s) => s.caSi)
-  );
-}
 
 /** Chỉ ghi khi thứ hạng đổi hoặc sang ngày mới (giờ Việt Nam), để không triển khai lại vô ích. */
 export function hasNews(old, next) {
@@ -40,7 +34,7 @@ async function main() {
   const res = await fetch(FEED_URL, { signal: AbortSignal.timeout(20000) });
   if (!res.ok) throw new Error(`HTTP ${res.status} từ ${FEED_URL}`);
   const { feed } = await res.json();
-  const items = keepVietnamese((feed?.results || []).map(parseEntry), catalogVietnameseArtists());
+  const items = keepVietnamese((feed?.results || []).map(parseEntry), KNOWN_ARTISTS);
   if (items.length < MIN_ITEMS) {
     throw new Error(`Chỉ nhận ra ${items.length} bài, giữ nguyên bảng cũ để tránh ghi dữ liệu hỏng.`);
   }

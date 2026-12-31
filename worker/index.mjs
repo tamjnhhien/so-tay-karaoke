@@ -3,6 +3,7 @@
  * Chỉ nhận GET/OPTIONS, chỉ gọi đúng một địa chỉ Apple Music cố định, CORS cho GitHub Pages.
  */
 import { APPLE_TRENDS_URL, buildTrendsPayload } from './trends-parser.mjs';
+import { KNOWN_ARTISTS } from './known-artists.mjs';
 
 export const ALLOWED_ORIGIN = 'https://tamjnhhien.github.io';
 const CACHE_TTL_SECONDS = 600;
@@ -96,7 +97,10 @@ export async function handleTrendsRequest(
     );
   }
 
-  const payload = buildTrendsPayload(data.feed);
+  const payload = buildTrendsPayload(data.feed, KNOWN_ARTISTS);
+  if (payload.items.length === 0) {
+    return jsonResponse({ error: 'Không nhận ra bài hát Việt nào trong bảng.' }, { status: 502 });
+  }
   const response = jsonResponse(payload, {
     status: 200,
     cacheControl: `public, max-age=${CACHE_TTL_SECONDS}`,

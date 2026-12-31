@@ -1051,5 +1051,39 @@
     "diepKhuc": "Tình yêu đó em giữ trong tim mình",
     "goiY": "Hợp hát karaoke hoặc đệm piano cùng bạn bè 9x.",
     "doTinCay": "cao"
+  },
+  {
+    "id": "tinh-khuc-vang",
+    "ten": "Tình Khúc Vàng",
+    "tacGia": [
+      "Hoài An"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Đan Trường"
+    ],
+    "nam": 2001,
+    "loaiNam": "uoc-chung",
+    "theLoai": "vpop-8x9x",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "25-40",
+      "40-60"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Giai điệu nhẹ nhàng, dễ bắt nhịp",
+    "nhip": "cham",
+    "diepKhuc": "",
+    "goiY": "Hợp hát karaoke ôn lại ký ức cùng bạn bè 8x, 9x.",
+    "doTinCay": "cao"
   }
 ]

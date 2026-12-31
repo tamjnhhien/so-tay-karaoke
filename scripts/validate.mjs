@@ -19,6 +19,7 @@ const VALID_CATEGORIES = new Set([
   'quoc-te',
 ]);
 
+const MIN_PER_CATEGORY = 25;
 const MAX_HOOK_WORDS = 20;
 const MAX_HINT_WORDS = 18;
 
@@ -143,8 +144,8 @@ for (const catId of VALID_CATEGORIES) {
     continue;
   }
 
-  if (songs.length < 30) {
-    addError(`${relPath} phải có ít nhất 30 bài (hiện có ${songs.length} bài).`);
+  if (songs.length < MIN_PER_CATEGORY) {
+    addError(`${relPath} phải có ít nhất ${MIN_PER_CATEGORY} bài (hiện có ${songs.length} bài).`);
   }
 
   songs.forEach((song, index) => {

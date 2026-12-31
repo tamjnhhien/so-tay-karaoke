@@ -158,3 +158,14 @@ test('Khi mở lại trang, chọn bảng có updatedAt mới hơn giữa bản 
   assert.equal(loaded.items[0].ten, 'Bài Mới Từ Worker');
 });
 
+
+test('Worker: nhận ra ca sĩ Việt không dấu nhờ kho bài mẫu, và báo lỗi khi bảng không có nhạc Việt', async () => {
+  const call = (results) =>
+    handleTrendsRequest(new Request('https://worker.example/'), {
+      cache: null,
+      fetchImpl: async () => new Response(JSON.stringify({ feed: { updated: '2026-12-31T04:00:00Z', results } })),
+    });
+  const ok = await (await call([{ name: 'Exit Sign', artistName: 'HIEUTHUHAI' }, { name: 'APT.', artistName: 'Bruno Mars' }])).json();
+  assert.deepEqual(ok.items.map((x) => x.ten), ['Exit Sign']);
+  assert.equal((await call([{ name: 'APT.', artistName: 'Bruno Mars' }])).status, 502);
+});
