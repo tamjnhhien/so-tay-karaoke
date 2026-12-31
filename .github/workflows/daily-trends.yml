@@ -1,9 +1,10 @@
-name: Cập nhật bài hát thịnh hành hàng tuần
+name: Cập nhật bài hát thịnh hành hằng ngày
 
 on:
   schedule:
-    # 02:00 UTC thứ Hai hàng tuần (= 09:00 sáng giờ Việt Nam)
-    - cron: "0 2 * * 1"
+    # 04:37 và 16:37 giờ Việt Nam. Chạy hai lần vì GitHub có thể bỏ sót một lượt khi quá tải.
+    - cron: "37 21 * * *"
+    - cron: "37 9 * * *"
   workflow_dispatch:
 
 permissions:
@@ -37,7 +38,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if ! git diff --quiet data/trends.json; then
             git add data/trends.json
-            git commit -m "chore: cập nhật danh sách bài hát thịnh hành hàng tuần"
+            git commit -m "chore: cập nhật danh sách bài hát thịnh hành"
             git push
             # Commit bằng GITHUB_TOKEN không tự kích hoạt workflow khác, nên phải gọi triển khai
             gh workflow run deploy.yml --ref main

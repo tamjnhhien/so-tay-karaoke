@@ -13,7 +13,6 @@ const APP_SHELL_ASSETS = [
   './js/data.js',
   './js/firebase-config.js',
   './js/sync.js',
-  './js/trends-refresh.js',
   './js/ui.js',
   './js/features.js',
   './js/app.js',
@@ -117,18 +116,19 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Danh sách thịnh hành đổi hằng tuần: lấy từ mạng trước, mất mạng thì dùng bản đã lưu
+  // Danh sách thịnh hành đổi hằng ngày: lấy từ mạng trước, mất mạng thì dùng bản đã lưu
   if (url.pathname.endsWith('/data/trends.json')) {
     event.respondWith(
       fetch(request)
         .then((response) => {
           if (response.ok) {
             const clone = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+            caches.open(CACHE_NAME).then((cache) => cache.put(url.pathname, clone));
           }
           return response;
         })
-        .catch(() => caches.match(request))
+        // Bấm "Cập nhật bảng" (có tham số) thì phải báo lỗi mạng, không trả bản cũ như bản mới
+        .catch(() => (url.search ? Response.error() : caches.match(url.pathname)))
     );
     return;
   }

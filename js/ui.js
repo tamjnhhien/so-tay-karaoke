@@ -12,7 +12,6 @@ import {
   formatDateTimeVN,
   formatDateShortVN,
   getCategoryCssVar,
-  GITHUB_REPO,
 } from './constants.js';
 import { buildExternalSearchLinks, getEffectiveHook } from './data.js';
 
@@ -1575,19 +1574,11 @@ export function renderTrendsView({ container, trends, loading, refreshing, findI
         [svgIcon('refresh', 16), refreshing ? 'Đang cập nhật…' : 'Cập nhật bảng']
       ),
     ]),
-    refreshing
-      ? el('p', {
-          className: 'muted',
-          role: 'status',
-          style: { margin: '4px 0 0' },
-          text: 'GitHub đang lấy bảng mới, thường mất dưới 1 phút. Bạn vẫn dùng các tab khác được.',
-        })
-      : null,
     items.length > 0
       ? el('p', {
           className: 'muted',
           style: { margin: '4px 0 0' },
-          text: `Nhạc Việt được nghe nhiều trên Apple Music Việt Nam • Cập nhật ${formatDateShortVN(trends.updatedAt)}`,
+          text: `Nhạc Việt được nghe nhiều trên Apple Music Việt Nam • Tự cập nhật mỗi ngày, lần gần nhất ${formatDateShortVN(trends.updatedAt)}`,
         })
       : null,
   ]);
@@ -1998,70 +1989,79 @@ function statCard(value, label) {
  * Render màn hình Cài đặt: Đồng bộ Firebase, Sao lưu/Nhập JSON, Bài riêng, Giao diện.
  */
 /**
- * Hộp nhập mã GitHub để nút "Cập nhật bảng" chạy được workflow.
+ * Màn hình điền câu dễ nhớ cho nhiều bài liền nhau. Tự lưu từng ô vào ghi chú riêng.
  */
-export function openGithubTokenModal({ message = '', onSave }) {
-  const input = el('input', {
-    type: 'password',
-    className: 'input',
-    placeholder: 'github_pat_…',
-    autocomplete: 'off',
-    autocapitalize: 'off',
-    spellcheck: 'false',
-  });
-  const error = el('p', { className: 'form-error', role: 'alert', text: message, hidden: !message });
-  const link = (href, text) => el('a', { href, target: '_blank', rel: 'noopener noreferrer', text });
-
-  openModal({
-    title: 'Cho phép cập nhật từ trang này',
-    bodyNodes: [
-      el('p', {
-        style: { margin: 0 },
-        text: 'GitHub chỉ cho chủ repo chạy workflow, nên cần một mã riêng. Bạn chỉ phải làm một lần trên mỗi máy.',
-      }),
-      el('ol', { className: 'token-steps' }, [
-        el('li', {}, [link('https://github.com/settings/personal-access-tokens/new', 'Mở trang tạo mã GitHub'), '.']),
-        el('li', { text: `Repository access: chọn Only select repositories, rồi chọn ${GITHUB_REPO.split('/')[1]}.` }),
-        el('li', { text: 'Permissions → Repository permissions → Actions: chọn Read and write.' }),
-        el('li', { text: 'Bấm Generate token, sao chép mã và dán vào đây.' }),
-      ]),
-      formField('Mã GitHub', input),
-      error,
+export function renderHookFillView({ container, songs, noteDrafts, handlers }) {
+  clearNode(container);
+  container.appendChild(
+    el('header', { className: 'trend-head' }, [
+      el('h1', { className: 'section-title', style: { margin: 0 }, text: 'Điền câu dễ nhớ' }),
       el('p', {
         className: 'muted',
-        style: { margin: 0 },
-        text: 'Mã chỉ lưu trên máy này, không đồng bộ và không nằm trong tệp sao lưu. Đừng chọn quyền nào khác.',
+        style: { margin: '4px 0 0' },
+        text:
+          songs.length > 0
+            ? `${songs.length} bài còn trống. Gõ vài chữ đủ để bạn nhớ giai điệu rồi nhấn Enter để sang bài tiếp. Câu bạn gõ là ghi chú riêng, tự lưu và đồng bộ.`
+            : 'Tất cả bài đều đã có câu dễ nhớ.',
       }),
-      el('p', { style: { margin: 0 } }, [
-        'Không muốn tạo mã? ',
-        link(`https://github.com/${GITHUB_REPO}/actions/workflows/weekly-trends.yml`, 'Mở GitHub và bấm Run workflow'),
-        '.',
-      ]),
-    ],
-    actions: [
-      { label: 'Đóng', variant: 'subtle' },
-      {
-        label: 'Lưu và cập nhật',
-        variant: 'primary',
-        onClick: () => {
-          const token = input.value.trim();
-          if (!/^(github_pat_|ghp_)\w{20,}$/.test(token)) {
-            error.textContent = 'Mã chưa đúng. Mã GitHub bắt đầu bằng github_pat_.';
-            error.hidden = false;
-            return true;
-          }
-          onSave(token);
-          return false;
-        },
+    ])
+  );
+
+  const list = el('ul', { className: 'hook-list' });
+  for (const song of songs) {
+    const status = el('span', { className: 'hook-status', role: 'status' });
+    const input = el('input', {
+      type: 'text',
+      className: 'input',
+      maxlength: '120',
+      placeholder: 'Câu dễ nhớ của bạn',
+      'aria-label': `Câu dễ nhớ của bài ${song.ten}`,
+      value: noteDrafts.get(song.id)?.diepKhuc ?? '',
+      onInput: (e) => {
+        status.textContent = '';
+        handlers.onNoteDraft(song.id, 'diepKhuc', e.target.value);
       },
-    ],
-  });
+      onChange: async () => {
+        await handlers.onSaveHook(song.id);
+        status.textContent = input.value.trim() ? 'Đã lưu' : '';
+      },
+      onKeydown: (e) => {
+        if (e.key !== 'Enter' || e.isComposing) return;
+        e.preventDefault();
+        const inputs = [...list.querySelectorAll('input')];
+        const next = inputs[inputs.indexOf(input) + 1];
+        if (next) next.focus();
+        else input.blur();
+      },
+    });
+    list.appendChild(
+      el('li', { className: 'hook-row' }, [
+        el('div', { className: 'hook-row-head' }, [
+          el('div', { className: 'setlist-item-main' }, [
+            el('div', { className: 'song-title trend-title', text: song.ten }),
+            el('div', { className: 'muted', text: (song.caSi || []).join(', ') }),
+          ]),
+          status,
+          el('a', {
+            href: buildExternalSearchLinks(song).lyrics,
+            target: '_blank',
+            rel: 'noopener noreferrer',
+            className: 'btn btn--sm btn--subtle',
+            'aria-label': `Tìm lời bài ${song.ten}`,
+            text: 'Tìm lời',
+          }),
+        ]),
+        input,
+      ])
+    );
+  }
+  container.appendChild(list);
 }
 
 export function renderSettingsView({
   container,
   theme,
-  hasGithubToken,
+  missingHookCount,
   syncInfo,
   backups,
   handlers,
@@ -2202,17 +2202,6 @@ export function renderSettingsView({
   container.appendChild(
     el('section', { className: 'card stack-md' }, [
       el('h2', { className: 'section-title', style: { marginTop: 0 }, text: 'Hiển thị & Quản lý' }),
-      hasGithubToken
-        ? el('div', { className: 'history-item' }, [
-            el('span', { text: 'Máy này đang lưu mã GitHub để cập nhật bảng thịnh hành.' }),
-            el('button', {
-              type: 'button',
-              className: 'btn btn--sm btn--subtle',
-              text: 'Xóa mã',
-              onClick: () => handlers.onRemoveGithubToken(),
-            }),
-          ])
-        : null,
       el('div', { className: 'row-wrap' }, [
         el('button', {
           type: 'button',
@@ -2231,6 +2220,13 @@ export function renderSettingsView({
           className: 'btn btn--subtle',
           text: 'Quản lý bài tự thêm',
         }),
+        missingHookCount > 0
+          ? el('a', {
+              href: '#/dien-cau-de-nho',
+              className: 'btn btn--subtle',
+              text: `Điền câu dễ nhớ (${missingHookCount} bài còn trống)`,
+            })
+          : null,
         el('a', {
           href: '#/danh-sach',
           className: 'btn btn--subtle',

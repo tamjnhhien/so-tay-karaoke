@@ -36,9 +36,11 @@ export async function loadBuiltInCatalog() {
 /**
  * Bảng thịnh hành tải riêng, để mạng yếu không làm chậm việc mở danh sách bài.
  */
-export async function loadTrends() {
+export async function loadTrends({ fresh = false } = {}) {
   try {
-    const res = await fetch('./data/trends.json');
+    const res = await (fresh
+      ? fetch(`./data/trends.json?t=${Date.now()}`, { cache: 'no-store' })
+      : fetch('./data/trends.json'));
     return res.ok ? await res.json() : null;
   } catch {
     return null;

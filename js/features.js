@@ -1,4 +1,3 @@
-import { refreshTrends } from './trends-refresh.js';
 import {
   NOT_FOR_ME_REASONS,
   SONG_NOTE_FIELDS,
@@ -14,6 +13,7 @@ import {
   suggestSongs,
   computeStats,
   loadTrends,
+  getEffectiveHook,
   findTrendInBook,
 } from './data.js';
 import {
@@ -28,7 +28,7 @@ import {
   renderStageMode,
   renderSuggestView,
   renderTrendsView,
-  openGithubTokenModal,
+  renderHookFillView,
   renderCustomSongsView,
   renderStatsView,
   renderSettingsView,
@@ -140,6 +140,7 @@ export class KaraokeController {
     if (parts[0] === 'goi-y') return { tab: 'suggest', param: null };
     if (parts[0] === 'bai-cua-toi') return { tab: 'custom', param: null };
     if (parts[0] === 'thong-ke') return { tab: 'stats', param: null };
+    if (parts[0] === 'dien-cau-de-nho') return { tab: 'hooks', param: null };
     if (parts[0] === 'cai-dat') return { tab: 'settings', param: null };
     return { tab: 'songs', param: null };
   }
@@ -363,6 +364,21 @@ export class KaraokeController {
       return;
     }
 
+    if (this.route.tab === 'hooks') {
+      renderHookFillView({
+        container: main,
+        songs: this.songsMissingHook(),
+        noteDrafts: this.noteDrafts,
+        handlers: {
+          onNoteDraft: (songId, field, value) => {
+            this.noteDrafts.set(songId, { ...this.noteDrafts.get(songId), [field]: value });
+          },
+          onSaveHook: (songId) => this.saveSongNote(songId, { silent: true }),
+        },
+      });
+      return;
+    }
+
     if (this.route.tab === 'trends') {
       if (!this.trends && !this.trendsLoading) {
         this.trendsLoading = true;
@@ -433,7 +449,7 @@ export class KaraokeController {
       const backups = await this.store.listBackups();
       renderSettingsView({
         container: main,
-        hasGithubToken: Boolean(await this.store.getMeta('githubToken')),
+        missingHookCount: this.songsMissingHook().length,
         theme: this.theme,
         syncInfo: this.syncManager.getUiInfo(),
         backups,
@@ -449,11 +465,6 @@ export class KaraokeController {
               showToast('Không tự sao chép được, bạn hãy bôi đen UID để sao chép.');
             }
           },
-          onRemoveGithubToken: async () => {
-            await this.store.setMeta('githubToken', null);
-            this.render();
-            showToast('Đã xóa mã GitHub khỏi máy này.');
-          },
           onRestoreBackup: (backup) => this.restoreBackup(backup),
           onExportJson: () => this.exportJsonFile(),
           onImportFileSelected: (file) => this.handleImportFile(file),
@@ -464,6 +475,16 @@ export class KaraokeController {
         },
       });
     }
+  }
+
+  /** Bài chưa có câu dễ nhớ, xếp theo ca sĩ để điền liền mạch. */
+  songsMissingHook() {
+    return this.allSongs
+      .filter((s) => !getEffectiveHook(s, this.notesMap.get(s.id)))
+      .sort(
+        (a, b) =>
+          (a.caSi?.[0] || '').localeCompare(b.caSi?.[0] || '', 'vi') || a.ten.localeCompare(b.ten, 'vi')
+      );
   }
 
   renderTrends(main) {
@@ -482,44 +503,23 @@ export class KaraokeController {
   }
 
   /**
-   * Nút "Cập nhật bảng": chạy workflow trên GitHub bằng mã đã lưu trên máy này.
+   * Nút "Cập nhật bảng": tải lại bảng mới nhất mà workflow hằng ngày đã lấy về.
    */
   async refreshTrendsNow() {
     if (this.trendsRefreshing) return;
-    const token = await this.store.getMeta('githubToken');
-    if (!token) {
-      this.askGithubToken();
-      return;
-    }
     const redraw = () => {
       if (this.route.tab === 'trends') this.renderTrends(document.getElementById('main-content'));
     };
     this.trendsRefreshing = true;
     redraw();
-    try {
-      this.trends = await refreshTrends(token);
-      showToast('Đã cập nhật bảng thịnh hành.');
-    } catch (err) {
-      if (err.badToken) {
-        await this.store.setMeta('githubToken', null);
-        this.askGithubToken(err.message);
-      } else {
-        showToast(err.message || 'Chưa cập nhật được bảng thịnh hành.');
-      }
-    } finally {
-      this.trendsRefreshing = false;
-      redraw();
-    }
-  }
-
-  askGithubToken(message = '') {
-    openGithubTokenModal({
-      message,
-      onSave: async (token) => {
-        await this.store.setMeta('githubToken', token);
-        this.refreshTrendsNow();
-      },
-    });
+    const latest = await loadTrends({ fresh: true });
+    const changed = latest && latest.updatedAt !== this.trends?.updatedAt;
+    if (latest) this.trends = latest;
+    this.trendsRefreshing = false;
+    redraw();
+    if (!latest) showToast('Chưa tải được. Kiểm tra mạng rồi thử lại.');
+    else if (changed) showToast('Đã có bảng thịnh hành mới.');
+    else showToast('Bạn đang xem bảng mới nhất.');
   }
 
   showDuplicateWarning(main) {
@@ -629,7 +629,7 @@ export class KaraokeController {
   /**
    * Chỉ ghi những ô người dùng thực sự sửa, để không đè ô vừa được máy khác cập nhật.
    */
-  async saveSongNote(songId) {
+  async saveSongNote(songId, { silent = false } = {}) {
     const draft = this.noteDrafts.get(songId) || {};
     const stored = await this.store.getRecord('songNotes', songId);
     const existing = stored && stored.daXoa !== true ? stored : {};
@@ -649,8 +649,9 @@ export class KaraokeController {
     await this.store.putRecord('songNotes', next, { enqueue: true });
     this.noteDrafts.delete(songId);
     await this.reloadFromStore();
-    this.render();
     this.syncManager.schedulePush();
+    if (silent) return;
+    this.render();
     showToast('Đã lưu ghi chú riêng của bạn.');
   }
 

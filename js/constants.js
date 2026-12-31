@@ -146,8 +146,6 @@ export function formatDateShortVN(iso) {
   });
 }
 
-export const GITHUB_REPO = 'tamjnhhien/so-tay-karaoke';
-
 export function getCategoryCssVar(catId) {
   return `var(--cat-${catId}, var(--accent))`;
 }

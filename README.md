@@ -134,13 +134,6 @@ Bạn **không** cần thẻ tín dụng hay nâng cấp gói Blaze. Chỉ dùng
 
 ---
 
-## Nút "Cập nhật bảng" ở tab Thịnh hành
+## Bảng thịnh hành
 
-Nút này chạy workflow `weekly-trends.yml` ngay từ trang web. GitHub yêu cầu một mã riêng, nhập một lần trên mỗi máy:
-
-1. Mở https://github.com/settings/personal-access-tokens/new
-2. **Repository access** → **Only select repositories** → chọn `so-tay-karaoke`.
-3. **Permissions** → **Repository permissions** → **Actions** → **Read and write**. Không chọn quyền nào khác.
-4. Bấm **Generate token**, sao chép mã rồi dán vào hộp hiện ra khi bấm **Cập nhật bảng**.
-
-Mã chỉ lưu trong IndexedDB của máy đó, không đồng bộ, không nằm trong tệp sao lưu. Xóa mã trong **Cài đặt**, hoặc thu hồi trên GitHub nếu mất máy.
+Workflow `daily-trends.yml` lấy bảng nghe nhiều của Apple Music Việt Nam hai lần mỗi ngày (khoảng 04:37 và 16:37 giờ Việt Nam; GitHub có thể chạy trễ) rồi triển khai lại trang. Nút **Cập nhật bảng** chỉ tải lại bảng mới nhất đã có trên trang, không cần đăng nhập hay mã GitHub.

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseEntry, keepVietnamese } from '../scripts/fetch-trends.mjs';
+import { parseEntry, keepVietnamese, hasNews } from '../scripts/fetch-trends.mjs';
 import { findTrendInBook } from '../js/data.js';
 
 test('Tách ca sĩ góp giọng khỏi tên bài', () => {
@@ -26,4 +26,11 @@ test('Trùng tên nhưng khác ca sĩ thì không coi là đã có trong sổ', 
   const songs = [{ id: 'a', ten: 'Quê Hương', caSi: ['Cẩm Ly'], tacGia: [] }];
   assert.equal(findTrendInBook(songs, { ten: 'Quê hương', caSi: ['Người Khác'] }), null);
   assert.equal(findTrendInBook(songs, { ten: 'quê hương', caSi: ['cẩm ly'] }).id, 'a');
+});
+
+test('Chỉ ghi lại bảng khi đổi thứ hạng hoặc sang ngày mới giờ Việt Nam', () => {
+  const at = (updatedAt, ...items) => ({ updatedAt, items });
+  assert.equal(hasNews(at('2026-12-31T03:00:00Z', 1), at('2026-12-31T09:37:00Z', 1)), false);
+  assert.equal(hasNews(at('2026-12-31T03:00:00Z', 1), at('2026-12-31T09:37:00Z', 2)), true);
+  assert.equal(hasNews(at('2026-12-31T09:37:00Z', 1), at('2026-12-31T21:37:00Z', 1)), true);
 });

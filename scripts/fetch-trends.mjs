@@ -52,6 +52,16 @@ function catalogVietnameseArtists() {
   );
 }
 
+/** Chỉ ghi khi thứ hạng đổi hoặc sang ngày mới (giờ Việt Nam), để không triển khai lại vô ích. */
+export function hasNews(old, next) {
+  const day = (iso) => new Date(Date.parse(iso) + 7 * 3600 * 1000).toISOString().slice(0, 10);
+  return (
+    !old.updatedAt ||
+    day(old.updatedAt) !== day(next.updatedAt) ||
+    JSON.stringify(old.items) !== JSON.stringify(next.items)
+  );
+}
+
 async function main() {
   const res = await fetch(FEED_URL, { signal: AbortSignal.timeout(20000) });
   if (!res.ok) throw new Error(`HTTP ${res.status} từ ${FEED_URL}`);
@@ -65,7 +75,13 @@ async function main() {
     source: 'Apple Music Việt Nam, bài hát nghe nhiều nhất',
     items: items.slice(0, 50),
   };
-  fs.writeFileSync(path.join(ROOT, 'data', 'trends.json'), `${JSON.stringify(out, null, 2)}\n`);
+  const file = path.join(ROOT, 'data', 'trends.json');
+  const old = JSON.parse(fs.readFileSync(file, 'utf8'));
+  if (!hasNews(old, out)) {
+    console.log('Bảng không đổi trong ngày, không ghi lại.');
+    return;
+  }
+  fs.writeFileSync(file, `${JSON.stringify(out, null, 2)}\n`);
   console.log(`Đã cập nhật ${out.items.length} bài thịnh hành vào data/trends.json.`);
 }
 
