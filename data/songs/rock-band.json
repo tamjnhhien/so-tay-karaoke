@@ -586,7 +586,8 @@
     "nhip": "nhanh",
     "diepKhuc": "",
     "goiY": "Hợp tụ tập bạn bè, liên hoan nhẹ nhàng vui vẻ.",
-    "doTinCay": "trung-binh"
+    "doTinCay": "trung-binh",
+    "goiNho": "Nhịp pop sôi động, điệp khúc kể thú vui ngồi trà đá phố phường Hà Nội."
   },
   {
     "id": "ra-khoi",
@@ -620,7 +621,8 @@
     "nhip": "nhanh",
     "diepKhuc": "",
     "goiY": "Hợp hát khí thế cùng nhóm bạn thích rock.",
-    "doTinCay": "trung-binh"
+    "doTinCay": "trung-binh",
+    "goiNho": "Rock khỏe khoắn hào hùng, điệp khúc thúc giục vượt sóng gió tiến ra biển lớn."
   },
   {
     "id": "ngon-lua-cao-nguyen",
@@ -1005,7 +1007,8 @@
     "nhip": "cham",
     "diepKhuc": "",
     "goiY": "Hợp hát acoustic nhẹ nhàng cuối tuần.",
-    "doTinCay": "trung-binh"
+    "doTinCay": "trung-binh",
+    "goiNho": "Pop-rock nhẹ êm dịu, điệp khúc gợi cảm giác bình yên đứng ngắm phố từ ban công."
   },
   {
     "id": "ngay-mai-se-khac",

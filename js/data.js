@@ -93,13 +93,32 @@ export function combineCatalog(builtInSongs, customSongs) {
 }
 
 /**
- * Lấy câu điệp khúc hiệu lực (ưu tiên ghi chú riêng của người dùng).
+ * Lấy câu điệp khúc hiệu lực (chỉ tính ghi chú riêng hoặc diepKhuc; không tính goiNho).
  */
 export function getEffectiveHook(song, note) {
   if (note && note.daXoa !== true && typeof note.diepKhuc === 'string' && note.diepKhuc.trim()) {
     return note.diepKhuc.trim();
   }
   return (song.diepKhuc || '').trim();
+}
+
+/**
+ * Thứ tự ưu tiên dòng hiển thị dưới tên bài:
+ * 1) câu người dùng tự ghi (note.diepKhuc)
+ * 2) diepKhuc trong dữ liệu mẫu
+ * 3) goiNho (mô tả gợi nhớ, không phải lời hát)
+ */
+export function getDisplayLine(song, note) {
+  if (note && note.daXoa !== true && typeof note.diepKhuc === 'string' && note.diepKhuc.trim()) {
+    return { text: note.diepKhuc.trim(), kind: 'user' };
+  }
+  if (typeof song.diepKhuc === 'string' && song.diepKhuc.trim()) {
+    return { text: song.diepKhuc.trim(), kind: 'lyric' };
+  }
+  if (typeof song.goiNho === 'string' && song.goiNho.trim()) {
+    return { text: song.goiNho.trim(), kind: 'hint' };
+  }
+  return { text: '', kind: 'empty' };
 }
 
 /**
@@ -132,8 +151,10 @@ export function filterAndSortSongs(songs, { filters, scoresMap, notesMap }) {
     if (filters.kieuHat && song.kieuHat !== filters.kieuHat) continue;
     if (filters.doKho && Number(song.doKho) !== Number(filters.doKho)) continue;
 
+    const hook = getEffectiveHook(song, note);
+    const displayLine = getDisplayLine(song, note);
+
     if (q) {
-      const hook = getEffectiveHook(song, note);
       const haystack = normalizeVietnamese(
         [
           song.ten,
@@ -142,6 +163,7 @@ export function filterAndSortSongs(songs, { filters, scoresMap, notesMap }) {
           ...(song.caSi || []),
           hook,
           song.diepKhuc || '',
+          song.goiNho || '',
         ].join(' ')
       );
       if (!haystack.includes(q)) continue;
@@ -151,7 +173,8 @@ export function filterAndSortSongs(songs, { filters, scoresMap, notesMap }) {
       song,
       scoreInfo,
       note,
-      hook: getEffectiveHook(song, note),
+      hook,
+      displayLine,
       isNegative,
     });
   }

@@ -521,7 +521,8 @@
     "nhip": "cham",
     "diepKhuc": "",
     "goiY": "Hợp hát với tiếng piano trong buổi tối yên tĩnh.",
-    "doTinCay": "trung-binh"
+    "doTinCay": "trung-binh",
+    "goiNho": "Tình khúc chậm sâu lắng, điệp khúc trầm buồn gợi nỗi cô đơn đêm vắng."
   },
   {
     "id": "em-oi-ha-noi-pho",
@@ -1074,7 +1075,8 @@
     "nhip": "vua",
     "diepKhuc": "",
     "goiY": "Hợp hát trong không gian tiệc cưới ấm cúng hoặc đệm piano.",
-    "doTinCay": "trung-binh"
+    "doTinCay": "trung-binh",
+    "goiNho": "Giai điệu nhẹ nhàng trong sáng, điệp khúc diễn tả bước chân đôi lứa êm đềm."
   },
   {
     "id": "co-nhung-niem-rieng",

@@ -306,7 +306,8 @@
     "nhip": "cham",
     "diepKhuc": "",
     "goiY": "Hợp phòng karaoke cho người yêu nhạc Trương Học Hữu.",
-    "doTinCay": "trung-binh"
+    "doTinCay": "trung-binh",
+    "goiNho": "Bản nhạc Hoa quen thuộc, điệp khúc da diết nói nỗi đau lúc chia tay."
   },
   {
     "id": "tinh-nhu-la-bay-xa",
@@ -371,7 +372,8 @@
     "nhip": "vua",
     "diepKhuc": "",
     "goiY": "Hợp hát cùng nhóm bạn thân trong quán karaoke.",
-    "doTinCay": "thap"
+    "doTinCay": "thap",
+    "goiNho": "Nhịp vừa trầm ấm, điệp khúc tự sự trách móc nhẹ về mối tình đã qua."
   },
   {
     "id": "cuoc-tinh-trong-con-mua",
@@ -475,7 +477,8 @@
     "nhip": "cham",
     "diepKhuc": "",
     "goiY": "Hợp hát phòng trà hoặc karaoke cùng người yêu nhạc phim cổ trang.",
-    "doTinCay": "trung-binh"
+    "doTinCay": "trung-binh",
+    "goiNho": "Giai điệu phim Tây Du Ký êm dịu, ngân dài nỗi vương vấn tình cảm."
   },
   {
     "id": "mong-uyen-uong-ho-diep",
@@ -512,7 +515,8 @@
     "nhip": "vua",
     "diepKhuc": "",
     "goiY": "Rất vui khi hát karaoke cùng thế hệ lớn lên với phim Bao Thanh Thiên.",
-    "doTinCay": "trung-binh"
+    "doTinCay": "trung-binh",
+    "goiNho": "Nhạc phim Bao Thanh Thiên quen tai, điệp khúc trầm bổng triết lý chuyện nhân duyên."
   },
   {
     "id": "tinh-dau-chua-nguoi",
@@ -681,7 +685,8 @@
     "nhip": "cham",
     "diepKhuc": "",
     "goiY": "Rất hợp đệm piano hoặc hát trong tiệc cưới lãng mạn.",
-    "doTinCay": "cao"
+    "doTinCay": "cao",
+    "goiNho": "Điệp khúc piano ngọt ngào, lời hứa hóa thiên sứ bảo vệ người mình thương."
   },
   {
     "id": "thien-dang-ai-an",

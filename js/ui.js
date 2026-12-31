@@ -13,7 +13,7 @@ import {
   formatDateShortVN,
   getCategoryCssVar,
 } from './constants.js';
-import { buildExternalSearchLinks, getEffectiveHook } from './data.js';
+import { buildExternalSearchLinks, getEffectiveHook, getDisplayLine } from './data.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -359,7 +359,8 @@ function renderVoteControl({ song, scoreInfo, onIncrement, onDecrement }) {
  * Render một dòng bài hát chuẩn Apple Music / Spotify với thumbnail thể loại + nút Like/Dislike nhỏ gọn.
  */
 export function renderSongRow({ item, categoriesMap, selectedSongId, onSelect, onIncrement, onDecrement }) {
-  const { song, scoreInfo, hook, isNegative } = item;
+  const { song, scoreInfo, note, isNegative } = item;
+  const line = item.displayLine || getDisplayLine(song, note);
   const cat = categoriesMap.get(song.theLoai);
   const catColor = getCategoryCssVar(song.theLoai);
 
@@ -367,6 +368,17 @@ export function renderSongRow({ item, categoriesMap, selectedSongId, onSelect, o
   if (song.nam) metaParts.push(String(song.nam));
   if (cat) metaParts.push(cat.tenNgan || cat.ten);
   metaParts.push(`Khó ${song.doKho || 2}/5`);
+
+  const lineNode =
+    line.kind === 'hint'
+      ? el('div', { className: 'song-hint' }, [
+          el('span', { className: 'hint-label', text: 'Gợi nhớ: ' }),
+          line.text,
+        ])
+      : el('div', {
+          className: line.text ? 'song-hook' : 'song-hook song-hook--empty',
+          text: line.text || 'Chạm để thêm câu dễ nhớ',
+        });
 
   return el(
     'article',
@@ -424,10 +436,7 @@ export function renderSongRow({ item, categoriesMap, selectedSongId, onSelect, o
               : null,
             song.isCustom ? el('span', { className: 'badge badge--accent', text: 'Riêng' }) : null,
           ]),
-          el('div', {
-            className: hook ? 'song-hook' : 'song-hook song-hook--empty',
-            text: hook || 'Chạm để thêm câu dễ nhớ',
-          }),
+          lineNode,
           el('div', {
             className: 'song-meta',
             text: metaParts.join(' • '),
@@ -923,7 +932,7 @@ export function renderSongDetailCard({
 }) {
   const cat = categoriesMap.get(song.theLoai);
   const activeNote = note && note.daXoa !== true ? note : {};
-  const effectiveHook = getEffectiveHook(song, note);
+  const displayLine = getDisplayLine(song, note);
   const links = buildExternalSearchLinks(song);
   const currentYear = new Date().getFullYear();
   const ageText =
@@ -1078,10 +1087,15 @@ export function renderSongDetailCard({
           ]),
         ]),
 
-        el('p', {
-          className: 'detail-hook',
-          text: effectiveHook ? `“${effectiveHook}”` : 'Chưa có câu điệp khúc dễ nhớ',
-        }),
+        displayLine.kind === 'hint'
+          ? el('p', { className: 'detail-hint' }, [
+              el('span', { className: 'hint-label', text: 'Gợi nhớ: ' }),
+              displayLine.text,
+            ])
+          : el('p', {
+              className: 'detail-hook',
+              text: displayLine.text ? `“${displayLine.text}”` : 'Chưa có câu điệp khúc dễ nhớ',
+            }),
         el('div', { className: 'muted', text: ageText }),
 
         el('div', { className: 'detail-actions-row' }, [
@@ -2040,6 +2054,12 @@ export function renderHookFillView({ container, songs, noteDrafts, handlers }) {
           el('div', { className: 'setlist-item-main' }, [
             el('div', { className: 'song-title trend-title', text: song.ten }),
             el('div', { className: 'muted', text: (song.caSi || []).join(', ') }),
+            song.goiNho
+              ? el('div', { className: 'song-hint hook-fill-hint' }, [
+                  el('span', { className: 'hint-label', text: 'Gợi nhớ: ' }),
+                  song.goiNho,
+                ])
+              : null,
           ]),
           status,
           el('a', {

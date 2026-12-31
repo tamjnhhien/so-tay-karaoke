@@ -7,7 +7,7 @@ import {
   mergeAllData,
   validateImportPayload,
 } from '../js/merge.js';
-import { filterAndSortSongs, suggestSongs } from '../js/data.js';
+import { filterAndSortSongs, suggestSongs, getDisplayLine, getEffectiveHook } from '../js/data.js';
 
 describe('Tính điểm từ nhật ký sự kiện và tìm kiếm/lọc', () => {
   it('tính đúng điểm cho chuỗi cong, tru, dat-diem theo thứ tự thoiGian và eventId', () => {
@@ -114,5 +114,53 @@ describe('Tính điểm từ nhật ký sự kiện và tìm kiếm/lọc', () =
       notesMap,
     });
     assert.equal(suggested.some((x) => x.song.id === 'duong-den-ngay-vinh-quang'), false);
+  });
+
+  it('Thứ tự ưu tiên câu hiển thị: ghi chú riêng > diepKhuc > goiNho; goiNho không tính là đã điền', () => {
+    const song = {
+      id: 's1',
+      diepKhuc: 'Câu mẫu',
+      goiNho: 'Điệp khúc lên cao dần về nỗi nhớ',
+    };
+    const userNote = { songId: 's1', diepKhuc: 'Câu tự ghi', daXoa: false };
+    assert.deepEqual(getDisplayLine(song, userNote), { text: 'Câu tự ghi', kind: 'user' });
+    assert.deepEqual(getDisplayLine(song, null), { text: 'Câu mẫu', kind: 'lyric' });
+
+    const songOnlyHint = { id: 's2', diepKhuc: '', goiNho: 'Điệp khúc lên cao dần về nỗi nhớ' };
+    assert.deepEqual(getDisplayLine(songOnlyHint, null), {
+      text: 'Điệp khúc lên cao dần về nỗi nhớ',
+      kind: 'hint',
+    });
+    assert.equal(getEffectiveHook(songOnlyHint, null), '');
+
+    const songEmpty = { id: 's3', diepKhuc: '' };
+    assert.deepEqual(getDisplayLine(songEmpty, null), { text: '', kind: 'empty' });
+  });
+
+  it('Tìm kiếm không dấu tìm được cả trong trường goiNho', () => {
+    const songs = [
+      {
+        id: 'khoa-ly-biet',
+        ten: 'Khóa Ly Biệt',
+        tacGia: ['Đông Thiên Đức'],
+        caSi: ['Anh Tú'],
+        theLoai: 'top-hit',
+        dip: ['karaoke'],
+        tamTrang: ['buon'],
+        doTuoi: ['25-40'],
+        kieuHat: 'nam',
+        doKho: 3,
+        diepKhuc: '',
+        goiNho: 'Ballad cao trào mạnh, điệp khúc lên nốt cao xé lòng về nỗi đau chia ly.',
+      },
+    ];
+    const found = filterAndSortSongs(songs, {
+      filters: { query: 'not cao xe long', sort: 'ten', hideNegative: false },
+      scoresMap: new Map(),
+      notesMap: new Map(),
+    });
+    assert.equal(found.length, 1);
+    assert.equal(found[0].song.id, 'khoa-ly-biet');
+    assert.equal(found[0].displayLine.kind, 'hint');
   });
 });

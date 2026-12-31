@@ -20,6 +20,7 @@ const VALID_CATEGORIES = new Set([
 ]);
 
 const MAX_HOOK_WORDS = 20;
+const MAX_HINT_WORDS = 18;
 
 const VALID_OCCASIONS = new Set([
   'dam-cuoi',
@@ -281,6 +282,15 @@ for (const catId of VALID_CATEGORIES) {
       addError(`${prefix}: diepKhuc phải là chuỗi (có thể rỗng "").`);
     } else if (countWords(song.diepKhuc) > MAX_HOOK_WORDS) {
       addError(`${prefix}: diepKhuc vượt quá ${MAX_HOOK_WORDS} từ (${countWords(song.diepKhuc)} từ): "${song.diepKhuc}".`);
+    }
+
+    // goiNho (tùy chọn)
+    if ('goiNho' in song && song.goiNho !== undefined) {
+      if (typeof song.goiNho !== 'string' || !song.goiNho.trim()) {
+        addError(`${prefix}: goiNho nếu có phải là chuỗi không rỗng.`);
+      } else if (countWords(song.goiNho) > MAX_HINT_WORDS) {
+        addError(`${prefix}: goiNho vượt quá ${MAX_HINT_WORDS} từ (${countWords(song.goiNho)} từ): "${song.goiNho}".`);
+      }
     }
 
     // goiY
