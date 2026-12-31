@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T10:22:50.000Z",
+  "updatedAt": "2026-12-31T03:02:59.000Z",
   "source": "Apple Music Việt Nam, bài hát nghe nhiều nhất",
   "items": [
     {
@@ -19,6 +19,14 @@
       "nam": 2026
     },
     {
+      "ten": "để dành cho em",
+      "caSi": [
+        "Dangrangto",
+        "DONAL"
+      ],
+      "nam": 2026
+    },
+    {
       "ten": "hoá ra…",
       "caSi": [
         "GREY D"
@@ -34,10 +42,9 @@
       "nam": 2026
     },
     {
-      "ten": "để dành cho em",
+      "ten": "PHẢI LỚN RỒI",
       "caSi": [
-        "Dangrangto",
-        "DONAL"
+        "Orange"
       ],
       "nam": 2026
     },
@@ -46,13 +53,6 @@
       "caSi": [
         "The Masked Singer",
         "MAD LONG"
-      ],
-      "nam": 2026
-    },
-    {
-      "ten": "PHẢI LỚN RỒI",
-      "caSi": [
-        "Orange"
       ],
       "nam": 2026
     },
@@ -77,6 +77,14 @@
       "nam": 2026
     },
     {
+      "ten": "khán đài không anh",
+      "caSi": [
+        "Mer",
+        "Bích Phương"
+      ],
+      "nam": 2026
+    },
+    {
       "ten": "Người Im Lặng Gặp Người Hay Nói",
       "caSi": [
         "HIEUTHUHAI"
@@ -92,11 +100,11 @@
       "nam": 2026
     },
     {
-      "ten": "DANCING IN THE DARK",
+      "ten": "Không Thể Say",
       "caSi": [
-        "SOOBIN"
+        "HIEUTHUHAI"
       ],
-      "nam": 2024
+      "nam": 2023
     },
     {
       "ten": "chờ chút...",
@@ -107,11 +115,11 @@
       "nam": 2026
     },
     {
-      "ten": "Không Thể Say",
+      "ten": "DANCING IN THE DARK",
       "caSi": [
-        "HIEUTHUHAI"
+        "SOOBIN"
       ],
-      "nam": 2023
+      "nam": 2024
     },
     {
       "ten": "Không Buông",
@@ -133,26 +141,12 @@
       "nam": 2026
     },
     {
-      "ten": "Tháng Năm",
-      "caSi": [
-        "SOOBIN"
-      ],
-      "nam": 2020
-    },
-    {
       "ten": "Ai Ngoài Anh",
       "caSi": [
         "VSTRA",
         "Tyronee"
       ],
       "nam": 2025
-    },
-    {
-      "ten": "Anh Đã Quen Với Cô Đơn",
-      "caSi": [
-        "SOOBIN"
-      ],
-      "nam": 2017
     },
     {
       "ten": "THẾ GIỚI CỦA ANH",
@@ -167,11 +161,18 @@
       "nam": 2026
     },
     {
-      "ten": "giá như",
+      "ten": "Tháng Năm",
       "caSi": [
         "SOOBIN"
       ],
-      "nam": 2024
+      "nam": 2020
+    },
+    {
+      "ten": "Anh Đã Quen Với Cô Đơn",
+      "caSi": [
+        "SOOBIN"
+      ],
+      "nam": 2017
     },
     {
       "ten": "vaicaunoicokhiennguoithaydoi",
@@ -182,12 +183,11 @@
       "nam": 2022
     },
     {
-      "ten": "đưa em về nhàa",
+      "ten": "giá như",
       "caSi": [
-        "GREY D",
-        "Chillies"
+        "SOOBIN"
       ],
-      "nam": 2023
+      "nam": 2024
     },
     {
       "ten": "đôi mắt kẻ tình si",
@@ -198,17 +198,24 @@
       "nam": 2026
     },
     {
-      "ten": "Chuyện Tình Tứ Cứ Từ Từ Tính",
+      "ten": "đưa em về nhàa",
       "caSi": [
-        "Trúc Nhân",
-        "MIN"
+        "GREY D",
+        "Chillies"
       ],
-      "nam": 2026
+      "nam": 2023
     },
     {
       "ten": "yêu em như…",
       "caSi": [
         "GREY D"
+      ],
+      "nam": 2026
+    },
+    {
+      "ten": "Anh Đã Xứng Đáng Với Em Chưa?",
+      "caSi": [
+        "Negav"
       ],
       "nam": 2026
     },
@@ -224,11 +231,19 @@
       "nam": 2026
     },
     {
-      "ten": "NOLOVENOLIFE",
+      "ten": "Chuyện Tình Tứ Cứ Từ Từ Tính",
       "caSi": [
-        "HIEUTHUHAI"
+        "Trúc Nhân",
+        "MIN"
       ],
-      "nam": 2023
+      "nam": 2026
+    },
+    {
+      "ten": "dự báo thời tiết hôm nay mưa",
+      "caSi": [
+        "GREY D"
+      ],
+      "nam": 2022
     },
     {
       "ten": "Love is",
@@ -238,11 +253,21 @@
       "nam": 2023
     },
     {
-      "ten": "dự báo thời tiết hôm nay mưa",
+      "ten": "MỘT LẦN SAU CUỐI",
       "caSi": [
-        "GREY D"
+        "The New Gene",
+        "Jank",
+        "Ngô Thanh Sang",
+        "Noxian"
       ],
-      "nam": 2022
+      "nam": 2026
+    },
+    {
+      "ten": "NOLOVENOLIFE",
+      "caSi": [
+        "HIEUTHUHAI"
+      ],
+      "nam": 2023
     },
     {
       "ten": "chẳng phải tình đầu sao đau đến thế",
@@ -254,10 +279,10 @@
       "nam": 2025
     },
     {
-      "ten": "Tìm Em (SKYNOTE)",
+      "ten": "Phật (the Buddha of my life)",
       "caSi": [
-        "Quốc Thiên",
-        "Hngle"
+        "Mer",
+        "Khoai Lang Thang"
       ],
       "nam": 2026
     },
@@ -270,6 +295,14 @@
       "nam": 2026
     },
     {
+      "ten": "Exit Sign",
+      "caSi": [
+        "HIEUTHUHAI",
+        "marzuz"
+      ],
+      "nam": 2023
+    },
+    {
       "ten": "thế giới của anh",
       "caSi": [
         "Dangrangto"
@@ -277,19 +310,19 @@
       "nam": 2026
     },
     {
-      "ten": "Anh Đã Xứng Đáng Với Em Chưa?",
+      "ten": "She Neva Knows",
       "caSi": [
-        "Negav"
+        "JustaTee"
       ],
-      "nam": 2026
+      "nam": 2012
     },
     {
-      "ten": "Anh Nhớ Ra",
+      "ten": "Tìm Em (SKYNOTE)",
       "caSi": [
-        "Vũ.",
-        "TRANG"
+        "Quốc Thiên",
+        "Hngle"
       ],
-      "nam": 2022
+      "nam": 2026
     },
     {
       "ten": "In Love",
@@ -300,12 +333,26 @@
       "nam": 2025
     },
     {
-      "ten": "Exit Sign",
+      "ten": "Thanh Xuân",
       "caSi": [
-        "HIEUTHUHAI",
-        "marzuz"
+        "Da LAB"
       ],
-      "nam": 2023
+      "nam": 2018
+    },
+    {
+      "ten": "MOIEM",
+      "caSi": [
+        "Dangrangto",
+        "DONAL"
+      ],
+      "nam": 2024
+    },
+    {
+      "ten": "Dạo Gần Đây Anh Thấy Anh Không Bằng Ai Hết",
+      "caSi": [
+        "HIEUTHUHAI"
+      ],
+      "nam": 2026
     },
     {
       "ten": "Nếu Ngày Ấy",
@@ -315,19 +362,12 @@
       "nam": 2019
     },
     {
-      "ten": "Thanh Xuân",
+      "ten": "Anh Nhớ Ra",
       "caSi": [
-        "Da LAB"
+        "Vũ.",
+        "TRANG"
       ],
-      "nam": 2018
-    },
-    {
-      "ten": "nếu lúc đó",
-      "caSi": [
-        "tlinh",
-        "2pillz"
-      ],
-      "nam": 2023
+      "nam": 2022
     },
     {
       "ten": "Hà Nội",
@@ -339,11 +379,11 @@
       "nam": 2023
     },
     {
-      "ten": "Dạo Gần Đây Anh Thấy Anh Không Bằng Ai Hết",
+      "ten": "Đừng Làm Trái Tim Anh Đau",
       "caSi": [
-        "HIEUTHUHAI"
+        "Sơn Tùng M-TP"
       ],
-      "nam": 2026
+      "nam": 2024
     },
     {
       "ten": "Tại Vì Sao",
@@ -353,47 +393,11 @@
       "nam": 2022
     },
     {
-      "ten": "She Neva Knows",
-      "caSi": [
-        "JustaTee"
-      ],
-      "nam": 2012
-    },
-    {
-      "ten": "MOIEM",
-      "caSi": [
-        "Dangrangto",
-        "DONAL"
-      ],
-      "nam": 2024
-    },
-    {
       "ten": "SUPERCAR",
       "caSi": [
         "Sơn Tùng M-TP"
       ],
       "nam": 2026
-    },
-    {
-      "ten": "Đừng Làm Trái Tim Anh Đau",
-      "caSi": [
-        "Sơn Tùng M-TP"
-      ],
-      "nam": 2024
-    },
-    {
-      "ten": "Nàng Thơ",
-      "caSi": [
-        "Hoàng Dũng"
-      ],
-      "nam": 2020
-    },
-    {
-      "ten": "vết thương",
-      "caSi": [
-        "Fishy"
-      ],
-      "nam": 2023
     }
   ]
 }
