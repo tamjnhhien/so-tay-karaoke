@@ -1205,7 +1205,13 @@
   {
     "id": "nguoi-ta-co-thuong-minh-dau",
     "ten": "Người Ta Có Thương Mình Đâu",
-    "tacGia": [],
+    "tacGia": [
+      "Hứa Kim Tuyền",
+      "Trần Dũng Khánh",
+      "Jean Paul Blada",
+      "Nguyễn Hải Minh Cơ",
+      "Nguyễn Công Thành"
+    ],
     "tacGiaLoiViet": null,
     "caSi": [
       "Trúc Nhân"
@@ -1232,13 +1238,15 @@
     "nhip": "cham",
     "diepKhuc": "",
     "goiY": "Bài buồn nhẹ nhàng, hợp hát với piano.",
-    "doTinCay": "trung-binh",
+    "doTinCay": "cao",
     "goiNho": "Ballad chậm buồn, điệp khúc lên cao xót xa khi nhận ra tình cảm đơn phương."
   },
   {
     "id": "lon-roi-con-khoc-nhe",
     "ten": "Lớn Rồi Còn Khóc Nhè",
-    "tacGia": [],
+    "tacGia": [
+      "Nguyễn Hải Phong"
+    ],
     "tacGiaLoiViet": null,
     "caSi": [
       "Trúc Nhân"
@@ -1267,7 +1275,7 @@
     "nhip": "vua",
     "diepKhuc": "",
     "goiY": "Vừa buồn vừa tếu, hợp phòng karaoke đông bạn.",
-    "doTinCay": "trung-binh",
+    "doTinCay": "cao",
     "goiNho": "Nhịp nhẹ ấm áp, điệp khúc tâm sự với mẹ về nỗi vất vả khi trưởng thành."
   },
   {
@@ -1523,7 +1531,9 @@
   {
     "id": "manh-me-len-co-gai",
     "ten": "Mạnh Mẽ Lên Cô Gái",
-    "tacGia": [],
+    "tacGia": [
+      "Hùng Quân"
+    ],
     "tacGiaLoiViet": null,
     "caSi": [
       "Anh Tú"
@@ -1550,7 +1560,7 @@
     "nhip": "cham",
     "diepKhuc": "",
     "goiY": "Bài động viên một người vừa chia tay.",
-    "doTinCay": "trung-binh",
+    "doTinCay": "cao",
     "goiNho": "Ballad ấm áp động viên, điệp khúc khuyên cô gái vững vàng bước qua tổn thương."
   },
   {
@@ -1592,7 +1602,9 @@
   {
     "id": "anh-da-quen-voi-co-don",
     "ten": "Anh Đã Quen Với Cô Đơn",
-    "tacGia": [],
+    "tacGia": [
+      "SOOBIN"
+    ],
     "tacGiaLoiViet": null,
     "caSi": [
       "SOOBIN"
@@ -1619,13 +1631,15 @@
     "nhip": "cham",
     "diepKhuc": "",
     "goiY": "Bản ballad quen thuộc của giọng nam.",
-    "doTinCay": "trung-binh",
+    "doTinCay": "cao",
     "goiNho": "Ballad quen thuộc, điệp khúc lên cao tự nhủ đã quen sống một mình sau chia tay."
   },
   {
     "id": "neu-ngay-ay",
     "ten": "Nếu Ngày Ấy",
-    "tacGia": [],
+    "tacGia": [
+      "Nguyễn Đức Tùng"
+    ],
     "tacGiaLoiViet": null,
     "caSi": [
       "SOOBIN"
@@ -1653,13 +1667,16 @@
     "nhip": "cham",
     "diepKhuc": "",
     "goiY": "Hợp hát với piano.",
-    "doTinCay": "trung-binh",
+    "doTinCay": "cao",
     "goiNho": "Ballad cao trào mạnh, điệp khúc day dứt giá như đã giữ người thương ở lại."
   },
   {
     "id": "thang-nam",
     "ten": "Tháng Năm",
-    "tacGia": [],
+    "tacGia": [
+      "Nguyễn Tùng",
+      "SOOBIN"
+    ],
     "tacGiaLoiViet": null,
     "caSi": [
       "SOOBIN"
@@ -1687,7 +1704,7 @@
     "nhip": "cham",
     "diepKhuc": "",
     "goiY": "Hợp dịp chia tay, họp lớp.",
-    "doTinCay": "trung-binh",
+    "doTinCay": "cao",
     "goiNho": "R&B ballad mượt mà, điệp khúc hoài niệm kỷ niệm cũ đẹp nhưng đã xa."
   }
 ]

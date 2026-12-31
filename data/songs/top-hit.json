@@ -1163,7 +1163,14 @@
   {
     "id": "van-su-nhu-y",
     "ten": "Vạn Sự Như Ý",
-    "tacGia": [],
+    "tacGia": [
+      "Trúc Nhân",
+      "DTAP",
+      "Billy",
+      "Chuột Sấm Sét",
+      "Aki",
+      "Vừng A Dính"
+    ],
     "tacGiaLoiViet": null,
     "caSi": [
       "Trúc Nhân"
@@ -1189,7 +1196,7 @@
     "nhip": "nhanh",
     "diepKhuc": "",
     "goiY": "Nhạc Tết, hợp tiệc tất niên và họp mặt đầu năm.",
-    "doTinCay": "trung-binh",
+    "doTinCay": "cao",
     "goiNho": "Nhạc Tết rộn ràng vui tươi, điệp khúc gửi lời chúc năm mới bình an may mắn."
   },
   {
@@ -1663,7 +1670,9 @@
   {
     "id": "hoang-hon-nho",
     "ten": "Hoàng Hôn Nhớ",
-    "tacGia": [],
+    "tacGia": [
+      "Tăng Nhật Tuệ"
+    ],
     "tacGiaLoiViet": null,
     "caSi": [
       "Anh Tú"
@@ -1691,7 +1700,7 @@
     "nhip": "cham",
     "diepKhuc": "",
     "goiY": "Nhạc phim, hợp piano.",
-    "doTinCay": "trung-binh"
+    "doTinCay": "cao"
   },
   {
     "id": "cuu-van-kip-khong",
@@ -1765,7 +1774,9 @@
   {
     "id": "gia-nhu",
     "ten": "giá như",
-    "tacGia": [],
+    "tacGia": [
+      "SOOBIN"
+    ],
     "tacGiaLoiViet": null,
     "caSi": [
       "SOOBIN"
@@ -1792,13 +1803,15 @@
     "nhip": "cham",
     "diepKhuc": "",
     "goiY": "Hợp phòng karaoke cùng bạn trẻ.",
-    "doTinCay": "trung-binh",
+    "doTinCay": "cao",
     "goiNho": "R&B ballad mượt mà, điệp khúc chuyển giọng giả thanh đầy tiếc nuối mối tình lỡ."
   },
   {
     "id": "du-bao-thoi-tiet-hom-nay-mua",
     "ten": "dự báo thời tiết hôm nay mưa",
-    "tacGia": [],
+    "tacGia": [
+      "GREY D"
+    ],
     "tacGiaLoiViet": null,
     "caSi": [
       "GREY D"
@@ -1825,13 +1838,16 @@
     "nhip": "cham",
     "diepKhuc": "",
     "goiY": "Hợp ngày mưa, hát với guitar hoặc piano.",
-    "doTinCay": "trung-binh",
+    "doTinCay": "cao",
     "goiNho": "Ballad nhẹ nhàng tâm trạng, điệp khúc ví nỗi buồn cô đơn như ngày trời mưa."
   },
   {
     "id": "vaicaunoicokhiennguoithaydoi",
     "ten": "vaicaunoicokhiennguoithaydoi",
-    "tacGia": [],
+    "tacGia": [
+      "GREY D",
+      "tlinh"
+    ],
     "tacGiaLoiViet": null,
     "caSi": [
       "GREY D",
@@ -1860,13 +1876,16 @@
     "nhip": "vua",
     "diepKhuc": "",
     "goiY": "Song ca nam nữ. Đọc là \"Vài câu nói có khiến người thay đổi\".",
-    "doTinCay": "trung-binh",
+    "doTinCay": "cao",
     "goiNho": "Song ca R&B êm dịu, điệp khúc tự hỏi lời nói có làm lòng người đổi khác."
   },
   {
     "id": "dua-em-ve-nhaa",
     "ten": "đưa em về nhàa",
-    "tacGia": [],
+    "tacGia": [
+      "GREY D",
+      "Kai Đinh"
+    ],
     "tacGiaLoiViet": null,
     "caSi": [
       "GREY D",
@@ -1896,13 +1915,15 @@
     "nhip": "vua",
     "diepKhuc": "",
     "goiY": "Nhẹ nhàng, dễ thương, hợp nhóm bạn.",
-    "doTinCay": "trung-binh",
+    "doTinCay": "cao",
     "goiNho": "Pop-rock tươi sáng dễ thương, điệp khúc kể cảm giác háo hức đưa người thương về."
   },
   {
     "id": "khong-the-say",
     "ten": "Không Thể Say",
-    "tacGia": [],
+    "tacGia": [
+      "HIEUTHUHAI"
+    ],
     "tacGiaLoiViet": null,
     "caSi": [
       "HIEUTHUHAI"
@@ -1929,13 +1950,16 @@
     "nhip": "nhanh",
     "diepKhuc": "",
     "goiY": "Khuấy động tiệc với bạn trẻ.",
-    "doTinCay": "trung-binh",
+    "doTinCay": "cao",
     "goiNho": "Nhịp R&B bắt tai, điệp khúc nói nỗi nhớ người cũ dù cố uống vẫn tỉnh."
   },
   {
     "id": "exit-sign",
     "ten": "Exit Sign",
-    "tacGia": [],
+    "tacGia": [
+      "HIEUTHUHAI",
+      "marzuz"
+    ],
     "tacGiaLoiViet": null,
     "caSi": [
       "HIEUTHUHAI",
@@ -1964,13 +1988,15 @@
     "nhip": "vua",
     "diepKhuc": "",
     "goiY": "Song ca nam nữ, một người rap một người hát.",
-    "doTinCay": "trung-binh",
+    "doTinCay": "cao",
     "goiNho": "Rap kết hợp điệp khúc nữ da diết, kể cảm giác muốn bước ra khỏi chuyện tình."
   },
   {
     "id": "tai-vi-sao",
     "ten": "Tại Vì Sao",
-    "tacGia": [],
+    "tacGia": [
+      "RPT MCK"
+    ],
     "tacGiaLoiViet": null,
     "caSi": [
       "RPT MCK"
@@ -1997,13 +2023,15 @@
     "nhip": "vua",
     "diepKhuc": "",
     "goiY": "Quen thuộc với người nghe trẻ.",
-    "doTinCay": "trung-binh",
+    "doTinCay": "cao",
     "goiNho": "R&B bắt tai mượt mà, điệp khúc chất vấn nhẹ nhàng lý do tình cảm rạn nứt."
   },
   {
     "id": "chang-phai-tinh-dau-sao-dau-den-the",
     "ten": "chẳng phải tình đầu sao đau đến thế",
-    "tacGia": [],
+    "tacGia": [
+      "Kai Đinh"
+    ],
     "tacGiaLoiViet": null,
     "caSi": [
       "MIN",
@@ -2032,6 +2060,6 @@
     "nhip": "vua",
     "diepKhuc": "",
     "goiY": "Bài buồn mới, hợp nhóm bạn trẻ.",
-    "doTinCay": "trung-binh"
+    "doTinCay": "cao"
   }
 ]

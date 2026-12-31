@@ -110,8 +110,10 @@
   {
     "id": "kiep-ve-sau",
     "ten": "Kiếp Ve Sầu",
-    "tacGia": [],
-    "tacGiaLoiViet": null,
+    "tacGia": [
+      "Hùng Mỹ Linh"
+    ],
+    "tacGiaLoiViet": "Nguyễn Ngọc Thiện",
     "caSi": [
       "Đan Trường"
     ],
@@ -137,12 +139,14 @@
     "nhip": "vua",
     "diepKhuc": "Biết bao giờ mới quên được em",
     "goiY": "Hợp hát karaoke cùng nhóm bạn 8x, 9x.",
-    "doTinCay": "thap"
+    "doTinCay": "cao"
   },
   {
     "id": "tinh-khuc-vang",
     "ten": "Tình Khúc Vàng",
-    "tacGia": [],
+    "tacGia": [
+      "Hoài An"
+    ],
     "tacGiaLoiViet": null,
     "caSi": [
       "Đan Trường"
@@ -169,7 +173,7 @@
     "nhip": "cham",
     "diepKhuc": "",
     "goiY": "Hợp hát karaoke ôn lại ký ức cùng bạn bè 8x, 9x.",
-    "doTinCay": "thap"
+    "doTinCay": "cao"
   },
   {
     "id": "buoc-chan-le-loi",
@@ -410,7 +414,9 @@
   {
     "id": "nguoi-den-tu-trieu-chau",
     "ten": "Người Đến Từ Triều Châu",
-    "tacGia": [],
+    "tacGia": [
+      "Trần Bách Đàm"
+    ],
     "tacGiaLoiViet": "Lê Hựu Hà",
     "caSi": [
       "Quang Linh",
@@ -440,7 +446,7 @@
     "nhip": "nhanh",
     "diepKhuc": "Cuộc đời người như chiếc thuyền nan",
     "goiY": "Rất hợp khuấy động tiệc liên hoan và phòng karaoke anh em.",
-    "doTinCay": "trung-binh"
+    "doTinCay": "cao"
   },
   {
     "id": "tinh-nhi-nu",
@@ -824,7 +830,9 @@
   {
     "id": "sa-mac-tinh-yeu",
     "ten": "Sa Mạc Tình Yêu",
-    "tacGia": [],
+    "tacGia": [
+      "Mayumi Itsuwa"
+    ],
     "tacGiaLoiViet": "Khúc Lan",
     "caSi": [
       "Lệ Quyên",
@@ -853,7 +861,7 @@
     "nhip": "cham",
     "diepKhuc": "Tình yêu như sa mạc cháy bỏng",
     "goiY": "Hợp hát phòng trà hoặc karaoke sâu lắng.",
-    "doTinCay": "thap"
+    "doTinCay": "cao"
   },
   {
     "id": "nguoi-ra-di-vi-dau",
@@ -956,7 +964,9 @@
   {
     "id": "tieng-sao-phieu-bong",
     "ten": "Tiếng Sáo Phiêu Bồng",
-    "tacGia": [],
+    "tacGia": [
+      "Châu Hoa Kiện"
+    ],
     "tacGiaLoiViet": null,
     "caSi": [
       "Lam Trường",
@@ -983,7 +993,7 @@
     "nhip": "vua",
     "diepKhuc": "",
     "goiY": "Hợp hát karaoke cùng người thích nhạc kiếm hiệp.",
-    "doTinCay": "thap"
+    "doTinCay": "trung-binh"
   },
   {
     "id": "mua-bui",

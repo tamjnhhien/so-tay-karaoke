@@ -748,7 +748,11 @@
   {
     "id": "until-you",
     "ten": "Until You",
-    "tacGia": [],
+    "tacGia": [
+      "Rami Yacoub",
+      "Arnthor Birgisson",
+      "Savan Kotecha"
+    ],
     "tacGiaLoiViet": null,
     "caSi": [
       "Shayne Ward"
@@ -775,7 +779,7 @@
     "nhip": "cham",
     "diepKhuc": "It feels like nobody ever knew me until you",
     "goiY": "Cực kỳ quen thuộc với 8x, 9x Việt, rất hợp hát đám cưới.",
-    "doTinCay": "trung-binh"
+    "doTinCay": "cao"
   },
   {
     "id": "25-minutes",
