@@ -63,6 +63,7 @@ const BYPASS_HOSTS = [
 ];
 
 function shouldBypassCache(url) {
+  // Không lưu cache mọi yêu cầu khác origin (gồm Firebase và Cloudflare Worker bảng thịnh hành)
   if (url.origin !== self.location.origin) {
     return true;
   }

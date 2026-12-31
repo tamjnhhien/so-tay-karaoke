@@ -6,44 +6,18 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import {
+  APPLE_TRENDS_URL,
+  TRENDS_SOURCE,
+  parseEntry,
+  keepVietnamese,
+} from '../worker/trends-parser.mjs';
+
+export { parseEntry, keepVietnamese };
+
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const FEED_URL = 'https://rss.marketingtools.apple.com/api/v2/vn/music/most-played/100/songs.json';
+const FEED_URL = APPLE_TRENDS_URL;
 const MIN_ITEMS = 10;
-const VIETNAMESE_LETTERS =
-  /[ăâđêôơưàảãạằẳẵặầẩẫấậẻẽẹềểễếệìỉĩịòỏõọồổỗốộờởỡớợùủũụừửữứựỳỷỹỵ]/i;
-
-const key = (s) => String(s).normalize('NFC').toLowerCase().trim();
-const splitArtists = (s) =>
-  String(s || '')
-    .split(/,\s*|\s+&\s+/)
-    .map((x) => x.trim())
-    .filter(Boolean);
-
-/** Tách "Tên bài (feat. A & B)" thành tên bài và danh sách ca sĩ. */
-export function parseEntry(entry) {
-  const raw = String(entry.name || '').normalize('NFC');
-  const feat = raw.match(/\s*[([]feat\.\s*([^)\]]*)[)\]]/i);
-  const names = [...splitArtists(entry.artistName), ...splitArtists(feat?.[1])].map((n) =>
-    n.normalize('NFC')
-  );
-  const year = Number.parseInt(String(entry.releaseDate || '').slice(0, 4), 10);
-  return {
-    ten: (feat ? raw.replace(feat[0], '') : raw).trim(),
-    caSi: [...new Map(names.map((n) => [key(n), n])).values()],
-    nam: Number.isInteger(year) ? year : null,
-  };
-}
-
-/**
- * Bảng xếp hạng không ghi ngôn ngữ, nên coi là nhạc Việt khi tên bài hoặc ca sĩ có chữ tiếng Việt,
- * hoặc ca sĩ đã được nhận ra là ca sĩ Việt (qua bài khác trong bảng hoặc qua kho bài mẫu).
- */
-export function keepVietnamese(items, knownArtists = []) {
-  const known = new Set(knownArtists.map(key));
-  const hasLetters = (it) => VIETNAMESE_LETTERS.test([it.ten, ...it.caSi].join(' '));
-  for (const it of items) if (hasLetters(it)) it.caSi.forEach((n) => known.add(key(n)));
-  return items.filter((it) => hasLetters(it) || it.caSi.some((n) => known.has(key(n))));
-}
 
 function catalogVietnameseArtists() {
   const dir = path.join(ROOT, 'data', 'songs');
@@ -72,7 +46,7 @@ async function main() {
   }
   const out = {
     updatedAt: new Date(feed.updated || Date.now()).toISOString(),
-    source: 'Apple Music Việt Nam, bài hát nghe nhiều nhất',
+    source: TRENDS_SOURCE,
     items: items.slice(0, 50),
   };
   const file = path.join(ROOT, 'data', 'trends.json');

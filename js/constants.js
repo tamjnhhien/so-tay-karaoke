@@ -1,5 +1,8 @@
 export const SCHEMA_VERSION = 1;
 
+// Dán địa chỉ Cloudflare Worker (sau khi chạy `npx wrangler deploy` trong thư mục worker/) để cập nhật bảng thịnh hành tức thời. Để rỗng sẽ dùng data/trends.json.
+export const TRENDS_API_URL = '';
+
 export const OCCASIONS = [
   { id: 'dam-cuoi', ten: 'Đám cưới' },
   { id: 'tiec-tung', ten: 'Tiệc tùng' },

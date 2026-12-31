@@ -382,12 +382,16 @@ export class KaraokeController {
     if (this.route.tab === 'trends') {
       if (!this.trends && !this.trendsLoading) {
         this.trendsLoading = true;
-        loadTrends().then((data) => {
-          this.trendsLoading = false;
-          this.trends = data;
-          // Tải lỗi thì không tự vẽ lại qua đây để tránh lặp vô hạn
-          if (this.route.tab === 'trends') this.renderTrends(main);
-        });
+        this.store
+          .getMeta('savedTrends')
+          .catch(() => null)
+          .then((savedTrends) => loadTrends({ savedTrends }))
+          .then((data) => {
+            this.trendsLoading = false;
+            this.trends = data;
+            // Tải lỗi thì không tự vẽ lại qua đây để tránh lặp vô hạn
+            if (this.route.tab === 'trends') this.renderTrends(main);
+          });
       }
       this.renderTrends(main);
       return;
@@ -503,7 +507,8 @@ export class KaraokeController {
   }
 
   /**
-   * Nút "Cập nhật bảng": tải lại bảng mới nhất mà workflow hằng ngày đã lấy về.
+   * Nút "Cập nhật bảng": nếu đã cấu hình TRENDS_API_URL thì gọi Worker (tối đa 8 giây, lưu trên máy);
+   * lỗi hoặc chưa cấu hình thì tải lại data/trends.json mới nhất trên trang.
    */
   async refreshTrendsNow() {
     if (this.trendsRefreshing) return;
@@ -512,7 +517,12 @@ export class KaraokeController {
     };
     this.trendsRefreshing = true;
     redraw();
-    const latest = await loadTrends({ fresh: true });
+    const latest = await loadTrends({
+      fresh: true,
+      onWorkerData: (data) => {
+        this.store.setMeta('savedTrends', data).catch(() => {});
+      },
+    });
     const changed = latest && latest.updatedAt !== this.trends?.updatedAt;
     if (latest) this.trends = latest;
     this.trendsRefreshing = false;

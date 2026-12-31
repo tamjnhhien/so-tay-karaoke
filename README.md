@@ -136,4 +136,28 @@ Bạn **không** cần thẻ tín dụng hay nâng cấp gói Blaze. Chỉ dùng
 
 ## Bảng thịnh hành
 
-Workflow `daily-trends.yml` lấy bảng nghe nhiều của Apple Music Việt Nam hai lần mỗi ngày (khoảng 04:37 và 16:37 giờ Việt Nam; GitHub có thể chạy trễ) rồi triển khai lại trang. Nút **Cập nhật bảng** chỉ tải lại bảng mới nhất đã có trên trang, không cần đăng nhập hay mã GitHub.
+Workflow `daily-trends.yml` lấy bảng nghe nhiều của Apple Music Việt Nam hai lần mỗi ngày (khoảng 04:37 và 16:37 giờ Việt Nam; GitHub có thể chạy trễ) rồi triển khai lại trang.
+
+Mặc định (khi `TRENDS_API_URL` trong [`js/constants.js`](js/constants.js) để rỗng), nút **Cập nhật bảng** chỉ tải lại `data/trends.json` mới nhất trên trang.
+
+### Bật cập nhật bảng tức thời bằng Cloudflare Worker (tùy chọn, miễn phí)
+
+Thư mục [`worker/`](worker/) chứa sẵn mã Cloudflare Worker gọi trực tiếp bảng Apple Music Việt Nam (lọc nhạc Việt, cache 10 phút, chỉ mở CORS cho `https://tamjnhhien.github.io`):
+
+1. Đăng ký tài khoản Cloudflare miễn phí tại [https://dash.cloudflare.com/sign-up](https://dash.cloudflare.com/sign-up).
+2. Mở terminal tại thư mục `worker/` của repo và đăng nhập Wrangler:
+   ```bash
+   cd worker
+   npx wrangler login
+   ```
+3. Triển khai Worker:
+   ```bash
+   npx wrangler deploy
+   ```
+   Sau khi chạy xong, terminal sẽ in ra địa chỉ Worker (dạng `https://so-tay-karaoke-trends.<ten-tai-khoan>.workers.dev`).
+4. Mở [`js/constants.js`](js/constants.js), dán địa chỉ đó vào hằng `TRENDS_API_URL`:
+   ```js
+   export const TRENDS_API_URL = 'https://so-tay-karaoke-trends.<ten-tai-khoan>.workers.dev';
+   ```
+5. Commit và đẩy lên `main`. Khi bấm **Cập nhật bảng**, ứng dụng sẽ gọi Worker (chờ tối đa 8 giây, lưu bản mới nhất trên máy; nếu lỗi hoặc quá giờ sẽ tự quay về `data/trends.json`).
+

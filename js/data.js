@@ -1,4 +1,4 @@
-import { normalizeVietnamese, matchesDecade, OCCASIONS } from './constants.js';
+import { normalizeVietnamese, matchesDecade, OCCASIONS, TRENDS_API_URL } from './constants.js';
 
 /**
  * Tải danh mục thể loại và 8 file dữ liệu bài hát mẫu bằng đường dẫn tương đối.
@@ -33,18 +33,90 @@ export async function loadBuiltInCatalog() {
   };
 }
 
+export function isValidTrendsPayload(data) {
+  return Boolean(
+    data &&
+      typeof data === 'object' &&
+      Array.isArray(data.items) &&
+      typeof data.updatedAt === 'string' &&
+      !Number.isNaN(Date.parse(data.updatedAt))
+  );
+}
+
 /**
- * Bảng thịnh hành tải riêng, để mạng yếu không làm chậm việc mở danh sách bài.
+ * Chọn bảng thịnh hành có updatedAt mới hơn giữa hai bản (bỏ qua bản không hợp lệ).
  */
-export async function loadTrends({ fresh = false } = {}) {
+export function pickNewerTrends(a, b) {
+  const validA = isValidTrendsPayload(a);
+  const validB = isValidTrendsPayload(b);
+  if (validA && !validB) return a;
+  if (!validA && validB) return b;
+  if (!validA && !validB) return null;
+  return Date.parse(a.updatedAt) >= Date.parse(b.updatedAt) ? a : b;
+}
+
+async function fetchJsonWithTimeout(url, { fetchImpl = fetch, timeoutMs = 8000, init = {} } = {}) {
+  const controller = typeof AbortController === 'function' ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
   try {
-    const res = await (fresh
-      ? fetch(`./data/trends.json?t=${Date.now()}`, { cache: 'no-store' })
-      : fetch('./data/trends.json'));
-    return res.ok ? await res.json() : null;
+    const res = await fetchImpl(url, {
+      ...init,
+      ...(controller ? { signal: controller.signal } : {}),
+    });
+    if (!res || !res.ok) return null;
+    const json = await res.json();
+    return isValidTrendsPayload(json) ? json : null;
   } catch {
     return null;
+  } finally {
+    if (timer) clearTimeout(timer);
   }
+}
+
+/**
+ * Bảng thịnh hành tải riêng, để mạng yếu không làm chậm việc mở danh sách bài.
+ * - Khi fresh=true và có apiUrl: gọi Worker (tối đa 8 giây); lỗi hoặc quá giờ thì quay về data/trends.json.
+ * - Khi fresh=false: tải data/trends.json và chọn bản có updatedAt mới hơn giữa bản đã lưu trên máy và data/trends.json.
+ */
+export async function loadTrends({
+  fresh = false,
+  apiUrl = TRENDS_API_URL,
+  savedTrends = null,
+  fetchImpl = fetch,
+  timeoutMs = 8000,
+  onWorkerData = null,
+} = {}) {
+  const trimmedApi = typeof apiUrl === 'string' ? apiUrl.trim() : '';
+
+  if (fresh && trimmedApi) {
+    const fromWorker = await fetchJsonWithTimeout(trimmedApi, {
+      fetchImpl,
+      timeoutMs,
+      init: { cache: 'no-store' },
+    });
+    if (fromWorker) {
+      if (typeof onWorkerData === 'function') onWorkerData(fromWorker);
+      return fromWorker;
+    }
+  }
+
+  let staticData = null;
+  try {
+    const res = await (fresh
+      ? fetchImpl(`./data/trends.json?t=${Date.now()}`, { cache: 'no-store' })
+      : fetchImpl('./data/trends.json'));
+    if (res && res.ok) {
+      const json = await res.json();
+      if (isValidTrendsPayload(json)) staticData = json;
+    }
+  } catch {
+    staticData = null;
+  }
+
+  if (fresh) {
+    return staticData;
+  }
+  return pickNewerTrends(savedTrends, staticData);
 }
 
 /**
