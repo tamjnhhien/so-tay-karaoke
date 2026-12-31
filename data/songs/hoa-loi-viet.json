@@ -110,8 +110,10 @@
   {
     "id": "kiep-ve-sau",
     "ten": "Kiếp Ve Sầu",
-    "tacGia": [],
-    "tacGiaLoiViet": null,
+    "tacGia": [
+      "Hùng Mỹ Linh"
+    ],
+    "tacGiaLoiViet": "Nguyễn Ngọc Thiện",
     "caSi": [
       "Đan Trường"
     ],
@@ -137,39 +139,7 @@
     "nhip": "vua",
     "diepKhuc": "Biết bao giờ mới quên được em",
     "goiY": "Hợp hát karaoke cùng nhóm bạn 8x, 9x.",
-    "doTinCay": "thap"
-  },
-  {
-    "id": "tinh-khuc-vang",
-    "ten": "Tình Khúc Vàng",
-    "tacGia": [],
-    "tacGiaLoiViet": null,
-    "caSi": [
-      "Đan Trường"
-    ],
-    "nam": 2001,
-    "loaiNam": "uoc-chung",
-    "theLoai": "hoa-loi-viet",
-    "dip": [
-      "karaoke",
-      "ban-be",
-      "guitar"
-    ],
-    "tamTrang": [
-      "lang-man",
-      "hoai-niem"
-    ],
-    "doTuoi": [
-      "25-40",
-      "40-60"
-    ],
-    "kieuHat": "nam",
-    "doKho": 2,
-    "lyDoDoKho": "Giai điệu nhẹ nhàng, dễ bắt nhịp",
-    "nhip": "cham",
-    "diepKhuc": "",
-    "goiY": "Hợp hát karaoke ôn lại ký ức cùng bạn bè 8x, 9x.",
-    "doTinCay": "thap"
+    "doTinCay": "cao"
   },
   {
     "id": "buoc-chan-le-loi",
@@ -306,7 +276,8 @@
     "nhip": "cham",
     "diepKhuc": "",
     "goiY": "Hợp phòng karaoke cho người yêu nhạc Trương Học Hữu.",
-    "doTinCay": "trung-binh"
+    "doTinCay": "trung-binh",
+    "goiNho": "Bản nhạc Hoa quen thuộc, điệp khúc da diết nói nỗi đau lúc chia tay."
   },
   {
     "id": "tinh-nhu-la-bay-xa",
@@ -371,7 +342,8 @@
     "nhip": "vua",
     "diepKhuc": "",
     "goiY": "Hợp hát cùng nhóm bạn thân trong quán karaoke.",
-    "doTinCay": "thap"
+    "doTinCay": "thap",
+    "goiNho": "Nhịp vừa trầm ấm, điệp khúc tự sự trách móc nhẹ về mối tình đã qua."
   },
   {
     "id": "cuoc-tinh-trong-con-mua",
@@ -408,7 +380,9 @@
   {
     "id": "nguoi-den-tu-trieu-chau",
     "ten": "Người Đến Từ Triều Châu",
-    "tacGia": [],
+    "tacGia": [
+      "Trần Bách Đàm"
+    ],
     "tacGiaLoiViet": "Lê Hựu Hà",
     "caSi": [
       "Quang Linh",
@@ -438,7 +412,7 @@
     "nhip": "nhanh",
     "diepKhuc": "Cuộc đời người như chiếc thuyền nan",
     "goiY": "Rất hợp khuấy động tiệc liên hoan và phòng karaoke anh em.",
-    "doTinCay": "trung-binh"
+    "doTinCay": "cao"
   },
   {
     "id": "tinh-nhi-nu",
@@ -475,7 +449,8 @@
     "nhip": "cham",
     "diepKhuc": "",
     "goiY": "Hợp hát phòng trà hoặc karaoke cùng người yêu nhạc phim cổ trang.",
-    "doTinCay": "trung-binh"
+    "doTinCay": "trung-binh",
+    "goiNho": "Giai điệu phim Tây Du Ký êm dịu, ngân dài nỗi vương vấn tình cảm."
   },
   {
     "id": "mong-uyen-uong-ho-diep",
@@ -512,7 +487,8 @@
     "nhip": "vua",
     "diepKhuc": "",
     "goiY": "Rất vui khi hát karaoke cùng thế hệ lớn lên với phim Bao Thanh Thiên.",
-    "doTinCay": "trung-binh"
+    "doTinCay": "trung-binh",
+    "goiNho": "Nhạc phim Bao Thanh Thiên quen tai, điệp khúc trầm bổng triết lý chuyện nhân duyên."
   },
   {
     "id": "tinh-dau-chua-nguoi",
@@ -681,7 +657,8 @@
     "nhip": "cham",
     "diepKhuc": "",
     "goiY": "Rất hợp đệm piano hoặc hát trong tiệc cưới lãng mạn.",
-    "doTinCay": "cao"
+    "doTinCay": "cao",
+    "goiNho": "Điệp khúc piano ngọt ngào, lời hứa hóa thiên sứ bảo vệ người mình thương."
   },
   {
     "id": "thien-dang-ai-an",
@@ -819,7 +796,9 @@
   {
     "id": "sa-mac-tinh-yeu",
     "ten": "Sa Mạc Tình Yêu",
-    "tacGia": [],
+    "tacGia": [
+      "Mayumi Itsuwa"
+    ],
     "tacGiaLoiViet": "Khúc Lan",
     "caSi": [
       "Lệ Quyên",
@@ -848,7 +827,7 @@
     "nhip": "cham",
     "diepKhuc": "Tình yêu như sa mạc cháy bỏng",
     "goiY": "Hợp hát phòng trà hoặc karaoke sâu lắng.",
-    "doTinCay": "thap"
+    "doTinCay": "cao"
   },
   {
     "id": "nguoi-ra-di-vi-dau",
@@ -951,7 +930,9 @@
   {
     "id": "tieng-sao-phieu-bong",
     "ten": "Tiếng Sáo Phiêu Bồng",
-    "tacGia": [],
+    "tacGia": [
+      "Châu Hoa Kiện"
+    ],
     "tacGiaLoiViet": null,
     "caSi": [
       "Lam Trường",
@@ -978,7 +959,7 @@
     "nhip": "vua",
     "diepKhuc": "",
     "goiY": "Hợp hát karaoke cùng người thích nhạc kiếm hiệp.",
-    "doTinCay": "thap"
+    "doTinCay": "trung-binh"
   },
   {
     "id": "mua-bui",

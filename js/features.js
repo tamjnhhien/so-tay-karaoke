@@ -13,6 +13,8 @@ import {
   suggestSongs,
   computeStats,
   loadTrends,
+  pickNewerTrends,
+  getEffectiveHook,
   findTrendInBook,
 } from './data.js';
 import {
@@ -27,6 +29,7 @@ import {
   renderStageMode,
   renderSuggestView,
   renderTrendsView,
+  renderHookFillView,
   renderCustomSongsView,
   renderStatsView,
   renderSettingsView,
@@ -56,6 +59,7 @@ export class KaraokeController {
     this.filters = {
       query: '',
       theLoai: '',
+      caSi: '',
       dip: '',
       nam: '',
       thapNien: '',
@@ -137,6 +141,7 @@ export class KaraokeController {
     if (parts[0] === 'goi-y') return { tab: 'suggest', param: null };
     if (parts[0] === 'bai-cua-toi') return { tab: 'custom', param: null };
     if (parts[0] === 'thong-ke') return { tab: 'stats', param: null };
+    if (parts[0] === 'dien-cau-de-nho') return { tab: 'hooks', param: null };
     if (parts[0] === 'cai-dat') return { tab: 'settings', param: null };
     return { tab: 'songs', param: null };
   }
@@ -215,6 +220,15 @@ export class KaraokeController {
         new Set(this.allSongs.map((s) => s.nam).filter((y) => Number.isInteger(y)))
       ).sort((a, b) => b - a);
 
+      const songsPerSinger = new Map();
+      for (const s of this.allSongs) {
+        for (const name of s.caSi || []) songsPerSinger.set(name, (songsPerSinger.get(name) || 0) + 1);
+      }
+      const availableSingers = [...songsPerSinger]
+        .filter(([name, count]) => count >= 2 || name === this.filters.caSi)
+        .map(([ten, soBai]) => ({ ten, soBai }))
+        .sort((a, b) => a.ten.localeCompare(b.ten, 'vi'));
+
       // Khi đang gõ tìm kiếm phải giữ nguyên ô nhập, nếu không bộ gõ tiếng Việt sẽ bị ngắt giữa chừng
       const liveSearch = preserveFocus ? main.querySelector('.search-bar-wrap') : null;
       const container = liveSearch ? el('div') : main;
@@ -227,6 +241,7 @@ export class KaraokeController {
         totalCount: this.allSongs.length,
         totalSungEvents,
         availableYears,
+        availableSingers,
         filters: this.filters,
         selectedSong,
         selectedScoreInfo,
@@ -239,11 +254,18 @@ export class KaraokeController {
             this.filters = { ...this.filters, ...patch };
             this.render({ preserveFocus: Boolean(opts?.preserveFocus) });
           },
+          onShowSinger: (name) => {
+            this.filters = { ...this.filters, query: '', theLoai: '', dip: '', caSi: name };
+            this.scrollByView.delete('songs');
+            if (this.route.param) window.location.hash = '#/';
+            else this.render();
+          },
           onClearFilters: () => {
             this.filters = {
               ...this.filters,
               query: '',
               theLoai: '',
+              caSi: '',
               dip: '',
               nam: '',
               thapNien: '',
@@ -343,15 +365,34 @@ export class KaraokeController {
       return;
     }
 
+    if (this.route.tab === 'hooks') {
+      renderHookFillView({
+        container: main,
+        songs: this.songsMissingHook(),
+        noteDrafts: this.noteDrafts,
+        handlers: {
+          onNoteDraft: (songId, field, value) => {
+            this.noteDrafts.set(songId, { ...this.noteDrafts.get(songId), [field]: value });
+          },
+          onSaveHook: (songId) => this.saveSongNote(songId, { silent: true }),
+        },
+      });
+      return;
+    }
+
     if (this.route.tab === 'trends') {
       if (!this.trends && !this.trendsLoading) {
         this.trendsLoading = true;
-        loadTrends().then((data) => {
-          this.trendsLoading = false;
-          this.trends = data;
-          // Tải lỗi thì không tự vẽ lại qua đây để tránh lặp vô hạn
-          if (this.route.tab === 'trends') this.renderTrends(main);
-        });
+        this.store
+          .getMeta('savedTrends')
+          .catch(() => null)
+          .then((savedTrends) => loadTrends({ savedTrends }))
+          .then((data) => {
+            this.trendsLoading = false;
+            this.trends = data;
+            // Tải lỗi thì không tự vẽ lại qua đây để tránh lặp vô hạn
+            if (this.route.tab === 'trends') this.renderTrends(main);
+          });
       }
       this.renderTrends(main);
       return;
@@ -413,6 +454,7 @@ export class KaraokeController {
       const backups = await this.store.listBackups();
       renderSettingsView({
         container: main,
+        missingHookCount: this.songsMissingHook().length,
         theme: this.theme,
         syncInfo: this.syncManager.getUiInfo(),
         backups,
@@ -440,17 +482,57 @@ export class KaraokeController {
     }
   }
 
+  /** Bài chưa có câu dễ nhớ, xếp theo ca sĩ để điền liền mạch. */
+  songsMissingHook() {
+    return this.allSongs
+      .filter((s) => !getEffectiveHook(s, this.notesMap.get(s.id)))
+      .sort(
+        (a, b) =>
+          (a.caSi?.[0] || '').localeCompare(b.caSi?.[0] || '', 'vi') || a.ten.localeCompare(b.ten, 'vi')
+      );
+  }
+
   renderTrends(main) {
     renderTrendsView({
       container: main,
       trends: this.trends,
       loading: Boolean(this.trendsLoading),
+      refreshing: Boolean(this.trendsRefreshing),
       findInBook: (item) => findTrendInBook(this.allSongs, item),
       handlers: {
         onAddTrendSong: (item) => this.addTrendSong(item),
         onRetry: () => this.render(),
+        onRefresh: () => this.refreshTrendsNow(),
       },
     });
+  }
+
+  /**
+   * Nút "Cập nhật bảng": nếu đã cấu hình TRENDS_API_URL thì gọi Worker (tối đa 8 giây, lưu trên máy);
+   * lỗi hoặc chưa cấu hình thì tải lại data/trends.json mới nhất trên trang.
+   */
+  async refreshTrendsNow() {
+    if (this.trendsRefreshing) return;
+    const redraw = () => {
+      if (this.route.tab === 'trends') this.renderTrends(document.getElementById('main-content'));
+    };
+    this.trendsRefreshing = true;
+    redraw();
+    const latest = await loadTrends({
+      fresh: true,
+      onWorkerData: (data) => {
+        this.store.setMeta('savedTrends', data).catch(() => {});
+      },
+    });
+    // Worker lỗi thì nhận bản trên trang, có thể cũ hơn bảng đang xem: giữ bản mới hơn
+    const newest = pickNewerTrends(this.trends, latest);
+    const changed = newest?.updatedAt !== this.trends?.updatedAt;
+    if (latest) this.trends = newest;
+    this.trendsRefreshing = false;
+    redraw();
+    if (!latest) showToast('Chưa tải được. Kiểm tra mạng rồi thử lại.');
+    else if (changed) showToast('Đã có bảng thịnh hành mới.');
+    else showToast('Bạn đang xem bảng mới nhất.');
   }
 
   showDuplicateWarning(main) {
@@ -560,7 +642,7 @@ export class KaraokeController {
   /**
    * Chỉ ghi những ô người dùng thực sự sửa, để không đè ô vừa được máy khác cập nhật.
    */
-  async saveSongNote(songId) {
+  async saveSongNote(songId, { silent = false } = {}) {
     const draft = this.noteDrafts.get(songId) || {};
     const stored = await this.store.getRecord('songNotes', songId);
     const existing = stored && stored.daXoa !== true ? stored : {};
@@ -580,8 +662,9 @@ export class KaraokeController {
     await this.store.putRecord('songNotes', next, { enqueue: true });
     this.noteDrafts.delete(songId);
     await this.reloadFromStore();
-    this.render();
     this.syncManager.schedulePush();
+    if (silent) return;
+    this.render();
     showToast('Đã lưu ghi chú riêng của bạn.');
   }
 

@@ -63,6 +63,7 @@ const BYPASS_HOSTS = [
 ];
 
 function shouldBypassCache(url) {
+  // Không lưu cache mọi yêu cầu khác origin (gồm Firebase và Cloudflare Worker bảng thịnh hành)
   if (url.origin !== self.location.origin) {
     return true;
   }
@@ -116,18 +117,19 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Danh sách thịnh hành đổi hằng tuần: lấy từ mạng trước, mất mạng thì dùng bản đã lưu
+  // Danh sách thịnh hành đổi hằng ngày: lấy từ mạng trước, mất mạng thì dùng bản đã lưu
   if (url.pathname.endsWith('/data/trends.json')) {
     event.respondWith(
       fetch(request)
         .then((response) => {
           if (response.ok) {
             const clone = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+            caches.open(CACHE_NAME).then((cache) => cache.put(url.pathname, clone));
           }
           return response;
         })
-        .catch(() => caches.match(request))
+        // Bấm "Cập nhật bảng" (có tham số) thì phải báo lỗi mạng, không trả bản cũ như bản mới
+        .catch(() => (url.search ? Response.error() : caches.match(url.pathname)))
     );
     return;
   }

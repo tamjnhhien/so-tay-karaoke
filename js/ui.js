@@ -13,7 +13,7 @@ import {
   formatDateShortVN,
   getCategoryCssVar,
 } from './constants.js';
-import { buildExternalSearchLinks, getEffectiveHook } from './data.js';
+import { buildExternalSearchLinks, getEffectiveHook, getDisplayLine } from './data.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -48,6 +48,11 @@ export function svgIcon(name, size = 18) {
     add('circle', { cx: '9', cy: '6', r: '2', fill: 'currentColor' });
     add('circle', { cx: '15', cy: '12', r: '2', fill: 'currentColor' });
     add('circle', { cx: '11', cy: '18', r: '2', fill: 'currentColor' });
+  } else if (name === 'refresh') {
+    add('path', { d: 'M3 12a9 9 0 0 1 15-6.7L21 8' });
+    add('path', { d: 'M21 3v5h-5' });
+    add('path', { d: 'M21 12a9 9 0 0 1-15 6.7L3 16' });
+    add('path', { d: 'M3 21v-5h5' });
   } else if (name === 'x') {
     add('path', { d: 'M18 6 6 18' });
     add('path', { d: 'm6 6 12 12' });
@@ -354,7 +359,8 @@ function renderVoteControl({ song, scoreInfo, onIncrement, onDecrement }) {
  * Render một dòng bài hát chuẩn Apple Music / Spotify với thumbnail thể loại + nút Like/Dislike nhỏ gọn.
  */
 export function renderSongRow({ item, categoriesMap, selectedSongId, onSelect, onIncrement, onDecrement }) {
-  const { song, scoreInfo, hook, isNegative } = item;
+  const { song, scoreInfo, note, isNegative } = item;
+  const line = item.displayLine || getDisplayLine(song, note);
   const cat = categoriesMap.get(song.theLoai);
   const catColor = getCategoryCssVar(song.theLoai);
 
@@ -362,6 +368,17 @@ export function renderSongRow({ item, categoriesMap, selectedSongId, onSelect, o
   if (song.nam) metaParts.push(String(song.nam));
   if (cat) metaParts.push(cat.tenNgan || cat.ten);
   metaParts.push(`Khó ${song.doKho || 2}/5`);
+
+  const lineNode =
+    line.kind === 'hint'
+      ? el('div', { className: 'song-hint' }, [
+          el('span', { className: 'hint-label', text: 'Gợi nhớ: ' }),
+          line.text,
+        ])
+      : el('div', {
+          className: line.text ? 'song-hook' : 'song-hook song-hook--empty',
+          text: line.text || 'Chạm để thêm câu dễ nhớ',
+        });
 
   return el(
     'article',
@@ -419,10 +436,7 @@ export function renderSongRow({ item, categoriesMap, selectedSongId, onSelect, o
               : null,
             song.isCustom ? el('span', { className: 'badge badge--accent', text: 'Riêng' }) : null,
           ]),
-          el('div', {
-            className: hook ? 'song-hook' : 'song-hook song-hook--empty',
-            text: hook || 'Chạm để thêm câu dễ nhớ',
-          }),
+          lineNode,
           el('div', {
             className: 'song-meta',
             text: metaParts.join(' • '),
@@ -437,13 +451,21 @@ export function renderSongRow({ item, categoriesMap, selectedSongId, onSelect, o
 /**
  * Mở Bottom Sheet bộ lọc nâng cao gọn gàng (có thêm lọc theo từng năm).
  */
-export function openFiltersSheet({ filters, availableYears = [], handlers }) {
+export function openFiltersSheet({ filters, availableYears = [], availableSingers = [], handlers }) {
   const draft = { ...filters };
 
   const yearOptions = availableYears.map((y) => ({ id: String(y), ten: `Năm ${y}` }));
 
   const bodyNodes = [
     el('div', { className: 'form-grid' }, [
+      buildSelectField(
+        'Ca sĩ',
+        draft.caSi,
+        availableSingers.map((s) => ({ id: s.ten, ten: `${s.ten} (${s.soBai})` })),
+        (v) => {
+          draft.caSi = v;
+        }
+      ),
       buildSelectField('Năm cụ thể', draft.nam, yearOptions, (v) => {
         draft.nam = v;
       }),
@@ -524,6 +546,7 @@ export function renderSongsView({
   totalCount,
   totalSungEvents,
   availableYears = [],
+  availableSingers = [],
   filters,
   selectedSong,
   selectedScoreInfo,
@@ -552,6 +575,7 @@ export function renderSongsView({
   }
 
   const advancedFilterCount = [
+    filters.caSi,
     filters.nam,
     filters.thapNien,
     filters.doTuoi,
@@ -633,7 +657,7 @@ export function renderSongsView({
         type: 'button',
         className: `filter-trigger-btn${advancedFilterCount > 0 ? ' has-active' : ''}`,
         'aria-label': 'Mở bộ lọc nâng cao',
-        onClick: () => openFiltersSheet({ filters, availableYears, handlers }),
+        onClick: () => openFiltersSheet({ filters, availableYears, availableSingers, handlers }),
       },
       [
         svgIcon('sliders', 17),
@@ -778,7 +802,9 @@ export function renderSongsView({
   );
 
   const toolbarMeta = el('div', { className: 'toolbar-meta' }, [
-    el('span', { text: `Hiển thị ${items.length} / ${totalCount} bài` }),
+    el('span', {
+      text: `${filters.caSi ? `${filters.caSi}: ` : 'Hiển thị '}${items.length} / ${totalCount} bài`,
+    }),
     el('div', { className: 'row-wrap' }, [
       sortSelect,
       hasAnyFilter
@@ -906,7 +932,7 @@ export function renderSongDetailCard({
 }) {
   const cat = categoriesMap.get(song.theLoai);
   const activeNote = note && note.daXoa !== true ? note : {};
-  const effectiveHook = getEffectiveHook(song, note);
+  const displayLine = getDisplayLine(song, note);
   const links = buildExternalSearchLinks(song);
   const currentYear = new Date().getFullYear();
   const ageText =
@@ -1043,14 +1069,33 @@ export function renderSongDetailCard({
                 : null,
             ]),
             el('h1', { className: 'detail-title', text: song.ten }),
-            el('div', { className: 'muted', text: (song.caSi || []).join(', ') || 'Chưa rõ ca sĩ' }),
+            (song.caSi || []).length > 0
+              ? el(
+                  'div',
+                  { className: 'singer-links' },
+                  song.caSi.map((name) =>
+                    el('button', {
+                      type: 'button',
+                      className: 'singer-link',
+                      text: name,
+                      title: `Xem các bài của ${name}`,
+                      onClick: () => handlers.onShowSinger(name),
+                    })
+                  )
+                )
+              : el('div', { className: 'muted', text: 'Chưa rõ ca sĩ' }),
           ]),
         ]),
 
-        el('p', {
-          className: 'detail-hook',
-          text: effectiveHook ? `“${effectiveHook}”` : 'Chưa có câu điệp khúc dễ nhớ',
-        }),
+        displayLine.kind === 'hint'
+          ? el('p', { className: 'detail-hint' }, [
+              el('span', { className: 'hint-label', text: 'Gợi nhớ: ' }),
+              displayLine.text,
+            ])
+          : el('p', {
+              className: 'detail-hook',
+              text: displayLine.text ? `“${displayLine.text}”` : 'Chưa có câu điệp khúc dễ nhớ',
+            }),
         el('div', { className: 'muted', text: ageText }),
 
         el('div', { className: 'detail-actions-row' }, [
@@ -1525,17 +1570,29 @@ export function renderSuggestView({ container, criteria, suggestions, categories
 /**
  * Render tab Thịnh hành: bảng nghe nhiều nhất tại Việt Nam, chỉ giữ nhạc Việt.
  */
-export function renderTrendsView({ container, trends, loading, findInBook, handlers }) {
+export function renderTrendsView({ container, trends, loading, refreshing, findInBook, handlers }) {
   clearNode(container);
   const items = trends?.items || [];
 
   const intro = el('header', { className: 'trend-head' }, [
-    el('h1', { className: 'section-title', style: { margin: 0 }, text: 'Thịnh hành tại Việt Nam' }),
+    el('div', { className: 'trend-head-row' }, [
+      el('h1', { className: 'section-title', style: { margin: 0 }, text: 'Thịnh hành tại Việt Nam' }),
+      el(
+        'button',
+        {
+          type: 'button',
+          className: `btn btn--sm btn--subtle${refreshing ? ' is-refreshing' : ''}`,
+          disabled: Boolean(refreshing),
+          onClick: () => handlers.onRefresh(),
+        },
+        [svgIcon('refresh', 16), refreshing ? 'Đang cập nhật…' : 'Cập nhật bảng']
+      ),
+    ]),
     items.length > 0
       ? el('p', {
           className: 'muted',
           style: { margin: '4px 0 0' },
-          text: `Nhạc Việt được nghe nhiều trên Apple Music Việt Nam • Cập nhật ${formatDateShortVN(trends.updatedAt)}`,
+          text: `Nhạc Việt được nghe nhiều trên Apple Music Việt Nam • Tự cập nhật mỗi ngày, lần gần nhất ${formatDateShortVN(trends.updatedAt)}`,
         })
       : null,
   ]);
@@ -1945,9 +2002,86 @@ function statCard(value, label) {
 /**
  * Render màn hình Cài đặt: Đồng bộ Firebase, Sao lưu/Nhập JSON, Bài riêng, Giao diện.
  */
+/**
+ * Màn hình điền câu dễ nhớ cho nhiều bài liền nhau. Tự lưu từng ô vào ghi chú riêng.
+ */
+export function renderHookFillView({ container, songs, noteDrafts, handlers }) {
+  clearNode(container);
+  container.appendChild(
+    el('header', { className: 'trend-head' }, [
+      el('h1', { className: 'section-title', style: { margin: 0 }, text: 'Điền câu dễ nhớ' }),
+      el('p', {
+        className: 'muted',
+        style: { margin: '4px 0 0' },
+        text:
+          songs.length > 0
+            ? `${songs.length} bài còn trống. Gõ vài chữ đủ để bạn nhớ giai điệu rồi nhấn Enter để sang bài tiếp. Câu bạn gõ là ghi chú riêng, tự lưu và đồng bộ.`
+            : 'Tất cả bài đều đã có câu dễ nhớ.',
+      }),
+    ])
+  );
+
+  const list = el('ul', { className: 'hook-list' });
+  for (const song of songs) {
+    const status = el('span', { className: 'hook-status', role: 'status' });
+    const input = el('input', {
+      type: 'text',
+      className: 'input',
+      maxlength: '120',
+      placeholder: 'Câu dễ nhớ của bạn',
+      'aria-label': `Câu dễ nhớ của bài ${song.ten}`,
+      value: noteDrafts.get(song.id)?.diepKhuc ?? '',
+      onInput: (e) => {
+        status.textContent = '';
+        handlers.onNoteDraft(song.id, 'diepKhuc', e.target.value);
+      },
+      onChange: async () => {
+        await handlers.onSaveHook(song.id);
+        status.textContent = input.value.trim() ? 'Đã lưu' : '';
+      },
+      onKeydown: (e) => {
+        if (e.key !== 'Enter' || e.isComposing) return;
+        e.preventDefault();
+        const inputs = [...list.querySelectorAll('input')];
+        const next = inputs[inputs.indexOf(input) + 1];
+        if (next) next.focus();
+        else input.blur();
+      },
+    });
+    list.appendChild(
+      el('li', { className: 'hook-row' }, [
+        el('div', { className: 'hook-row-head' }, [
+          el('div', { className: 'setlist-item-main' }, [
+            el('div', { className: 'song-title trend-title', text: song.ten }),
+            el('div', { className: 'muted', text: (song.caSi || []).join(', ') }),
+            song.goiNho
+              ? el('div', { className: 'song-hint hook-fill-hint' }, [
+                  el('span', { className: 'hint-label', text: 'Gợi nhớ: ' }),
+                  song.goiNho,
+                ])
+              : null,
+          ]),
+          status,
+          el('a', {
+            href: buildExternalSearchLinks(song).lyrics,
+            target: '_blank',
+            rel: 'noopener noreferrer',
+            className: 'btn btn--sm btn--subtle',
+            'aria-label': `Tìm lời bài ${song.ten}`,
+            text: 'Tìm lời',
+          }),
+        ]),
+        input,
+      ])
+    );
+  }
+  container.appendChild(list);
+}
+
 export function renderSettingsView({
   container,
   theme,
+  missingHookCount,
   syncInfo,
   backups,
   handlers,
@@ -2106,6 +2240,13 @@ export function renderSettingsView({
           className: 'btn btn--subtle',
           text: 'Quản lý bài tự thêm',
         }),
+        missingHookCount > 0
+          ? el('a', {
+              href: '#/dien-cau-de-nho',
+              className: 'btn btn--subtle',
+              text: `Điền câu dễ nhớ (${missingHookCount} bài còn trống)`,
+            })
+          : null,
         el('a', {
           href: '#/danh-sach',
           className: 'btn btn--subtle',

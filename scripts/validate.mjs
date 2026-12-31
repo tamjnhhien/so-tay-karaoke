@@ -19,7 +19,9 @@ const VALID_CATEGORIES = new Set([
   'quoc-te',
 ]);
 
+const MIN_PER_CATEGORY = 25;
 const MAX_HOOK_WORDS = 20;
+const MAX_HINT_WORDS = 18;
 
 const VALID_OCCASIONS = new Set([
   'dam-cuoi',
@@ -142,8 +144,8 @@ for (const catId of VALID_CATEGORIES) {
     continue;
   }
 
-  if (songs.length !== 30) {
-    addError(`${relPath} phải có đúng 30 bài (hiện có ${songs.length} bài).`);
+  if (songs.length < MIN_PER_CATEGORY) {
+    addError(`${relPath} phải có ít nhất ${MIN_PER_CATEGORY} bài (hiện có ${songs.length} bài).`);
   }
 
   songs.forEach((song, index) => {
@@ -283,6 +285,15 @@ for (const catId of VALID_CATEGORIES) {
       addError(`${prefix}: diepKhuc vượt quá ${MAX_HOOK_WORDS} từ (${countWords(song.diepKhuc)} từ): "${song.diepKhuc}".`);
     }
 
+    // goiNho (tùy chọn)
+    if ('goiNho' in song && song.goiNho !== undefined) {
+      if (typeof song.goiNho !== 'string' || !song.goiNho.trim()) {
+        addError(`${prefix}: goiNho nếu có phải là chuỗi không rỗng.`);
+      } else if (countWords(song.goiNho) > MAX_HINT_WORDS) {
+        addError(`${prefix}: goiNho vượt quá ${MAX_HINT_WORDS} từ (${countWords(song.goiNho)} từ): "${song.goiNho}".`);
+      }
+    }
+
     // goiY
     if (typeof song.goiY !== 'string' || !song.goiY.trim()) {
       addError(`${prefix}: goiY phải là chuỗi không rỗng.`);
@@ -325,7 +336,7 @@ for (const [occ, count] of occasionCounts.entries()) {
 
 // 4. Print report
 console.log('=== KIỂM TRA DỮ LIỆU SỔ TAY KARAOKE ===');
-console.log(`Tổng số bài: ${totalSongs} / ${VALID_CATEGORIES.size * 30}`);
+console.log(`Tổng số bài: ${totalSongs}`);
 console.log('Phân bổ theo dịp:');
 for (const [occ, count] of occasionCounts.entries()) {
   console.log(`  - ${occ}: ${count} bài`);

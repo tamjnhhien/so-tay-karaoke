@@ -108,7 +108,8 @@
     "nhip": "cham",
     "diepKhuc": "",
     "goiY": "Ca khúc hiện tượng 2025 rất hợp hát acoustic hoặc giao lưu nhiều thế hệ.",
-    "doTinCay": "cao"
+    "doTinCay": "cao",
+    "goiNho": "Ballad mộc mạc sâu lắng, điệp khúc nói về tình yêu nước và khát vọng hòa bình."
   },
   {
     "id": "tai-sinh-tung-duong",
@@ -431,7 +432,8 @@
     "nhip": "nhanh",
     "diepKhuc": "",
     "goiY": "Hợp khuấy động tiệc vui và phòng karaoke cho giọng nữ.",
-    "doTinCay": "cao"
+    "doTinCay": "cao",
+    "goiNho": "Nhịp nhanh vui tươi pha chất chèo, điệp khúc luyến láy tinh nghịch và tự tin."
   },
   {
     "id": "nau-an-cho-em",
@@ -719,7 +721,8 @@
     "nhip": "vua",
     "diepKhuc": "",
     "goiY": "Hợp hát karaoke cùng bạn bè thế hệ Gen Z và 9x.",
-    "doTinCay": "trung-binh"
+    "doTinCay": "trung-binh",
+    "goiNho": "Giai điệu pop pha cổ phong, điệp khúc da diết về nỗi buồn chia xa."
   },
   {
     "id": "sau-loi-tu-khuoc",
@@ -1086,6 +1089,977 @@
     "nhip": "nhanh",
     "diepKhuc": "In this world it's just us you know it's not the same as it was",
     "goiY": "Hợp hát karaoke cùng bạn bè hoặc buổi tụ họp trẻ trung.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "co-khong-giu-mat-dung-tim",
+    "ten": "Có Không Giữ Mất Đừng Tìm",
+    "tacGia": [
+      "Bùi Công Nam"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Trúc Nhân"
+    ],
+    "nam": 2022,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "tiec-tung"
+    ],
+    "tamTrang": [
+      "vui",
+      "soi-dong"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 3,
+    "lyDoDoKho": "Giữ nhịp cha cha cha và disco",
+    "nhip": "nhanh",
+    "diepKhuc": "",
+    "goiY": "Hợp tiệc tùng, giai điệu vui dù lời chia tay.",
+    "doTinCay": "cao",
+    "goiNho": "Nhịp bắt tai dứt khoát, điệp khúc châm biếm chuyện không biết trân trọng người yêu."
+  },
+  {
+    "id": "khong-ra-gi",
+    "ten": "Không Ra Gì",
+    "tacGia": [
+      "Mew Amazing"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Trúc Nhân"
+    ],
+    "nam": 2024,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "tiec-tung"
+    ],
+    "tamTrang": [
+      "soi-dong"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 4,
+    "lyDoDoKho": "Nhịp afrobeats, cần hát gọn chữ",
+    "nhip": "nhanh",
+    "diepKhuc": "",
+    "goiY": "Dành cho nhóm bạn trẻ thích bài sôi động.",
+    "doTinCay": "cao",
+    "goiNho": "Nhịp sôi động kịch tính, điệp khúc mỉa mai sắc sảo chuyện bị phụ tình."
+  },
+  {
+    "id": "van-su-nhu-y",
+    "ten": "Vạn Sự Như Ý",
+    "tacGia": [
+      "Trúc Nhân",
+      "DTAP",
+      "Billy",
+      "Chuột Sấm Sét",
+      "Aki",
+      "Vừng A Dính"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Trúc Nhân"
+    ],
+    "nam": 2026,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "tiec-tung"
+    ],
+    "tamTrang": [
+      "vui"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "ai-cung-hat-duoc",
+    "doKho": 3,
+    "lyDoDoKho": "Nhịp vui, dễ bắt",
+    "nhip": "nhanh",
+    "diepKhuc": "",
+    "goiY": "Nhạc Tết, hợp tiệc tất niên và họp mặt đầu năm.",
+    "doTinCay": "cao",
+    "goiNho": "Nhạc Tết rộn ràng vui tươi, điệp khúc gửi lời chúc năm mới bình an may mắn."
+  },
+  {
+    "id": "chuyen-tinh-tu-cu-tu-tu-tinh",
+    "ten": "Chuyện Tình Tứ Cứ Từ Từ Tính",
+    "tacGia": [],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Trúc Nhân",
+      "MIN"
+    ],
+    "nam": 2026,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar",
+      "piano",
+      "tiec-tung"
+    ],
+    "tamTrang": [
+      "vui",
+      "lang-man"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "song-ca",
+    "doKho": 3,
+    "lyDoDoKho": "Chơi chữ ở điệp khúc, cần luyện cho khỏi líu",
+    "nhip": "vua",
+    "diepKhuc": "",
+    "goiY": "Song ca nam nữ dí dỏm, pha chất bolero.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "vi-anh-qua-dep-trai",
+    "ten": "Vì Anh Quá Đẹp Trai",
+    "tacGia": [],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Trúc Nhân",
+      "Wren Evans"
+    ],
+    "nam": 2026,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "tiec-tung"
+    ],
+    "tamTrang": [
+      "vui"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 3,
+    "lyDoDoKho": "Nhiều đoạn đối đáp",
+    "nhip": "nhanh",
+    "diepKhuc": "",
+    "goiY": "Bài đùa vui cho hai giọng nam.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "ve-di-em",
+    "ten": "Về Đi Em",
+    "tacGia": [
+      "DTAP",
+      "Trúc Nhân",
+      "Rhymastic"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Trúc Nhân",
+      "Rhymastic"
+    ],
+    "nam": 2026,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "buon"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 4,
+    "lyDoDoKho": "Có đoạn rap và cần nhiều cảm xúc",
+    "nhip": "cham",
+    "diepKhuc": "",
+    "goiY": "Bài chia tay trầm lắng, hợp hai người bạn cùng hát.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "vi-anh-dau-co-biet",
+    "ten": "Vì Anh Đâu Có Biết",
+    "tacGia": [
+      "Madihu",
+      "Vũ."
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Madihu",
+      "Vũ."
+    ],
+    "nam": 2022,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "buon"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 3,
+    "lyDoDoKho": "Hát nhẹ, giữ cao độ ở câu dài",
+    "nhip": "cham",
+    "diepKhuc": "",
+    "goiY": "Hai giọng nam hát cùng nhau.",
+    "doTinCay": "trung-binh",
+    "goiNho": "R&B chậm nhẹ nhàng, điệp khúc tự sự nỗi băn khoăn khi tình cảm đổi thay."
+  },
+  {
+    "id": "anh-nho-ra",
+    "ten": "Anh Nhớ Ra",
+    "tacGia": [
+      "Vũ."
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Vũ.",
+      "TRANG"
+    ],
+    "nam": 2022,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "song-ca",
+    "doKho": 3,
+    "lyDoDoKho": "Cần hòa giọng nam nữ",
+    "nhip": "cham",
+    "diepKhuc": "",
+    "goiY": "Song ca nam nữ, hợp piano.",
+    "doTinCay": "trung-binh",
+    "goiNho": "Song ca nhẹ dịu, điệp khúc kể khoảnh khắc bất chợt nhớ lại kỷ niệm cũ."
+  },
+  {
+    "id": "nhung-loi-hua-bo-quen",
+    "ten": "Những Lời Hứa Bỏ Quên",
+    "tacGia": [
+      "Vũ."
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Vũ.",
+      "Dear Jane"
+    ],
+    "nam": 2023,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "buon"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 3,
+    "lyDoDoKho": "Điệp khúc lên cao dần",
+    "nhip": "cham",
+    "diepKhuc": "",
+    "goiY": "Bài buồn nhiều người trẻ biết.",
+    "doTinCay": "trung-binh",
+    "goiNho": "Pop ballad hoài niệm, điệp khúc nhắc lại những hẹn ước cũ nay đã dang dở."
+  },
+  {
+    "id": "danh-het-xuan-thi-de-cho-nhau",
+    "ten": "Dành Hết Xuân Thì Để Chờ Nhau",
+    "tacGia": [
+      "Vũ."
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Vũ.",
+      "Hà Anh Tuấn"
+    ],
+    "nam": 2024,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "buon"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 3,
+    "lyDoDoKho": "Câu dài, cần giữ hơi",
+    "nhip": "cham",
+    "diepKhuc": "",
+    "goiY": "Hai giọng nam trầm ấm, hợp piano.",
+    "doTinCay": "trung-binh",
+    "goiNho": "Ballad sâu lắng, điệp khúc lên cao nói về sự chờ đợi bền bỉ qua năm tháng."
+  },
+  {
+    "id": "binh-yen",
+    "ten": "Bình Yên",
+    "tacGia": [
+      "Vũ.",
+      "Binz"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Vũ.",
+      "Binz"
+    ],
+    "nam": 2024,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "lang-man"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 3,
+    "lyDoDoKho": "Có đoạn rap của Binz",
+    "nhip": "vua",
+    "diepKhuc": "",
+    "goiY": "Không khí thư thả, hợp nhóm bạn.",
+    "doTinCay": "cao",
+    "goiNho": "Giai điệu ấm áp thư giãn, điệp khúc tìm cảm giác an yên giữa bộn bề."
+  },
+  {
+    "id": "neu-nhung-tiec-nuoi",
+    "ten": "Nếu Những Tiếc Nuối",
+    "tacGia": [
+      "Vũ."
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Vũ."
+    ],
+    "nam": 2024,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 3,
+    "lyDoDoKho": "Cần tiết chế cảm xúc",
+    "nhip": "cham",
+    "diepKhuc": "",
+    "goiY": "Hợp hát chậm với guitar hoặc piano.",
+    "doTinCay": "trung-binh",
+    "goiNho": "Ballad chậm buồn, điệp khúc dâng cao bày tỏ nỗi day dứt về chuyện đã qua."
+  },
+  {
+    "id": "khong-yeu-em-thi-yeu-ai",
+    "ten": "Không Yêu Em Thì Yêu Ai?",
+    "tacGia": [
+      "Vũ.",
+      "Low G"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Vũ.",
+      "Low G"
+    ],
+    "nam": 2024,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar",
+      "piano",
+      "tiec-tung"
+    ],
+    "tamTrang": [
+      "vui",
+      "lang-man"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 3,
+    "lyDoDoKho": "Có đoạn rap",
+    "nhip": "vua",
+    "diepKhuc": "",
+    "goiY": "Bài tỏ tình vui tươi cho nhóm bạn trẻ.",
+    "doTinCay": "trung-binh"
+  },
+  {
+    "id": "mua-mua-ay",
+    "ten": "Mùa Mưa Ấy",
+    "tacGia": [
+      "Vũ."
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Vũ."
+    ],
+    "nam": 2024,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "buon",
+      "hoai-niem"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 2,
+    "lyDoDoKho": "Quãng vừa, hát nhẹ",
+    "nhip": "cham",
+    "diepKhuc": "",
+    "goiY": "Hợp ngày mưa, hát với guitar.",
+    "doTinCay": "trung-binh",
+    "goiNho": "Ballad nhẹ nhàng hoài niệm, điệp khúc gợi nhớ kỷ niệm tình yêu dưới cơn mưa."
+  },
+  {
+    "id": "khoa-ly-biet",
+    "ten": "Khóa Ly Biệt",
+    "tacGia": [
+      "Đông Thiên Đức"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Anh Tú"
+    ],
+    "nam": 2023,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "buon"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 5,
+    "lyDoDoKho": "Lên cao và nhiều đoạn luyến",
+    "nhip": "cham",
+    "diepKhuc": "",
+    "goiY": "Bài khó, dành cho lúc giọng đã nóng.",
+    "doTinCay": "cao",
+    "goiNho": "Ballad cao trào mạnh, điệp khúc lên nốt cao xé lòng về nỗi đau chia ly."
+  },
+  {
+    "id": "duyen-do-troi-phan-tai-ta",
+    "ten": "Duyên Do Trời Phận Tại Ta",
+    "tacGia": [
+      "Anh Tú"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Anh Tú"
+    ],
+    "nam": 2023,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "buon"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 4,
+    "lyDoDoKho": "Điệp khúc cần lực và hơi dài",
+    "nhip": "cham",
+    "diepKhuc": "",
+    "goiY": "Ballad cho người thích hát bài khó.",
+    "doTinCay": "trung-binh",
+    "goiNho": "Ballad trầm buồn, điệp khúc tự sự chuyện duyên số trắc trở không đến được với nhau."
+  },
+  {
+    "id": "hoang-hon-nho",
+    "ten": "Hoàng Hôn Nhớ",
+    "tacGia": [
+      "Tăng Nhật Tuệ"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Anh Tú"
+    ],
+    "nam": 2024,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "buon",
+      "lang-man"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 4,
+    "lyDoDoKho": "Quãng rộng",
+    "nhip": "cham",
+    "diepKhuc": "",
+    "goiY": "Nhạc phim, hợp piano.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "cuu-van-kip-khong",
+    "ten": "Cứu Vãn Kịp Không",
+    "tacGia": [
+      "Vương Anh Tú"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Vương Anh Tú"
+    ],
+    "nam": 2022,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "buon"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 3,
+    "lyDoDoKho": "Điệp khúc cần giữ hơi",
+    "nhip": "cham",
+    "diepKhuc": "",
+    "goiY": "Pop ballad dễ thuộc cho giọng nam.",
+    "doTinCay": "cao",
+    "goiNho": "Ballad sâu lắng, điệp khúc đặt câu hỏi day dứt liệu có hàn gắn được tình cũ."
+  },
+  {
+    "id": "noi-dau-dinh-kem",
+    "ten": "Nỗi Đau Đính Kèm",
+    "tacGia": [
+      "RHYDER"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "Anh Tú Atus"
+    ],
+    "nam": 2024,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "buon"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 4,
+    "lyDoDoKho": "Pha R&B, cần luyến gọn",
+    "nhip": "vua",
+    "diepKhuc": "",
+    "goiY": "Hợp người thích R&B hiện đại.",
+    "doTinCay": "cao"
+  },
+  {
+    "id": "gia-nhu",
+    "ten": "giá như",
+    "tacGia": [
+      "SOOBIN"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "SOOBIN"
+    ],
+    "nam": 2024,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "buon"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 4,
+    "lyDoDoKho": "Luyến R&B",
+    "nhip": "cham",
+    "diepKhuc": "",
+    "goiY": "Hợp phòng karaoke cùng bạn trẻ.",
+    "doTinCay": "cao",
+    "goiNho": "R&B ballad mượt mà, điệp khúc chuyển giọng giả thanh đầy tiếc nuối mối tình lỡ."
+  },
+  {
+    "id": "du-bao-thoi-tiet-hom-nay-mua",
+    "ten": "dự báo thời tiết hôm nay mưa",
+    "tacGia": [
+      "GREY D"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "GREY D"
+    ],
+    "nam": 2022,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "buon"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 3,
+    "lyDoDoKho": "Hát nhẹ, giữ cao độ",
+    "nhip": "cham",
+    "diepKhuc": "",
+    "goiY": "Hợp ngày mưa, hát với guitar hoặc piano.",
+    "doTinCay": "cao",
+    "goiNho": "Ballad nhẹ nhàng tâm trạng, điệp khúc ví nỗi buồn cô đơn như ngày trời mưa."
+  },
+  {
+    "id": "vaicaunoicokhiennguoithaydoi",
+    "ten": "vaicaunoicokhiennguoithaydoi",
+    "tacGia": [
+      "GREY D",
+      "tlinh"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "GREY D",
+      "tlinh"
+    ],
+    "nam": 2022,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "buon",
+      "lang-man"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "song-ca",
+    "doKho": 3,
+    "lyDoDoKho": "Có phần đối đáp nam nữ",
+    "nhip": "vua",
+    "diepKhuc": "",
+    "goiY": "Song ca nam nữ. Đọc là \"Vài câu nói có khiến người thay đổi\".",
+    "doTinCay": "cao",
+    "goiNho": "Song ca R&B êm dịu, điệp khúc tự hỏi lời nói có làm lòng người đổi khác."
+  },
+  {
+    "id": "dua-em-ve-nhaa",
+    "ten": "đưa em về nhàa",
+    "tacGia": [
+      "GREY D",
+      "Kai Đinh"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "GREY D",
+      "Chillies"
+    ],
+    "nam": 2023,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar",
+      "piano",
+      "tiec-tung"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "vui"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 3,
+    "lyDoDoKho": "Giữ nhịp thư thả",
+    "nhip": "vua",
+    "diepKhuc": "",
+    "goiY": "Nhẹ nhàng, dễ thương, hợp nhóm bạn.",
+    "doTinCay": "cao",
+    "goiNho": "Pop-rock tươi sáng dễ thương, điệp khúc kể cảm giác háo hức đưa người thương về."
+  },
+  {
+    "id": "khong-the-say",
+    "ten": "Không Thể Say",
+    "tacGia": [
+      "HIEUTHUHAI"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "HIEUTHUHAI"
+    ],
+    "nam": 2023,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "tiec-tung"
+    ],
+    "tamTrang": [
+      "soi-dong",
+      "vui"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 3,
+    "lyDoDoKho": "Có đoạn rap",
+    "nhip": "nhanh",
+    "diepKhuc": "",
+    "goiY": "Khuấy động tiệc với bạn trẻ.",
+    "doTinCay": "cao",
+    "goiNho": "Nhịp R&B bắt tai, điệp khúc nói nỗi nhớ người cũ dù cố uống vẫn tỉnh."
+  },
+  {
+    "id": "exit-sign",
+    "ten": "Exit Sign",
+    "tacGia": [
+      "HIEUTHUHAI",
+      "marzuz"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "HIEUTHUHAI",
+      "marzuz"
+    ],
+    "nam": 2023,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "lang-man",
+      "buon"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "song-ca",
+    "doKho": 3,
+    "lyDoDoKho": "Kết hợp rap và hát",
+    "nhip": "vua",
+    "diepKhuc": "",
+    "goiY": "Song ca nam nữ, một người rap một người hát.",
+    "doTinCay": "cao",
+    "goiNho": "Rap kết hợp điệp khúc nữ da diết, kể cảm giác muốn bước ra khỏi chuyện tình."
+  },
+  {
+    "id": "tai-vi-sao",
+    "ten": "Tại Vì Sao",
+    "tacGia": [
+      "RPT MCK"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "RPT MCK"
+    ],
+    "nam": 2022,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "buon"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "nam",
+    "doKho": 3,
+    "lyDoDoKho": "Nửa hát nửa rap",
+    "nhip": "vua",
+    "diepKhuc": "",
+    "goiY": "Quen thuộc với người nghe trẻ.",
+    "doTinCay": "cao",
+    "goiNho": "R&B bắt tai mượt mà, điệp khúc chất vấn nhẹ nhàng lý do tình cảm rạn nứt."
+  },
+  {
+    "id": "chang-phai-tinh-dau-sao-dau-den-the",
+    "ten": "chẳng phải tình đầu sao đau đến thế",
+    "tacGia": [
+      "Kai Đinh"
+    ],
+    "tacGiaLoiViet": null,
+    "caSi": [
+      "MIN",
+      "Dangrangto",
+      "antransax"
+    ],
+    "nam": 2025,
+    "loaiNam": "phat-hanh",
+    "theLoai": "top-hit",
+    "dip": [
+      "karaoke",
+      "ban-be",
+      "guitar",
+      "piano"
+    ],
+    "tamTrang": [
+      "buon"
+    ],
+    "doTuoi": [
+      "duoi-25",
+      "25-40"
+    ],
+    "kieuHat": "song-ca",
+    "doKho": 3,
+    "lyDoDoKho": "Có đoạn rap",
+    "nhip": "vua",
+    "diepKhuc": "",
+    "goiY": "Bài buồn mới, hợp nhóm bạn trẻ.",
     "doTinCay": "cao"
   }
 ]
