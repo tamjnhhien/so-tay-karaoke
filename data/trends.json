@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T17:28:55.000Z",
+  "updatedAt": "2027-01-01T02:04:48.000Z",
   "source": "Apple Music Việt Nam, bài hát nghe nhiều nhất",
   "items": [
     {
@@ -49,6 +49,14 @@
       "nam": 2026
     },
     {
+      "ten": "Em",
+      "caSi": [
+        "Binz",
+        "SOOBIN"
+      ],
+      "nam": 2026
+    },
+    {
       "ten": "LAVIEM",
       "caSi": [
         "TINH HÀ \"SAY HI\"",
@@ -57,14 +65,6 @@
         "Pháp Kiều",
         "COOLKID",
         "Danny Chung"
-      ],
-      "nam": 2026
-    },
-    {
-      "ten": "Em",
-      "caSi": [
-        "Binz",
-        "SOOBIN"
       ],
       "nam": 2026
     },
@@ -115,6 +115,14 @@
       "nam": 2023
     },
     {
+      "ten": "Không Buông",
+      "caSi": [
+        "Hngle",
+        "Ari"
+      ],
+      "nam": 2025
+    },
+    {
       "ten": "SECRET",
       "caSi": [
         "TINH HÀ \"SAY HI\"",
@@ -126,27 +134,11 @@
       "nam": 2026
     },
     {
-      "ten": "Không Buông",
-      "caSi": [
-        "Hngle",
-        "Ari"
-      ],
-      "nam": 2025
-    },
-    {
       "ten": "DANCING IN THE DARK",
       "caSi": [
         "SOOBIN"
       ],
       "nam": 2024
-    },
-    {
-      "ten": "Ai Ngoài Anh",
-      "caSi": [
-        "VSTRA",
-        "Tyronee"
-      ],
-      "nam": 2025
     },
     {
       "ten": "THẾ GIỚI CỦA ANH",
@@ -159,6 +151,14 @@
         "Van Toan"
       ],
       "nam": 2026
+    },
+    {
+      "ten": "Ai Ngoài Anh",
+      "caSi": [
+        "VSTRA",
+        "Tyronee"
+      ],
+      "nam": 2025
     },
     {
       "ten": "MỘT LẦN SAU CUỐI",
@@ -179,6 +179,13 @@
       "nam": 2026
     },
     {
+      "ten": "Tháng Năm",
+      "caSi": [
+        "SOOBIN"
+      ],
+      "nam": 2020
+    },
+    {
       "ten": "đưa em về nhàa",
       "caSi": [
         "GREY D",
@@ -195,13 +202,6 @@
       "nam": 2022
     },
     {
-      "ten": "yêu em như…",
-      "caSi": [
-        "GREY D"
-      ],
-      "nam": 2026
-    },
-    {
       "ten": "giá như",
       "caSi": [
         "SOOBIN"
@@ -209,11 +209,11 @@
       "nam": 2024
     },
     {
-      "ten": "Tháng Năm",
+      "ten": "yêu em như…",
       "caSi": [
-        "SOOBIN"
+        "GREY D"
       ],
-      "nam": 2020
+      "nam": 2026
     },
     {
       "ten": "Anh Đã Quen Với Cô Đơn",
@@ -242,6 +242,14 @@
       "nam": 2026
     },
     {
+      "ten": "Phật (the Buddha of my life)",
+      "caSi": [
+        "Mer",
+        "Khoai Lang Thang"
+      ],
+      "nam": 2026
+    },
+    {
       "ten": "Love is",
       "caSi": [
         "Dangrangto"
@@ -256,18 +264,18 @@
       "nam": 2026
     },
     {
-      "ten": "NOLOVENOLIFE",
-      "caSi": [
-        "HIEUTHUHAI"
-      ],
-      "nam": 2023
-    },
-    {
       "ten": "dự báo thời tiết hôm nay mưa",
       "caSi": [
         "GREY D"
       ],
       "nam": 2022
+    },
+    {
+      "ten": "NOLOVENOLIFE",
+      "caSi": [
+        "HIEUTHUHAI"
+      ],
+      "nam": 2023
     },
     {
       "ten": "chẳng phải tình đầu sao đau đến thế",
@@ -277,14 +285,6 @@
         "antransax"
       ],
       "nam": 2025
-    },
-    {
-      "ten": "Phật (the Buddha of my life)",
-      "caSi": [
-        "Mer",
-        "Khoai Lang Thang"
-      ],
-      "nam": 2026
     },
     {
       "ten": "She Neva Knows",
@@ -318,13 +318,6 @@
       "nam": 2026
     },
     {
-      "ten": "Thanh Xuân",
-      "caSi": [
-        "Da LAB"
-      ],
-      "nam": 2018
-    },
-    {
       "ten": "thế giới của anh",
       "caSi": [
         "Dangrangto"
@@ -332,19 +325,18 @@
       "nam": 2026
     },
     {
-      "ten": "Exit Sign",
+      "ten": "Vạn Sự Như Ý",
       "caSi": [
-        "HIEUTHUHAI",
-        "marzuz"
-      ],
-      "nam": 2023
-    },
-    {
-      "ten": "Dạo Gần Đây Anh Thấy Anh Không Bằng Ai Hết",
-      "caSi": [
-        "HIEUTHUHAI"
+        "Trúc Nhân"
       ],
       "nam": 2026
+    },
+    {
+      "ten": "Thanh Xuân",
+      "caSi": [
+        "Da LAB"
+      ],
+      "nam": 2018
     },
     {
       "ten": "MOIEM",
@@ -355,11 +347,26 @@
       "nam": 2024
     },
     {
+      "ten": "Exit Sign",
+      "caSi": [
+        "HIEUTHUHAI",
+        "marzuz"
+      ],
+      "nam": 2023
+    },
+    {
       "ten": "Đừng Làm Trái Tim Anh Đau",
       "caSi": [
         "Sơn Tùng M-TP"
       ],
       "nam": 2024
+    },
+    {
+      "ten": "Dạo Gần Đây Anh Thấy Anh Không Bằng Ai Hết",
+      "caSi": [
+        "HIEUTHUHAI"
+      ],
+      "nam": 2026
     },
     {
       "ten": "Anh Nhớ Ra",
@@ -386,19 +393,11 @@
       "nam": 2023
     },
     {
-      "ten": "Lỡ Thương Nhau (Bò Sữa Bay Original Soundtrack)",
+      "ten": "Nàng Thơ",
       "caSi": [
-        "Nguyễn Hùng",
-        "Mounter"
+        "Hoàng Dũng"
       ],
-      "nam": 2026
-    },
-    {
-      "ten": "Vạn Sự Như Ý",
-      "caSi": [
-        "Trúc Nhân"
-      ],
-      "nam": 2026
+      "nam": 2020
     }
   ]
 }
