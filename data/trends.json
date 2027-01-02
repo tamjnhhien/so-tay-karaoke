@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T17:40:47.000Z",
+  "updatedAt": "2027-01-02T02:11:04.000Z",
   "source": "Apple Music Việt Nam, bài hát nghe nhiều nhất",
   "items": [
     {
@@ -26,6 +26,14 @@
       "nam": 2026
     },
     {
+      "ten": "Em",
+      "caSi": [
+        "Binz",
+        "SOOBIN"
+      ],
+      "nam": 2026
+    },
+    {
       "ten": "để dành cho em",
       "caSi": [
         "Dangrangto",
@@ -34,10 +42,17 @@
       "nam": 2026
     },
     {
-      "ten": "Em",
+      "ten": "xương rồng (intro)",
       "caSi": [
-        "Binz",
-        "SOOBIN"
+        "Dangrangto",
+        "DONAL"
+      ],
+      "nam": 2026
+    },
+    {
+      "ten": "PHẢI LỚN RỒI",
+      "caSi": [
+        "Orange"
       ],
       "nam": 2026
     },
@@ -54,13 +69,6 @@
       "nam": 2026
     },
     {
-      "ten": "PHẢI LỚN RỒI",
-      "caSi": [
-        "Orange"
-      ],
-      "nam": 2026
-    },
-    {
       "ten": "TRÁI TIM NÀY CŨNG ĐÃ LÀNH VẾT THƯƠNG",
       "caSi": [
         "The Masked Singer",
@@ -69,10 +77,10 @@
       "nam": 2026
     },
     {
-      "ten": "xương rồng (intro)",
+      "ten": "khán đài không anh",
       "caSi": [
-        "Dangrangto",
-        "DONAL"
+        "Mer",
+        "Bích Phương"
       ],
       "nam": 2026
     },
@@ -80,14 +88,6 @@
       "ten": "Người Im Lặng Gặp Người Hay Nói",
       "caSi": [
         "HIEUTHUHAI"
-      ],
-      "nam": 2026
-    },
-    {
-      "ten": "khán đài không anh",
-      "caSi": [
-        "Mer",
-        "Bích Phương"
       ],
       "nam": 2026
     },
@@ -108,17 +108,6 @@
       "nam": 2026
     },
     {
-      "ten": "SECRET",
-      "caSi": [
-        "TINH HÀ \"SAY HI\"",
-        "Quang Hùng MasterD",
-        "CODYNAMVO",
-        "CONGB",
-        "Wren Evans"
-      ],
-      "nam": 2026
-    },
-    {
       "ten": "Không Thể Say",
       "caSi": [
         "HIEUTHUHAI"
@@ -131,6 +120,17 @@
         "SOOBIN"
       ],
       "nam": 2024
+    },
+    {
+      "ten": "SECRET",
+      "caSi": [
+        "TINH HÀ \"SAY HI\"",
+        "Quang Hùng MasterD",
+        "CODYNAMVO",
+        "CONGB",
+        "Wren Evans"
+      ],
+      "nam": 2026
     },
     {
       "ten": "Không Buông",
@@ -153,12 +153,33 @@
       "nam": 2026
     },
     {
+      "ten": "Anh Đã Quen Với Cô Đơn",
+      "caSi": [
+        "SOOBIN"
+      ],
+      "nam": 2017
+    },
+    {
+      "ten": "Tháng Năm",
+      "caSi": [
+        "SOOBIN"
+      ],
+      "nam": 2020
+    },
+    {
       "ten": "Ai Ngoài Anh",
       "caSi": [
         "VSTRA",
         "Tyronee"
       ],
       "nam": 2025
+    },
+    {
+      "ten": "giá như",
+      "caSi": [
+        "SOOBIN"
+      ],
+      "nam": 2024
     },
     {
       "ten": "Vạn Sự Như Ý",
@@ -176,26 +197,12 @@
       "nam": 2026
     },
     {
-      "ten": "Anh Đã Quen Với Cô Đơn",
-      "caSi": [
-        "SOOBIN"
-      ],
-      "nam": 2017
-    },
-    {
-      "ten": "Tháng Năm",
-      "caSi": [
-        "SOOBIN"
-      ],
-      "nam": 2020
-    },
-    {
-      "ten": "đưa em về nhàa",
+      "ten": "vaicaunoicokhiennguoithaydoi",
       "caSi": [
         "GREY D",
-        "Chillies"
+        "tlinh"
       ],
-      "nam": 2023
+      "nam": 2022
     },
     {
       "ten": "MỘT LẦN SAU CUỐI",
@@ -208,19 +215,12 @@
       "nam": 2026
     },
     {
-      "ten": "giá như",
-      "caSi": [
-        "SOOBIN"
-      ],
-      "nam": 2024
-    },
-    {
-      "ten": "vaicaunoicokhiennguoithaydoi",
+      "ten": "đưa em về nhàa",
       "caSi": [
         "GREY D",
-        "tlinh"
+        "Chillies"
       ],
-      "nam": 2022
+      "nam": 2023
     },
     {
       "ten": "đôi mắt kẻ tình si",
@@ -264,13 +264,6 @@
       "nam": 2026
     },
     {
-      "ten": "NOLOVENOLIFE",
-      "caSi": [
-        "HIEUTHUHAI"
-      ],
-      "nam": 2023
-    },
-    {
       "ten": "Anh Đã Xứng Đáng Với Em Chưa?",
       "caSi": [
         "Negav"
@@ -294,12 +287,11 @@
       "nam": 2023
     },
     {
-      "ten": "In Love",
+      "ten": "NOLOVENOLIFE",
       "caSi": [
-        "Low G",
-        "JustaTee"
+        "HIEUTHUHAI"
       ],
-      "nam": 2025
+      "nam": 2023
     },
     {
       "ten": "SUPERCAR",
@@ -309,19 +301,26 @@
       "nam": 2026
     },
     {
+      "ten": "In Love",
+      "caSi": [
+        "Low G",
+        "JustaTee"
+      ],
+      "nam": 2025
+    },
+    {
+      "ten": "Nếu Ngày Ấy",
+      "caSi": [
+        "SOOBIN"
+      ],
+      "nam": 2019
+    },
+    {
       "ten": "She Neva Knows",
       "caSi": [
         "JustaTee"
       ],
       "nam": 2012
-    },
-    {
-      "ten": "Tìm Em (SKYNOTE)",
-      "caSi": [
-        "Quốc Thiên",
-        "Hngle"
-      ],
-      "nam": 2026
     },
     {
       "ten": "Thanh Xuân",
@@ -339,11 +338,26 @@
       "nam": 2026
     },
     {
+      "ten": "Tìm Em (SKYNOTE)",
+      "caSi": [
+        "Quốc Thiên",
+        "Hngle"
+      ],
+      "nam": 2026
+    },
+    {
       "ten": "Đừng Làm Trái Tim Anh Đau",
       "caSi": [
         "Sơn Tùng M-TP"
       ],
       "nam": 2024
+    },
+    {
+      "ten": "thế giới của anh",
+      "caSi": [
+        "Dangrangto"
+      ],
+      "nam": 2026
     },
     {
       "ten": "Anh Nhớ Ra",
@@ -354,11 +368,12 @@
       "nam": 2022
     },
     {
-      "ten": "thế giới của anh",
+      "ten": "Exit Sign",
       "caSi": [
-        "Dangrangto"
+        "HIEUTHUHAI",
+        "marzuz"
       ],
-      "nam": 2026
+      "nam": 2023
     },
     {
       "ten": "Dạo Gần Đây Anh Thấy Anh Không Bằng Ai Hết",
@@ -368,34 +383,19 @@
       "nam": 2026
     },
     {
-      "ten": "Nếu Ngày Ấy",
+      "ten": "Lưu Niên",
       "caSi": [
-        "SOOBIN"
-      ],
-      "nam": 2019
-    },
-    {
-      "ten": "Lỡ Thương Nhau (Bò Sữa Bay Original Soundtrack)",
-      "caSi": [
-        "Nguyễn Hùng",
-        "Mounter"
+        "Jack - J97"
       ],
       "nam": 2026
     },
     {
-      "ten": "Exit Sign",
+      "ten": "MOIEM",
       "caSi": [
-        "HIEUTHUHAI",
-        "marzuz"
+        "Dangrangto",
+        "DONAL"
       ],
-      "nam": 2023
-    },
-    {
-      "ten": "Thanh Tân",
-      "caSi": [
-        "VƯƠNG BÌNH"
-      ],
-      "nam": 2026
+      "nam": 2024
     }
   ]
 }
